@@ -10,7 +10,7 @@ The platform is designed around a Retrieval-Augmented Generation (RAG) architect
 
 Financial analysts, researchers, and business teams spend significant time manually reading lengthy annual reports, quarterly filings, and investor disclosures. FinResearch AI aims to streamline this workflow by providing fast, evidence-based answers grounded directly in source documents rather than unverified model memory.
 
-> **Current Status:** Phase 1, Step 1.4 — Technology Stack, Model Selection Strategy, Database Architecture, Retrieval Pipeline, System Architecture, Directory Blueprint, and Security & Configuration completed. Phase 1 documentation is complete; no datasets have been downloaded and no application code or dependencies have been implemented yet.
+> **Current Status:** Phase 2, Step 2.4 — Dataset Integrity & Quality Audit completed (`PASS`). All 12 collected reports (6 PDFs, 6 HTML/iXBRL Form 10-Ks) passed physical integrity, SHA-256, readability, content suitability, and citation-readiness audits. No full text extraction, OCR, chunking, embeddings, or database tables have been created yet.
 
 ---
 
@@ -51,6 +51,13 @@ Financial analysts, researchers, and business teams spend significant time manua
 | [System Architecture](docs/system_architecture.md) | Phase 1, Step 1.4 | End-to-end architecture across ingestion, retrieval, backend, frontend, and storage. |
 | [Project Directory Structure](docs/project_directory_structure.md) | Phase 1, Step 1.4 | Proposed modular directory blueprint for Phase 2+ implementation. |
 | [Security and Configuration](docs/security_and_configuration.md) | Phase 1, Step 1.4 | Environment variables, secret protection, upload validation, SQL safety, and logging. |
+| [Financial Document Collection Guide](docs/financial_document_collection_guide.md) | Phase 2, Step 2.1 | SOP for authentic annual report verification, consolidated vs. standalone selection, and file preservation. |
+| [Collection Manifest CSV](data/metadata/financial_document_collection_manifest.csv) | Phase 2, Step 2.1–2.2 | Verified 12-report manifest (FY2024–FY2026) with direct official URLs and download status. |
+| [Downloaded Document Inventory](data/metadata/downloaded_document_inventory.csv) | Phase 2, Step 2.2 | File-level validation inventory (size, page count, SHA-256 checksum, download/validation status). |
+| [Canonical Document Registry](data/metadata/financial_document_registry.csv) | Phase 2, Step 2.3 | Normalized 28-field canonical registry for all 12 validated filings (`PAGE_NUMBER` vs `SECTION_AND_HTML_ANCHOR`). |
+| [Dataset Catalog](docs/dataset_catalog.md) | Phase 2, Step 2.3 | Complete dataset overview, distributions, citation strategy, and directory structure. |
+| [Phase 2 Quality Audit Report](reports/phase2_dataset_quality_audit_report.md) | Phase 2, Step 2.4 | Comprehensive integrity, PDF/HTML quality, content suitability, and citation-readiness audit (`PASS`). |
+| [Dataset Quality Issue Register](data/metadata/dataset_quality_issues.csv) | Phase 2, Step 2.4 | Tracked non-blocking operational warnings (`ISS-001`–`ISS-005`) for Phase 3 ingestion. |
 
 ---
 
@@ -59,12 +66,27 @@ Financial analysts, researchers, and business teams spend significant time manua
 ```text
 .
 ├── README.md
+├── data/
+│   ├── metadata/
+│   │   ├── dataset_quality_issues.csv
+│   │   ├── downloaded_document_inventory.csv
+│   │   ├── financial_document_collection_manifest.csv
+│   │   └── financial_document_registry.csv
+│   └── raw/
+│       ├── apple/FY2024–FY2026/
+│       ├── microsoft/FY2024–FY2026/
+│       ├── reliance/FY2024–FY2026/
+│       └── tcs/FY2024–FY2026/
+├── reports/
+│   └── phase2_dataset_quality_audit_report.md
 └── docs/
     ├── acceptance_criteria.md
     ├── data_quality_and_validation.md
     ├── database_architecture.md
+    ├── dataset_catalog.md
     ├── dataset_collection_plan.md
     ├── financial_data_sources.md
+    ├── financial_document_collection_guide.md
     ├── financial_document_metadata_schema.md
     ├── functional_requirements.md
     ├── model_selection_strategy.md
