@@ -10,7 +10,7 @@ The platform is designed around a Retrieval-Augmented Generation (RAG) architect
 
 Financial analysts, researchers, and business teams spend significant time manually reading lengthy annual reports, quarterly filings, and investor disclosures. FinResearch AI aims to streamline this workflow by providing fast, evidence-based answers grounded directly in source documents rather than unverified model memory.
 
-> **Current Status:** Phase 2, Step 2.4 — Dataset Integrity & Quality Audit completed (`PASS`). All 12 collected reports (6 PDFs, 6 HTML/iXBRL Form 10-Ks) passed physical integrity, SHA-256, readability, content suitability, and citation-readiness audits. No full text extraction, OCR, chunking, embeddings, or database tables have been created yet.
+> **Current Status:** Phase 3, Step 3.4 — Common Normalized Document Integration & Unified Ingestion Pipeline completed (`python3 -m backend.app.ingestion.run_ingestion`). All 12 filings (`6` PDFs, `6` HTML/iXBRL) are integrated, idempotent, and verified with `30/30` passing `pytest` tests. Phase 4 (chunking, embeddings, PostgreSQL/`pgvector`, and RAG) has not started yet.
 
 ---
 
@@ -58,6 +58,17 @@ Financial analysts, researchers, and business teams spend significant time manua
 | [Dataset Catalog](docs/dataset_catalog.md) | Phase 2, Step 2.3 | Complete dataset overview, distributions, citation strategy, and directory structure. |
 | [Phase 2 Quality Audit Report](reports/phase2_dataset_quality_audit_report.md) | Phase 2, Step 2.4 | Comprehensive integrity, PDF/HTML quality, content suitability, and citation-readiness audit (`PASS`). |
 | [Dataset Quality Issue Register](data/metadata/dataset_quality_issues.csv) | Phase 2, Step 2.4 | Tracked non-blocking operational warnings (`ISS-001`–`ISS-005`) for Phase 3 ingestion. |
+| [Document Ingestion Architecture](docs/document_ingestion_architecture.md) | Phase 3, Step 3.1 | Dual-pipeline ingestion orchestrator, idempotency gate, and Phase 3 dependency plan. |
+| [PDF Parser Design](docs/pdf_parser_design.md) | Phase 3, Step 3.1 | Pipeline A design (`PyMuPDF` + `pdfplumber`), `statement_scope` tagging, and `PAGE_NUMBER` citations. |
+| [HTML/iXBRL Parser Design](docs/html_ixbrl_parser_design.md) | Phase 3, Step 3.1 | Pipeline B design (`BeautifulSoup` + `lxml` + iXBRL), anchor preservation, and `SECTION_AND_HTML_ANCHOR` citations. |
+| [Normalized Document Schema](docs/normalized_document_schema.md) | Phase 3, Step 3.1 | Common JSON/Pydantic schema unifying PDF and HTML/iXBRL outputs. |
+| [Ingestion Error Handling](docs/ingestion_error_handling.md) | Phase 3, Step 3.1 | Fault taxonomy, atomic writes, structured logging, and `pytest` testing strategy. |
+| [Phase 3 Step 3.2 PDF Parser Report](reports/phase3_step3_2_pdf_parser_report.md) | Phase 3, Step 3.2 | Pipeline A implementation, extraction/deduplication stats for 6 PDFs, and `pytest` results. |
+| [Phase 3 Step 3.2 Quality Validation Report](reports/phase3_step3_2_pdf_quality_validation_report.md) | Phase 3, Step 3.2 | Test hardening (`16/16` passed), deduplication/scope audit, and JSON integrity verification. |
+| [Phase 3 Step 3.3 HTML/iXBRL Parser Report](reports/phase3_step3_3_html_ixbrl_parser_report.md) | Phase 3, Step 3.3 | Pipeline B implementation, 6 SEC 10-K stats (`9,054` iXBRL facts), and `20/20` `pytest` results. |
+| [Phase 3 Step 3.3 Quality Validation Report](reports/phase3_step3_3_html_ixbrl_quality_validation_report.md) | Phase 3, Step 3.3 | Numeric/context/unit/dimension audit, `ixt:fixed-zero` fix, and `27/27` `pytest` pass. |
+| [Phase 3 Step 3.4 Unified Ingestion Report](reports/phase3_step3_4_unified_ingestion_report.md) | Phase 3, Step 3.4 | Unified orchestrator (`run_ingestion`), 12-doc verification, idempotency, and `30/30` `pytest` pass. |
+| [Phase 3 Step 3.4 Integration Hardening Report](reports/phase3_step3_4_integration_test_hardening_report.md) | Phase 3, Step 3.4 | Hardened failure-isolation, duplicate-ID, `.tmp` cleanup, and `36/36` `pytest` pass. |
 
 ---
 
@@ -78,19 +89,30 @@ Financial analysts, researchers, and business teams spend significant time manua
 │       ├── reliance/FY2024–FY2026/
 │       └── tcs/FY2024–FY2026/
 ├── reports/
-│   └── phase2_dataset_quality_audit_report.md
+│   ├── phase2_dataset_quality_audit_report.md
+│   ├── phase3_step3_2_pdf_parser_report.md
+│   ├── phase3_step3_2_pdf_quality_validation_report.md
+│   ├── phase3_step3_3_html_ixbrl_parser_report.md
+│   ├── phase3_step3_3_html_ixbrl_quality_validation_report.md
+│   ├── phase3_step3_4_integration_test_hardening_report.md
+│   └── phase3_step3_4_unified_ingestion_report.md
 └── docs/
     ├── acceptance_criteria.md
     ├── data_quality_and_validation.md
     ├── database_architecture.md
     ├── dataset_catalog.md
     ├── dataset_collection_plan.md
+    ├── document_ingestion_architecture.md
     ├── financial_data_sources.md
     ├── financial_document_collection_guide.md
     ├── financial_document_metadata_schema.md
     ├── functional_requirements.md
+    ├── html_ixbrl_parser_design.md
+    ├── ingestion_error_handling.md
     ├── model_selection_strategy.md
     ├── non_functional_requirements.md
+    ├── normalized_document_schema.md
+    ├── pdf_parser_design.md
     ├── problem_statement.md
     ├── project_directory_structure.md
     ├── project_objectives.md
