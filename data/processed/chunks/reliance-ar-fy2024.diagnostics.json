@@ -1,0 +1,8 @@
+{
+  "document_id": "reliance-ar-fy2024",
+  "source_sha256": "d8e3739d2e06f09b83a192e00cefda0113b5da778483e31018cb35429e72eafe",
+  "tokenizer": "BAAI/bge-base-en-v1.5",
+  "chunk_count": 1257,
+  "unchunkable_count": 0,
+  "unchunkable_records": []
+}

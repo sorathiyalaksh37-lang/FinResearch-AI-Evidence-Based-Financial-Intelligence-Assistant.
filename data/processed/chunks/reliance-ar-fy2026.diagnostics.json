@@ -1,0 +1,58 @@
+{
+  "document_id": "reliance-ar-fy2026",
+  "source_sha256": "ed8affb5e7d2da16e19ed925be925b04a8ee581038ff75ada1a5d0cb7309c1e0",
+  "tokenizer": "BAAI/bge-base-en-v1.5",
+  "chunk_count": 1249,
+  "unchunkable_count": 7,
+  "unchunkable_records": [
+    {
+      "document_id": "reliance-ar-fy2026",
+      "record_id": "reliance-ar-fy2026_p0006_t000",
+      "record_type": "table",
+      "reason": "Table header/caption alone exceeds HARD_MAX_TOKENS",
+      "token_count": 594
+    },
+    {
+      "document_id": "reliance-ar-fy2026",
+      "record_id": "reliance-ar-fy2026_p0009_t000",
+      "record_type": "table",
+      "reason": "Table header/caption alone exceeds HARD_MAX_TOKENS",
+      "token_count": 492
+    },
+    {
+      "document_id": "reliance-ar-fy2026",
+      "record_id": "reliance-ar-fy2026_p0010_t000",
+      "record_type": "table",
+      "reason": "Table header/caption alone exceeds HARD_MAX_TOKENS",
+      "token_count": 519
+    },
+    {
+      "document_id": "reliance-ar-fy2026",
+      "record_id": "reliance-ar-fy2026_p0012_t000",
+      "record_type": "table",
+      "reason": "Table header/caption alone exceeds HARD_MAX_TOKENS",
+      "token_count": 724
+    },
+    {
+      "document_id": "reliance-ar-fy2026",
+      "record_id": "reliance-ar-fy2026_p0014_t000",
+      "record_type": "table",
+      "reason": "Table header/caption alone exceeds HARD_MAX_TOKENS",
+      "token_count": 857
+    },
+    {
+      "document_id": "reliance-ar-fy2026",
+      "record_id": "reliance-ar-fy2026_p0025_t000",
+      "record_type": "table",
+      "reason": "Table header/caption alone exceeds HARD_MAX_TOKENS",
+      "token_count": 823
+    },
+    {
+      "document_id": "reliance-ar-fy2026",
+      "record_id": "reliance-ar-fy2026_p0107_t000",
+      "record_type": "table_part",
+      "reason": "Table part 2 exceeds HARD_MAX_TOKENS",
+      "token_count": 544
+    }
+  ]
+}

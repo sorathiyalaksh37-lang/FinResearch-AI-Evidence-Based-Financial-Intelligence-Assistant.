@@ -10,7 +10,7 @@ The platform is designed around a Retrieval-Augmented Generation (RAG) architect
 
 Financial analysts, researchers, and business teams spend significant time manually reading lengthy annual reports, quarterly filings, and investor disclosures. FinResearch AI aims to streamline this workflow by providing fast, evidence-based answers grounded directly in source documents rather than unverified model memory.
 
-> **Current Status:** Phase 3, Step 3.4 — Common Normalized Document Integration & Unified Ingestion Pipeline completed (`python3 -m backend.app.ingestion.run_ingestion`). All 12 filings (`6` PDFs, `6` HTML/iXBRL) are integrated, idempotent, and verified with `30/30` passing `pytest` tests. Phase 4 (chunking, embeddings, PostgreSQL/`pgvector`, and RAG) has not started yet.
+> **Current Status:** Phase 4, Step 4.2 — Financial-Aware Chunking Implementation completed (`python3 -m backend.app.chunking.run_chunking`). Processed all 12 normalized filings using `BAAI/bge-base-en-v1.5` tokenizer into `14,895` validated `DocumentChunk`s (`0` oversized `> 450` tokens, `100%` citation completeness) and verified `43/43` passing `pytest` tests. Embeddings, PostgreSQL/`pgvector`, and RAG retrieval have not started yet.
 
 ---
 
@@ -69,6 +69,12 @@ Financial analysts, researchers, and business teams spend significant time manua
 | [Phase 3 Step 3.3 Quality Validation Report](reports/phase3_step3_3_html_ixbrl_quality_validation_report.md) | Phase 3, Step 3.3 | Numeric/context/unit/dimension audit, `ixt:fixed-zero` fix, and `27/27` `pytest` pass. |
 | [Phase 3 Step 3.4 Unified Ingestion Report](reports/phase3_step3_4_unified_ingestion_report.md) | Phase 3, Step 3.4 | Unified orchestrator (`run_ingestion`), 12-doc verification, idempotency, and `30/30` `pytest` pass. |
 | [Phase 3 Step 3.4 Integration Hardening Report](reports/phase3_step3_4_integration_test_hardening_report.md) | Phase 3, Step 3.4 | Hardened failure-isolation, duplicate-ID, `.tmp` cleanup, and `36/36` `pytest` pass. |
+| [Chunking Architecture](docs/chunking_architecture.md) | Phase 4, Step 4.1 | End-to-end chunking pipeline, empirical audit findings, and design principles. |
+| [Chunking Strategy](docs/chunking_strategy.md) | Phase 4, Step 4.1 | Four strategies (narrative, table, iXBRL fact, accounting note) and `300–380` token sizing. |
+| [Chunk Metadata Schema](docs/chunk_metadata_schema.md) | Phase 4, Step 4.1 | Unified `DocumentChunk` schema, deterministic chunk IDs, and citation rules. |
+| [Chunk Quality Validation Plan](docs/chunk_quality_validation_plan.md) | Phase 4, Step 4.1 | Automated validation gates (`CQ-001`–`CQ-010`) and measurable quality metrics. |
+| [Phase 4 Step 4.1 Chunking Design Report](reports/phase4_step4_1_chunking_architecture_report.md) | Phase 4, Step 4.1 | Summary of normalized-data audit, design decisions, and Step 4.1 deliverables. |
+| [Phase 4 Step 4.2 Chunking Report](reports/phase4_step4_2_financial_aware_chunking_report.md) | Phase 4, Step 4.2 | Implementation of 4 chunkers, `14,895` validated chunks (`BAAI/bge-base-en-v1.5`), and `43/43` `pytest` pass. |
 
 ---
 
@@ -95,9 +101,15 @@ Financial analysts, researchers, and business teams spend significant time manua
 │   ├── phase3_step3_3_html_ixbrl_parser_report.md
 │   ├── phase3_step3_3_html_ixbrl_quality_validation_report.md
 │   ├── phase3_step3_4_integration_test_hardening_report.md
-│   └── phase3_step3_4_unified_ingestion_report.md
+│   ├── phase3_step3_4_unified_ingestion_report.md
+│   ├── phase4_step4_1_chunking_architecture_report.md
+│   └── phase4_step4_2_financial_aware_chunking_report.md
 └── docs/
     ├── acceptance_criteria.md
+    ├── chunk_metadata_schema.md
+    ├── chunk_quality_validation_plan.md
+    ├── chunking_architecture.md
+    ├── chunking_strategy.md
     ├── data_quality_and_validation.md
     ├── database_architecture.md
     ├── dataset_catalog.md

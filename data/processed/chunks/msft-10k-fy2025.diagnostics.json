@@ -1,0 +1,226 @@
+{
+  "document_id": "msft-10k-fy2025",
+  "source_sha256": "cdff35023ba952a7d86c69c632b928a4c8fac93b99fe534fe36a1791779926e4",
+  "tokenizer": "BAAI/bge-base-en-v1.5",
+  "chunk_count": 1594,
+  "unchunkable_count": 31,
+  "unchunkable_records": [
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_cead3a6a-3173-47fe-99a0-50a69674cd49",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 1911
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_9dae824f-880f-4ede-8e73-fbcf0ad06a46",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 657
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_83f2e5b8-3f3e-46a7-b24e-8ab9095fec0a",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 5727
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_46d1b19c-f40b-4804-a7bd-0cd9e095ea7e",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 2204
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_df9bb988-7643-4641-a7e6-9fc378e46998",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 794
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_97566a5a-f669-495e-b745-9f6d6e7b28a3",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 720
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_7cb281b4-0993-4ed7-a66b-3d69fb0a7639",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 491
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_88fcda5a-d01c-4ba3-9c38-a2e0d1cd91f8",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 576
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_7379c826-7881-4d5e-a28a-ad060fb470a6",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 542
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_fc5656db-f3a0-4bc7-8c9b-60aed18a907f",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 1729
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_8d68db73-8078-4846-8103-789112413201",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 1018
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_5cdb2b71-3d65-4661-afc8-c5e3e8b8c52c",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 585
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_ee4df653-cec9-43ad-9bb3-28b9e95b78b4",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 1464
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_53bd94ef-fa7c-4497-92d1-0774c6403a45",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 535
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_cab8f17f-62ed-4734-838e-4dbbe5ce2ea9",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 741
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_71b6d1f7-87c0-45e8-bfc5-3cbc00bf89c5",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 656
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_4d9ebe9f-2292-4c5f-a379-9a6167970f06",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 653
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_fb6bb846-3f5c-458c-a8a1-10c727a2d867",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 1070
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_d3c9adcd-282d-4e87-99a0-8d6333c2f893",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 782
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_8c4acc11-fdda-4535-bff7-10c1d48f1b97",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 2261
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_960baa24-9a55-4510-af65-a93fa4c522b8",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 518
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_5ec1324f-c001-4a3e-869d-bf62ca245f03",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 875
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_7bffa7c6-3482-4544-b425-26f3b175da9c",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 470
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_42585406-9333-4393-99e6-81e8fb4c3ef0",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 916
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_1d2e1c44-ad90-41df-b9a6-bfa1293e3454",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 647
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_7f967ae4-814d-466a-a8e1-584a8795d9c6",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 658
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_966f2b36-7c7b-40c6-b93e-ef90333ca9b0",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 1073
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_d7befd04-0de2-498a-a433-1db3b6512e65",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 1956
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_141eddc8-2d17-40dc-9c3f-07274a22d63a",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 471
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_d014881e-2e94-4059-b470-55514dbd0ff4",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 465
+    },
+    {
+      "document_id": "msft-10k-fy2025",
+      "record_id": "F_b15f8ac2-03db-4795-860c-4ce5ab87eca9",
+      "record_type": "ixbrl_fact",
+      "reason": "Single iXBRL fact exceeds HARD_MAX_TOKENS",
+      "token_count": 486
+    }
+  ]
+}
