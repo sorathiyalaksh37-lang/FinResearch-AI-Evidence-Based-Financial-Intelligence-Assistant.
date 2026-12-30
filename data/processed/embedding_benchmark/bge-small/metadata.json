@@ -1,0 +1,62 @@
+{
+  "model_key": "bge-small",
+  "model_id": "BAAI/bge-small-en-v1.5",
+  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "status": "VALID",
+  "device": "mps",
+  "precision": "float32",
+  "batch_size": 64,
+  "dimension": 384,
+  "max_seq_length": 512,
+  "parameter_count": 33360000,
+  "query_prefix": "Represent this sentence for searching relevant passages: ",
+  "passage_prefix": "",
+  "normalize_embeddings": true,
+  "pooling_mode": "cls",
+  "corpus_chunks": 15804,
+  "benchmark_queries": 84,
+  "doc_sequence_audit": {
+    "total_texts": 15804,
+    "effective_max_seq_length": 512,
+    "min_tokens": 18,
+    "median_tokens": 293.0,
+    "p95_tokens": 361,
+    "max_tokens": 450,
+    "truncated_count": 0,
+    "truncated_pct": 0.0
+  },
+  "query_sequence_audit": {
+    "total_texts": 84,
+    "effective_max_seq_length": 512,
+    "min_tokens": 24,
+    "median_tokens": 30.0,
+    "p95_tokens": 37,
+    "max_tokens": 43,
+    "truncated_count": 0,
+    "truncated_pct": 0.0
+  },
+  "performance": {
+    "load_time_sec": 54.219,
+    "corpus_encode_time_sec": 208.673,
+    "chunks_per_sec": 75.74,
+    "query_latency_ms": {
+      "mean_ms": 14.374,
+      "median_ms": 12.104,
+      "p95_ms": 20.992,
+      "samples": 84
+    },
+    "process_max_rss_mb": 781.67,
+    "estimated_raw_float32_bytes": 24274944,
+    "estimated_raw_float32_mb": 23.15,
+    "artifact_dir_bytes": 25205367,
+    "artifact_dir_mb": 24.04
+  },
+  "fairness_checks": {
+    "same_corpus_count": true,
+    "same_query_count": 84,
+    "dimension_verified": true,
+    "finite_values": true,
+    "normalized": true,
+    "truncation_reported": true
+  }
+}

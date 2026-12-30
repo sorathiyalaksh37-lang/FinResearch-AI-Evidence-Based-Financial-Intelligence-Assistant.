@@ -2,71 +2,7 @@
   "document_id": "tcs-ar-fy2025",
   "source_sha256": "62ace414871697ed4c7ef34fd235fc3c89ed6208a30afe5ff2e49b5260fd8a57",
   "tokenizer": "BAAI/bge-base-en-v1.5",
-  "chunk_count": 1425,
-  "unchunkable_count": 9,
-  "unchunkable_records": [
-    {
-      "document_id": "tcs-ar-fy2025",
-      "record_id": "tcs-ar-fy2025_p0081_t000",
-      "record_type": "table",
-      "reason": "Table header/caption alone exceeds HARD_MAX_TOKENS",
-      "token_count": 749
-    },
-    {
-      "document_id": "tcs-ar-fy2025",
-      "record_id": "tcs-ar-fy2025_p0082_t000",
-      "record_type": "table_row",
-      "reason": "Single table row + repeated headers exceeds HARD_MAX_TOKENS",
-      "token_count": 490
-    },
-    {
-      "document_id": "tcs-ar-fy2025",
-      "record_id": "tcs-ar-fy2025_p0180_t000",
-      "record_type": "table_row",
-      "reason": "Single table row + repeated headers exceeds HARD_MAX_TOKENS",
-      "token_count": 475
-    },
-    {
-      "document_id": "tcs-ar-fy2025",
-      "record_id": "tcs-ar-fy2025_p0252_t000",
-      "record_type": "table_row",
-      "reason": "Single table row + repeated headers exceeds HARD_MAX_TOKENS",
-      "token_count": 488
-    },
-    {
-      "document_id": "tcs-ar-fy2025",
-      "record_id": "tcs-ar-fy2025_p0254_t002",
-      "record_type": "table_part",
-      "reason": "Table part 4 exceeds HARD_MAX_TOKENS",
-      "token_count": 483
-    },
-    {
-      "document_id": "tcs-ar-fy2025",
-      "record_id": "tcs-ar-fy2025_p0262_t001",
-      "record_type": "table_row",
-      "reason": "Single table row + repeated headers exceeds HARD_MAX_TOKENS",
-      "token_count": 568
-    },
-    {
-      "document_id": "tcs-ar-fy2025",
-      "record_id": "tcs-ar-fy2025_p0308_t000",
-      "record_type": "table_part",
-      "reason": "Table part 10 exceeds HARD_MAX_TOKENS",
-      "token_count": 499
-    },
-    {
-      "document_id": "tcs-ar-fy2025",
-      "record_id": "tcs-ar-fy2025_p0309_t000",
-      "record_type": "table_part",
-      "reason": "Table part 9 exceeds HARD_MAX_TOKENS",
-      "token_count": 463
-    },
-    {
-      "document_id": "tcs-ar-fy2025",
-      "record_id": "tcs-ar-fy2025_p0309_t000",
-      "record_type": "table_part",
-      "reason": "Table part 11 exceeds HARD_MAX_TOKENS",
-      "token_count": 557
-    }
-  ]
+  "chunk_count": 1456,
+  "unchunkable_count": 0,
+  "unchunkable_records": []
 }

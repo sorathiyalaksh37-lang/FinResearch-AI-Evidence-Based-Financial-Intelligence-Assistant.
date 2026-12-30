@@ -2,43 +2,7 @@
   "document_id": "tcs-ar-fy2026",
   "source_sha256": "e63271f157389386caac416cb70d2443b3e864ba35053706135a879d0aaba691",
   "tokenizer": "BAAI/bge-base-en-v1.5",
-  "chunk_count": 1443,
-  "unchunkable_count": 5,
-  "unchunkable_records": [
-    {
-      "document_id": "tcs-ar-fy2026",
-      "record_id": "tcs-ar-fy2026_p0030_t000",
-      "record_type": "table_part",
-      "reason": "Table part 2 exceeds HARD_MAX_TOKENS",
-      "token_count": 499
-    },
-    {
-      "document_id": "tcs-ar-fy2026",
-      "record_id": "tcs-ar-fy2026_p0158_t000",
-      "record_type": "table_part",
-      "reason": "Table part 2 exceeds HARD_MAX_TOKENS",
-      "token_count": 640
-    },
-    {
-      "document_id": "tcs-ar-fy2026",
-      "record_id": "tcs-ar-fy2026_p0231_t000",
-      "record_type": "table_part",
-      "reason": "Table part 4 exceeds HARD_MAX_TOKENS",
-      "token_count": 458
-    },
-    {
-      "document_id": "tcs-ar-fy2026",
-      "record_id": "tcs-ar-fy2026_p0240_t000",
-      "record_type": "table_part",
-      "reason": "Table part 2 exceeds HARD_MAX_TOKENS",
-      "token_count": 641
-    },
-    {
-      "document_id": "tcs-ar-fy2026",
-      "record_id": "tcs-ar-fy2026_p0334_t000",
-      "record_type": "table_part",
-      "reason": "Table part 2 exceeds HARD_MAX_TOKENS",
-      "token_count": 571
-    }
-  ]
+  "chunk_count": 1464,
+  "unchunkable_count": 0,
+  "unchunkable_records": []
 }

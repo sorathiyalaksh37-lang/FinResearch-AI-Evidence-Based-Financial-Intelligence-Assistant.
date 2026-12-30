@@ -2,15 +2,7 @@
   "document_id": "reliance-ar-fy2025",
   "source_sha256": "bb541a68a0440fd4e27527afbb79f9a0e7584ae430fe9af244700709cacc0769",
   "tokenizer": "BAAI/bge-base-en-v1.5",
-  "chunk_count": 1174,
-  "unchunkable_count": 1,
-  "unchunkable_records": [
-    {
-      "document_id": "reliance-ar-fy2025",
-      "record_id": "reliance-ar-fy2025_p0011_t000",
-      "record_type": "table",
-      "reason": "Table header/caption alone exceeds HARD_MAX_TOKENS",
-      "token_count": 759
-    }
-  ]
+  "chunk_count": 1179,
+  "unchunkable_count": 0,
+  "unchunkable_records": []
 }

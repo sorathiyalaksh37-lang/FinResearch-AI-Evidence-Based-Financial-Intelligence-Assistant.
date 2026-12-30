@@ -10,7 +10,7 @@ The platform is designed around a Retrieval-Augmented Generation (RAG) architect
 
 Financial analysts, researchers, and business teams spend significant time manually reading lengthy annual reports, quarterly filings, and investor disclosures. FinResearch AI aims to streamline this workflow by providing fast, evidence-based answers grounded directly in source documents rather than unverified model memory.
 
-> **Current Status:** Phase 4, Step 4.2 — Financial-Aware Chunking Implementation completed (`python3 -m backend.app.chunking.run_chunking`). Processed all 12 normalized filings using `BAAI/bge-base-en-v1.5` tokenizer into `14,895` validated `DocumentChunk`s (`0` oversized `> 450` tokens, `100%` citation completeness) and verified `43/43` passing `pytest` tests. Embeddings, PostgreSQL/`pgvector`, and RAG retrieval have not started yet.
+> **Current Status:** Phase 4, Step 4.3 — Chunk Quality Validation & CQ-005 Remediation completed. Audited all `12` documents and `15,804` chunks (`0` missing blocks/tables/cells/headers/iXBRL facts, `0` invalid citations, `0` oversized `> 450` tokens, `51/51` passing `pytest` tests). Embeddings, PostgreSQL/`pgvector`, and RAG retrieval have not started yet.
 
 ---
 
@@ -75,6 +75,11 @@ Financial analysts, researchers, and business teams spend significant time manua
 | [Chunk Quality Validation Plan](docs/chunk_quality_validation_plan.md) | Phase 4, Step 4.1 | Automated validation gates (`CQ-001`–`CQ-010`) and measurable quality metrics. |
 | [Phase 4 Step 4.1 Chunking Design Report](reports/phase4_step4_1_chunking_architecture_report.md) | Phase 4, Step 4.1 | Summary of normalized-data audit, design decisions, and Step 4.1 deliverables. |
 | [Phase 4 Step 4.2 Chunking Report](reports/phase4_step4_2_financial_aware_chunking_report.md) | Phase 4, Step 4.2 | Implementation of 4 chunkers, `14,895` validated chunks (`BAAI/bge-base-en-v1.5`), and `43/43` `pytest` pass. |
+| [Phase 4 Step 4.2 Unchunkable Audit Report](reports/phase4_step4_2_unchunkable_record_audit_report.md) | Phase 4, Step 4.2 | Audit & full recovery of all `169` unchunkable records (`15,794` chunks, `0` remaining, `45/45` tests). |
+| [Phase 4 Step 4.3 Chunk Quality Validation Report](reports/phase4_step4_3_chunk_quality_validation_report.md) | Phase 4, Step 4.3 | Full quality audit across `15,794` chunks (`CQ-001`–`CQ-010`, `49/49` `pytest` pass). |
+| [Phase 4 Step 4.3 Sample Inspection Report](reports/phase4_step4_3_manual_sample_inspection.md) | Phase 4, Step 4.3 | Deterministic 14-sample inspection across Apple, Microsoft, Reliance, and TCS. |
+| [Phase 4 Step 4.3 CQ-005 Table Audit](reports/phase4_step4_3_cq005_table_audit_report.md) | Phase 4, Step 4.3 | Cell-by-cell audit of 10 flagged tables (`col 0` truncation defect identified, `50/50` tests). |
+| [Phase 4 Step 4.3 CQ-005 Remediation](reports/phase4_step4_3_cq005_remediation_report.md) | Phase 4, Step 4.3 | Final fix for `col 0` truncation, 1-col rows, zero-overlap cells, and `15,804` validated chunks (`51/51` tests). |
 
 ---
 
@@ -103,7 +108,12 @@ Financial analysts, researchers, and business teams spend significant time manua
 │   ├── phase3_step3_4_integration_test_hardening_report.md
 │   ├── phase3_step3_4_unified_ingestion_report.md
 │   ├── phase4_step4_1_chunking_architecture_report.md
-│   └── phase4_step4_2_financial_aware_chunking_report.md
+│   ├── phase4_step4_2_financial_aware_chunking_report.md
+│   ├── phase4_step4_2_unchunkable_record_audit_report.md
+│   ├── phase4_step4_3_chunk_quality_validation_report.md
+│   ├── phase4_step4_3_cq005_remediation_report.md
+│   ├── phase4_step4_3_cq005_table_audit_report.md
+│   └── phase4_step4_3_manual_sample_inspection.md
 └── docs/
     ├── acceptance_criteria.md
     ├── chunk_metadata_schema.md

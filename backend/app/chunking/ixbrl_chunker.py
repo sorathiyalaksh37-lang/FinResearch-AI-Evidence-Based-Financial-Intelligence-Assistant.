@@ -11,7 +11,9 @@ from backend.app.chunking.base import (
     IXBRL_MAX_TOKENS,
     ChunkerDraft,
     UnchunkableRecord,
+    split_sentences,
 )
+from backend.app.chunking.narrative_chunker import _split_long_sentence_by_tokens
 from backend.app.chunking.tokenizer import TokenizerInterface
 from backend.app.schemas.chunk import ChunkType
 from backend.app.schemas.normalized_document import NormalizedDocument, StatementScope
@@ -137,15 +139,84 @@ def chunk_ixbrl_facts(
 
             single_tokens = tokenizer.count_tokens(f"{ctx_header}\n{f_line}")
             if not cur_facts and single_tokens > HARD_MAX_TOKENS:
-                unchunkable.append(
-                    UnchunkableRecord(
-                        document_id=doc.document_id,
-                        record_id=f["fact_id"],
-                        record_type="ixbrl_fact",
-                        reason="Single iXBRL fact exceeds HARD_MAX_TOKENS",
-                        token_count=single_tokens,
+                # Safe fallback for oversized ix:nonNumeric text-block facts:
+                # split text at sentence boundaries while preserving fact_id, context, dimensions, and anchor
+                raw_text = f.get("raw_value") or ""
+                if f.get("ixbrl_type") == "ix:nonNumeric" and raw_text.strip():
+                    anchor = (f.get("source_reference") or {}).get("html_anchor") or "#ixbrl"
+                    fact_prefix = (
+                        f"{ctx_header}\n"
+                        f"- {f['concept_name']} | id={f['fact_id']} | anchor={anchor}"
                     )
-                )
+                    max_body = max(50, IXBRL_MAX_TOKENS - tokenizer.count_tokens(fact_prefix + "\n"))
+                    sentences = split_sentences(raw_text)
+                    units: list[str] = []
+                    for s in sentences:
+                        if len(tokenizer.encode(s)) > max_body:
+                            units.extend(_split_long_sentence_by_tokens(s, max_body, tokenizer))
+                        else:
+                            units.append(s)
+
+                    sub_parts: list[str] = []
+                    cur_s: list[str] = []
+                    for u in units:
+                        cand = " ".join(cur_s + [u]).strip()
+                        if cur_s and tokenizer.count_tokens(f"{fact_prefix}\n{cand}") > IXBRL_MAX_TOKENS:
+                            sub_parts.append(" ".join(cur_s).strip())
+                            cur_s = [u]
+                        else:
+                            cur_s.append(u)
+                    if cur_s:
+                        sub_parts.append(" ".join(cur_s).strip())
+
+                    total_sub = len(sub_parts)
+                    for sub_i, sp in enumerate(sub_parts, start=1):
+                        sub_content = f"{fact_prefix} (Part {sub_i}/{total_sub})\n{sp}"
+                        sub_toks = tokenizer.count_tokens(sub_content)
+                        if sub_toks <= HARD_MAX_TOKENS:
+                            drafts.append(
+                                ChunkerDraft(
+                                    chunk_type=ChunkType.IXBRL_FACT_GROUP,
+                                    content=sub_content,
+                                    token_count=sub_toks,
+                                    section_title=f"iXBRL Facts ({ctx_ref})",
+                                    section_hierarchy=[scope.value, "iXBRL Facts", ctx_ref],
+                                    reporting_basis=scope,
+                                    html_anchor=anchor,
+                                    ixbrl_fact_ids=[f["fact_id"]],
+                                    metadata={
+                                        "context_ref": ctx_ref,
+                                        "period_type": p_type,
+                                        "period_start": sample.get("period_start"),
+                                        "period_end": sample.get("period_end"),
+                                        "instant_date": sample.get("instant_date"),
+                                        "dimensions": dims,
+                                        "entity_identifier": entity,
+                                        "fact_part": sub_i,
+                                        "fact_total_parts": total_sub,
+                                    },
+                                )
+                            )
+                        else:
+                            unchunkable.append(
+                                UnchunkableRecord(
+                                    document_id=doc.document_id,
+                                    record_id=f["fact_id"],
+                                    record_type="ixbrl_fact",
+                                    reason="Oversized iXBRL fact sub-part exceeded HARD_MAX_TOKENS",
+                                    token_count=sub_toks,
+                                )
+                            )
+                else:
+                    unchunkable.append(
+                        UnchunkableRecord(
+                            document_id=doc.document_id,
+                            record_id=f["fact_id"],
+                            record_type="ixbrl_fact",
+                            reason="Single iXBRL fact exceeds HARD_MAX_TOKENS",
+                            token_count=single_tokens,
+                        )
+                    )
                 continue
 
             cur_facts.append(f)

@@ -256,3 +256,86 @@ def test_deterministic_ids_and_idempotent_pipeline(tmp_path: Path, bge_tokenizer
     assert res3["summary"]["completed"] == 1
     c3 = [DocumentChunk.model_validate_json(ln) for ln in (chunks_dir / "test-pdf-fy2025.jsonl").read_text().splitlines() if ln.strip()]
     assert [x.chunk_id for x in c1] == [x.chunk_id for x in c3]
+
+
+def test_oversized_ixbrl_nonnumeric_fact_splitting(bge_tokenizer: BGETokenizer) -> None:
+    long_note = " ".join(
+        [f"Accounting policy sentence {i} describes revenue recognition timing and obligations." for i in range(60)]
+    )
+    facts = [
+        {
+            "fact_id": "f_long_note",
+            "ixbrl_type": "ix:nonNumeric",
+            "concept_name": "us-gaap:RevenueRecognitionPolicyTextBlock",
+            "raw_value": long_note,
+            "numeric_value": None,
+            "is_nil": False,
+            "unit_measure": None,
+            "context_ref": "ctx_dur",
+            "entity_identifier": "0000320193",
+            "period_type": "duration",
+            "period_start": "2024-10-01",
+            "period_end": "2025-09-30",
+            "dimensions": {"us-gaap:SegmentAxis": "aapl:AmericasMember"},
+            "source_reference": {
+                "document_id": "test-us-fy2025",
+                "citation_reference_type": "SECTION_AND_HTML_ANCHOR",
+                "page_number": None,
+                "html_anchor": "#f_long_note",
+                "sec_accession_number": "0000320193-25-000079",
+            },
+        }
+    ]
+    doc = _make_html_doc([], facts)
+    drafts, unchunkable = chunk_ixbrl_facts(doc, bge_tokenizer)
+    assert not unchunkable
+    assert len(drafts) >= 2
+    for d in drafts:
+        assert d.token_count <= 450
+        assert d.ixbrl_fact_ids == ["f_long_note"]
+        assert d.html_anchor == "#f_long_note"
+        assert d.metadata["context_ref"] == "ctx_dur"
+        assert "aapl:AmericasMember" in d.content
+    # Verify all sentences from long_note are covered across sub-parts
+    combined = " ".join(d.content for d in drafts)
+    assert "Accounting policy sentence 0" in combined
+    assert "Accounting policy sentence 59" in combined
+
+
+def test_wide_table_column_group_and_long_cell_fallbacks(bge_tokenizer: BGETokenizer) -> None:
+    ref = SourceReference(document_id="test-pdf-fy2025", citation_reference_type=CitationReferenceType.PAGE_NUMBER, page_number=12)
+
+    # 1. Wide 45-column table row (> 420 tokens)
+    headers = [["Entity Name"] + [f"MetricCol{i}Value" for i in range(1, 45)]]
+    row = ["Subsidiary Alpha Ltd"] + [f"{1000 + i}.50" for i in range(1, 45)]
+    wide_tbl = TableData(headers=headers, rows=[row], row_count=1, col_count=45, table_index_on_page=0, caption="Subsidiary Matrix")
+    wide_blk = ContentBlock(
+        block_id="tbl_wide", content_type=ContentType.TABLE, section_title="Subsidiaries",
+        statement_scope=StatementScope.CONSOLIDATED, text="wide", table_data=wide_tbl, source_reference=ref,
+    )
+
+    # 2. Header-only narrative box > 450 tokens
+    long_hdr = " ".join([f"Narrative box sentence {i} explains corporate strategy." for i in range(55)])
+    hdr_tbl = TableData(headers=[["Topic", long_hdr]], rows=[], row_count=0, col_count=2, table_index_on_page=1)
+    hdr_blk = ContentBlock(
+        block_id="tbl_hdr_only", content_type=ContentType.TABLE, section_title="Overview",
+        statement_scope=StatementScope.GENERAL, text="hdr", table_data=hdr_tbl, source_reference=ref,
+    )
+
+    doc = _make_pdf_doc([wide_blk, hdr_blk])
+    d_wide, u_wide = chunk_table_block(doc, wide_blk, bge_tokenizer)
+    assert not u_wide
+    assert len(d_wide) >= 2
+    for d in d_wide:
+        assert d.token_count <= 450
+        assert "Subsidiary Alpha Ltd" in d.content  # row label repeated in every column group
+        assert d.table_id == "tbl_wide"
+        assert d.reporting_basis == StatementScope.CONSOLIDATED
+
+    d_hdr, u_hdr = chunk_table_block(doc, hdr_blk, bge_tokenizer)
+    assert not u_hdr
+    assert len(d_hdr) >= 2
+    assert all(d.token_count <= 450 and d.table_id == "tbl_hdr_only" for d in d_hdr)
+    combined_hdr = " ".join(d.content for d in d_hdr)
+    assert "Narrative box sentence 0" in combined_hdr
+    assert "Narrative box sentence 54" in combined_hdr

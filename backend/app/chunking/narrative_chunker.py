@@ -21,13 +21,38 @@ def _split_long_sentence_by_tokens(
     sentence: str,
     max_body_tokens: int,
     tokenizer: TokenizerInterface,
+    overlap_tokens: int = 10,
 ) -> list[str]:
     """Fallback splitter used ONLY when a single sentence exceeds max_body_tokens."""
+    if overlap_tokens == 0:
+        words = sentence.split()
+        if not words:
+            return []
+        parts: list[str] = []
+        cur: list[str] = []
+        for w in words:
+            cand = " ".join(cur + [w])
+            if cur and tokenizer.count_tokens(cand) > max_body_tokens:
+                parts.append(" ".join(cur))
+                cur = [w]
+            elif not cur and tokenizer.count_tokens(w) > max_body_tokens:
+                ids = tokenizer.encode(w)
+                for start in range(0, len(ids), max(1, max_body_tokens)):
+                    piece = tokenizer.decode(ids[start : start + max_body_tokens])
+                    if piece:
+                        parts.append(piece)
+                cur = []
+            else:
+                cur.append(w)
+        if cur:
+            parts.append(" ".join(cur))
+        return parts
+
     ids = tokenizer.encode(sentence)
     if len(ids) <= max_body_tokens:
         return [sentence]
-    parts: list[str] = []
-    step = max(1, max_body_tokens - 10)
+    parts = []
+    step = max(1, max_body_tokens - max(0, overlap_tokens))
     for start in range(0, len(ids), step):
         piece = tokenizer.decode(ids[start : start + max_body_tokens])
         if piece:
