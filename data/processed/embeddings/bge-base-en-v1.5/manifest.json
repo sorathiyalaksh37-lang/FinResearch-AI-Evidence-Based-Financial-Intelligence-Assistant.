@@ -1,0 +1,31 @@
+{
+  "status": "COMPLETED",
+  "model_name": "BAAI/bge-base-en-v1.5",
+  "model_revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+  "embedding_dimension": 768,
+  "normalize_embeddings": true,
+  "pooling_mode": "cls",
+  "precision": "float32",
+  "device": "mps",
+  "batch_size": 32,
+  "eligible_chunks": 15804,
+  "generated_embeddings": 15804,
+  "failed_count": 0,
+  "failed_records": [],
+  "sequence_length_audit": {
+    "total_texts": 15804,
+    "effective_max_seq_length": 512,
+    "min_tokens": 18,
+    "median_tokens": 293.0,
+    "p95_tokens": 361,
+    "max_tokens": 450,
+    "truncated_count": 0,
+    "truncated_pct": 0.0
+  },
+  "encode_time_sec": 650.939,
+  "chunks_per_sec": 24.28,
+  "vectors_file": "vectors.npy",
+  "vectors_sha256": "1c8e0d8faec61b4674a4cd4e55feba6f1c03acd4e849f1eeb3f82a83b05b0ac9",
+  "records_file": "records.jsonl",
+  "records_sha256": "19fa34b1727a59e72091bdf41f6a00b60182ad533a6f157c8ba2597a8ce8f54c"
+}

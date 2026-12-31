@@ -5,7 +5,7 @@
   "status": "VALID",
   "device": "mps",
   "precision": "float32",
-  "batch_size": 64,
+  "batch_size": 32,
   "dimension": 384,
   "max_seq_length": 512,
   "parameter_count": 33360000,
@@ -14,7 +14,7 @@
   "normalize_embeddings": true,
   "pooling_mode": "cls",
   "corpus_chunks": 15804,
-  "benchmark_queries": 84,
+  "benchmark_queries": 48,
   "doc_sequence_audit": {
     "total_texts": 15804,
     "effective_max_seq_length": 512,
@@ -26,34 +26,34 @@
     "truncated_pct": 0.0
   },
   "query_sequence_audit": {
-    "total_texts": 84,
+    "total_texts": 48,
     "effective_max_seq_length": 512,
-    "min_tokens": 24,
+    "min_tokens": 25,
     "median_tokens": 30.0,
-    "p95_tokens": 37,
-    "max_tokens": 43,
+    "p95_tokens": 36,
+    "max_tokens": 38,
     "truncated_count": 0,
     "truncated_pct": 0.0
   },
   "performance": {
-    "load_time_sec": 54.219,
-    "corpus_encode_time_sec": 208.673,
-    "chunks_per_sec": 75.74,
+    "load_time_sec": 6.146,
+    "corpus_encode_time_sec": 179.214,
+    "chunks_per_sec": 88.18,
     "query_latency_ms": {
-      "mean_ms": 14.374,
-      "median_ms": 12.104,
-      "p95_ms": 20.992,
-      "samples": 84
+      "mean_ms": 8.493,
+      "median_ms": 7.463,
+      "p95_ms": 13.228,
+      "samples": 48
     },
-    "process_max_rss_mb": 781.67,
+    "process_max_rss_mb": 1105.39,
     "estimated_raw_float32_bytes": 24274944,
     "estimated_raw_float32_mb": 23.15,
-    "artifact_dir_bytes": 25205367,
-    "artifact_dir_mb": 24.04
+    "artifact_dir_bytes": 25147598,
+    "artifact_dir_mb": 23.98
   },
   "fairness_checks": {
     "same_corpus_count": true,
-    "same_query_count": 84,
+    "same_query_count": 48,
     "dimension_verified": true,
     "finite_values": true,
     "normalized": true,

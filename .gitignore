@@ -3,4 +3,6 @@ __pycache__/
 .pytest_cache/
 .env
 *.tmp
+*.npy
+data/processed/embeddings/*/records.jsonl
 .DS_Store

@@ -1,4 +1,4 @@
-"""Candidate embedding model specifications for Phase 4 Step 4.4 benchmarking."""
+"""Candidate embedding model specifications for Phase 4 Step 4.4 benchmarking (BGE two-model)."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ class CandidateModelSpec(BaseModel):
     query_prefix: str = Field(default="")
     passage_prefix: str = Field(default="")
     normalize_embeddings: bool = Field(default=True)
-    pooling_mode: str = Field(default="cls_or_mean")
+    pooling_mode: str = Field(default="cls")
     precision: str = Field(default="float32")
 
 
@@ -40,28 +40,6 @@ CANDIDATE_MODELS: dict[str, CandidateModelSpec] = {
         passage_prefix="",
         normalize_embeddings=True,
         pooling_mode="cls",
-        precision="float32",
-    ),
-    "e5-base": CandidateModelSpec(
-        model_key="e5-base",
-        model_id="intfloat/e5-base-v2",
-        expected_dimension=768,
-        declared_max_seq_length=512,
-        query_prefix="query: ",
-        passage_prefix="passage: ",
-        normalize_embeddings=True,
-        pooling_mode="mean",
-        precision="float32",
-    ),
-    "minilm": CandidateModelSpec(
-        model_key="minilm",
-        model_id="sentence-transformers/all-MiniLM-L6-v2",
-        expected_dimension=384,
-        declared_max_seq_length=256,
-        query_prefix="",
-        passage_prefix="",
-        normalize_embeddings=True,
-        pooling_mode="mean",
         precision="float32",
     ),
 }

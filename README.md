@@ -10,7 +10,7 @@ The platform is designed around a Retrieval-Augmented Generation (RAG) architect
 
 Financial analysts, researchers, and business teams spend significant time manually reading lengthy annual reports, quarterly filings, and investor disclosures. FinResearch AI aims to streamline this workflow by providing fast, evidence-based answers grounded directly in source documents rather than unverified model memory.
 
-> **Current Status:** Phase 4, Step 4.3 — Chunk Quality Validation & CQ-005 Remediation completed. Audited all `12` documents and `15,804` chunks (`0` missing blocks/tables/cells/headers/iXBRL facts, `0` invalid citations, `0` oversized `> 450` tokens, `51/51` passing `pytest` tests). Embeddings, PostgreSQL/`pgvector`, and RAG retrieval have not started yet.
+> **Current Status:** Phase 4, Step 4.8 — SQL & Vector Data Ingestion Pipeline completed (modular `sql_ingestion`, `vector_ingestion`, `ingestion_validator`, and `ingest_all` CLI with `--dry-run`, `--verify-only`, stale-embedding guard, `15,804` chunks & embeddings preserved, `77/77` passing `pytest` tests). Step 4.9 and hybrid retrieval (FTS + RRF) have not started yet.
 
 ---
 
@@ -80,6 +80,13 @@ Financial analysts, researchers, and business teams spend significant time manua
 | [Phase 4 Step 4.3 Sample Inspection Report](reports/phase4_step4_3_manual_sample_inspection.md) | Phase 4, Step 4.3 | Deterministic 14-sample inspection across Apple, Microsoft, Reliance, and TCS. |
 | [Phase 4 Step 4.3 CQ-005 Table Audit](reports/phase4_step4_3_cq005_table_audit_report.md) | Phase 4, Step 4.3 | Cell-by-cell audit of 10 flagged tables (`col 0` truncation defect identified, `50/50` tests). |
 | [Phase 4 Step 4.3 CQ-005 Remediation](reports/phase4_step4_3_cq005_remediation_report.md) | Phase 4, Step 4.3 | Final fix for `col 0` truncation, 1-col rows, zero-overlap cells, and `15,804` validated chunks (`51/51` tests). |
+| [Phase 4 Step 4.4 Benchmark Dataset Report](reports/phase4_step4_4_embedding_benchmark_dataset_report.md) | Phase 4, Step 4.4 | `48`-query ground-truth evaluation dataset across 4 companies, 4 chunk types, and 12 categories. |
+| [Phase 4 Step 4.4 Embedding Benchmark Report](reports/phase4_step4_4_embedding_model_benchmark_report.md) | Phase 4, Step 4.4 | Two-model BGE benchmark (`bge-base` vs `bge-small` on `15,804` chunks) & model recommendation (`58/58` tests). |
+| [Phase 4 Step 4.5 Production Embeddings & pgvector Report](reports/phase4_step4_5_production_embedding_and_pgvector_ingestion_report.md) | Phase 4, Step 4.5 | `15,804` `BAAI/bge-base-en-v1.5` embeddings generated, idempotently ingested into `pgvector`, and verified (`63/63` tests). |
+| [Implemented Database Schema & Migrations](docs/database_schema_and_migrations.md) | Phase 4, Step 4.7 | Actual implemented PostgreSQL + `pgvector` schema, constraints, indexes, and `migrator.py` guide. |
+| [Phase 4 Step 4.6 PostgreSQL & pgvector Verification Report](reports/phase4_step4_6_postgresql_pgvector_setup_report.md) | Phase 4, Step 4.6 | PostgreSQL 18.7 & `pgvector 1.0.0` infrastructure audit, pooling/timeout hardening, health check (`68/68` tests). |
+| [Phase 4 Step 4.7 Database Schema & Migration Report](reports/phase4_step4_7_database_schema_and_migration_report.md) | Phase 4, Step 4.7 | `schema_migrations` baseline, SHA-256 checksum & advisory-lock migration manager, `15,804` rows preserved (`72/72` tests). |
+| [Phase 4 Step 4.8 SQL & Vector Ingestion Report](reports/phase4_step4_8_sql_vector_data_ingestion_report.md) | Phase 4, Step 4.8 | Modular SQL/vector ingestion, stale-embedding guard, `--dry-run`/`--verify-only`, `15,804` rows preserved (`77/77` tests). |
 
 ---
 

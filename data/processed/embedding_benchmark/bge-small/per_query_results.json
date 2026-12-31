@@ -64,128 +64,6 @@
     "query_id": "Q-002",
     "query_category": "exact_metric",
     "companies": [
-      "Apple Inc."
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00142:b4c7b28d5f50",
-        "score": 0.852844
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00157:ece57b5a1f42",
-        "score": 0.845625
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:narrative:00139:53871ac95811",
-        "score": 0.834917
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00328:68377175a969",
-        "score": 0.82255
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00361:1ea190463dc8",
-        "score": 0.81847
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00312:2e950372fd03",
-        "score": 0.816949
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00329:d6259fb46f30",
-        "score": 0.816716
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00313:aa1747e99359",
-        "score": 0.809895
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:table:00114:b9c1d7769f2d",
-        "score": 0.807498
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00362:47d9130d6e62",
-        "score": 0.805356
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-003",
-    "query_category": "exact_metric",
-    "companies": [
-      "Apple Inc."
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00394:ccc00c803726",
-        "score": 0.822442
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00483:25c467e36bcc",
-        "score": 0.820669
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00461:bc3475faf933",
-        "score": 0.817969
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00383:6d4329cd0d27",
-        "score": 0.817288
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00428:f5f1a29ee65e",
-        "score": 0.814402
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00511:867ead4ffc9d",
-        "score": 0.811377
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00410:de34ce342f22",
-        "score": 0.810308
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00472:9a09b9b2f983",
-        "score": 0.809873
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00462:55dfd8b95812",
-        "score": 0.809498
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00387:e3ef46130a6f",
-        "score": 0.807706
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-004",
-    "query_category": "exact_metric",
-    "companies": [
       "Microsoft Corporation"
     ],
     "expected_reporting_basis": "CONSOLIDATED",
@@ -244,7 +122,7 @@
     }
   },
   {
-    "query_id": "Q-005",
+    "query_id": "Q-003",
     "query_category": "exact_metric",
     "companies": [
       "Microsoft Corporation"
@@ -305,54 +183,176 @@
     }
   },
   {
-    "query_id": "Q-006",
+    "query_id": "Q-004",
     "query_category": "exact_metric",
     "companies": [
-      "Microsoft Corporation"
+      "Apple Inc."
     ],
     "expected_reporting_basis": "CONSOLIDATED",
     "multi_evidence": false,
     "multi_document": false,
     "top_10": [
       {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00774:5a9e7661e8ed",
-        "score": 0.775153
+        "chunk_id": "aapl-10k-fy2025:narrative:00142:b4c7b28d5f50",
+        "score": 0.852844
       },
       {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00753:bf47251205f5",
-        "score": 0.771412
+        "chunk_id": "aapl-10k-fy2026:narrative:00157:ece57b5a1f42",
+        "score": 0.845625
       },
       {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00607:9491f6294fdf",
-        "score": 0.771269
+        "chunk_id": "aapl-10k-fy2024:narrative:00139:53871ac95811",
+        "score": 0.834917
       },
       {
-        "chunk_id": "msft-10k-fy2025:table:00129:ea1d46068a72",
-        "score": 0.769007
+        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00328:68377175a969",
+        "score": 0.82255
       },
       {
-        "chunk_id": "msft-10k-fy2026:narrative:00128:581b69203b7f",
-        "score": 0.766896
+        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00361:1ea190463dc8",
+        "score": 0.81847
       },
       {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00780:fbd1e586acb5",
-        "score": 0.765144
+        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00312:2e950372fd03",
+        "score": 0.816949
       },
       {
-        "chunk_id": "msft-10k-fy2026:table:00355:2a23b26f45d9",
-        "score": 0.765102
+        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00329:d6259fb46f30",
+        "score": 0.816716
       },
       {
-        "chunk_id": "msft-10k-fy2025:table:00347:a7798b413b2a",
-        "score": 0.764646
+        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00313:aa1747e99359",
+        "score": 0.809895
       },
       {
-        "chunk_id": "msft-10k-fy2026:narrative:00168:5a99b5c7422b",
-        "score": 0.764228
+        "chunk_id": "aapl-10k-fy2025:table:00114:b9c1d7769f2d",
+        "score": 0.807498
       },
       {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00744:f9d96b50c7a7",
-        "score": 0.763744
+        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00362:47d9130d6e62",
+        "score": 0.805356
+      }
+    ],
+    "metrics": {
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "precision_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.0
+    }
+  },
+  {
+    "query_id": "Q-005",
+    "query_category": "financial_statement",
+    "companies": [
+      "Reliance Industries Limited"
+    ],
+    "expected_reporting_basis": "CONSOLIDATED",
+    "multi_evidence": false,
+    "multi_document": false,
+    "top_10": [
+      {
+        "chunk_id": "reliance-ar-fy2026:narrative:00795:32d07241cd0c",
+        "score": 0.869038
+      },
+      {
+        "chunk_id": "reliance-ar-fy2024:narrative:00848:91accfd01c5f",
+        "score": 0.855871
+      },
+      {
+        "chunk_id": "reliance-ar-fy2024:narrative:00952:4ce78767ccf8",
+        "score": 0.855526
+      },
+      {
+        "chunk_id": "reliance-ar-fy2024:narrative:01015:a274502f8a9a",
+        "score": 0.855526
+      },
+      {
+        "chunk_id": "reliance-ar-fy2024:narrative:01035:15b2a330ea0b",
+        "score": 0.855526
+      },
+      {
+        "chunk_id": "reliance-ar-fy2024:narrative:00857:4799b1d2e406",
+        "score": 0.850241
+      },
+      {
+        "chunk_id": "reliance-ar-fy2025:narrative:00715:e0415ae525c4",
+        "score": 0.848902
+      },
+      {
+        "chunk_id": "reliance-ar-fy2024:narrative:00851:0524ec26be64",
+        "score": 0.846696
+      },
+      {
+        "chunk_id": "reliance-ar-fy2024:narrative:01101:725d99733d5a",
+        "score": 0.845561
+      },
+      {
+        "chunk_id": "reliance-ar-fy2026:narrative:01190:1a589fac5bf1",
+        "score": 0.840697
+      }
+    ],
+    "metrics": {
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "precision_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.0
+    }
+  },
+  {
+    "query_id": "Q-006",
+    "query_category": "financial_statement",
+    "companies": [
+      "Tata Consultancy Services Limited"
+    ],
+    "expected_reporting_basis": "CONSOLIDATED",
+    "multi_evidence": false,
+    "multi_document": false,
+    "top_10": [
+      {
+        "chunk_id": "tcs-ar-fy2026:narrative:00645:d22cfeaf089e",
+        "score": 0.89277
+      },
+      {
+        "chunk_id": "tcs-ar-fy2024:narrative:00745:9e6485ef1c71",
+        "score": 0.885571
+      },
+      {
+        "chunk_id": "tcs-ar-fy2025:narrative:00775:c728da86480a",
+        "score": 0.883667
+      },
+      {
+        "chunk_id": "tcs-ar-fy2025:narrative:00770:0edad275cf9b",
+        "score": 0.860395
+      },
+      {
+        "chunk_id": "tcs-ar-fy2026:narrative:00593:5b0c338ba1d2",
+        "score": 0.860026
+      },
+      {
+        "chunk_id": "tcs-ar-fy2026:narrative:00651:f0a3d9bbd4cd",
+        "score": 0.857617
+      },
+      {
+        "chunk_id": "tcs-ar-fy2025:narrative:00383:62a43011124c",
+        "score": 0.85541
+      },
+      {
+        "chunk_id": "tcs-ar-fy2024:narrative:00750:ccb57816e87e",
+        "score": 0.846089
+      },
+      {
+        "chunk_id": "tcs-ar-fy2026:narrative:00655:12c2cc45e469",
+        "score": 0.844283
+      },
+      {
+        "chunk_id": "tcs-ar-fy2024:narrative:00705:70bb1afdaa9a",
+        "score": 0.844208
       }
     ],
     "metrics": {
@@ -367,53 +367,53 @@
   },
   {
     "query_id": "Q-007",
-    "query_category": "exact_metric",
+    "query_category": "financial_statement",
     "companies": [
-      "Apple Inc."
+      "Reliance Industries Limited"
     ],
     "expected_reporting_basis": "CONSOLIDATED",
     "multi_evidence": false,
     "multi_document": false,
     "top_10": [
       {
-        "chunk_id": "aapl-10k-fy2026:narrative:00112:4c83bd131978",
-        "score": 0.811132
+        "chunk_id": "reliance-ar-fy2026:narrative:00789:49d169a0de7f",
+        "score": 0.854824
       },
       {
-        "chunk_id": "aapl-10k-fy2025:narrative:00095:7c8f97fa7cc9",
-        "score": 0.794054
+        "chunk_id": "reliance-ar-fy2024:narrative:00799:5b92beb10768",
+        "score": 0.852254
       },
       {
-        "chunk_id": "aapl-10k-fy2024:narrative:00092:ae57cc067e26",
-        "score": 0.792349
+        "chunk_id": "reliance-ar-fy2025:narrative:00711:64aa7a087aa7",
+        "score": 0.84906
       },
       {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00394:7bd1f19eb852",
-        "score": 0.771967
+        "chunk_id": "reliance-ar-fy2026:narrative:01190:1a589fac5bf1",
+        "score": 0.8449
       },
       {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00415:da9260c96b0f",
-        "score": 0.770079
+        "chunk_id": "reliance-ar-fy2024:narrative:00765:0a9d85a1ad02",
+        "score": 0.838468
       },
       {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00458:cabc3d8fed16",
-        "score": 0.769951
+        "chunk_id": "reliance-ar-fy2025:narrative:01155:bcef00acd6aa",
+        "score": 0.833272
       },
       {
-        "chunk_id": "aapl-10k-fy2025:narrative:00164:cc469cfdca3e",
-        "score": 0.767594
+        "chunk_id": "reliance-ar-fy2026:narrative:01242:24da1b8d42e8",
+        "score": 0.831653
       },
       {
-        "chunk_id": "aapl-10k-fy2026:narrative:00180:97b2456c8f05",
-        "score": 0.764458
+        "chunk_id": "reliance-ar-fy2026:narrative:00960:7fe9b22338b3",
+        "score": 0.828724
       },
       {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00513:170effc5c684",
-        "score": 0.761187
+        "chunk_id": "reliance-ar-fy2025:narrative:00695:adc9a6a16d3c",
+        "score": 0.827338
       },
       {
-        "chunk_id": "aapl-10k-fy2024:table:00162:cc3e45ef9654",
-        "score": 0.760843
+        "chunk_id": "reliance-ar-fy2026:table:00794:64c0b288131f",
+        "score": 0.826997
       }
     ],
     "metrics": {
@@ -489,738 +489,6 @@
   },
   {
     "query_id": "Q-009",
-    "query_category": "financial_statement",
-    "companies": [
-      "Apple Inc."
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00126:3a15bb433c4e",
-        "score": 0.835956
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00141:cd77e1227ebd",
-        "score": 0.833051
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:narrative:00122:c9e0d48ca215",
-        "score": 0.83293
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:accounting_note:00165:e6a30ad7dc7e",
-        "score": 0.806072
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00166:4ce8e4b7944e",
-        "score": 0.804729
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:table:00244:37f0c8055a4c",
-        "score": 0.804222
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00390:fc87140f4f75",
-        "score": 0.803368
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00373:0058b91193f5",
-        "score": 0.801947
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00115:f4ba8aa74bb6",
-        "score": 0.800063
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00223:275d67d80659",
-        "score": 0.799343
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-010",
-    "query_category": "financial_statement",
-    "companies": [
-      "Microsoft Corporation"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00696:b11e16baa29d",
-        "score": 0.825976
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00714:3dc29c6f6c36",
-        "score": 0.822128
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00764:6bb119f17616",
-        "score": 0.817022
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00791:5254a74bab1c",
-        "score": 0.816084
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00725:006841415611",
-        "score": 0.815393
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:table:00390:2af52b5070a3",
-        "score": 0.812408
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:table:00386:d0cc3fa04518",
-        "score": 0.811239
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:table:00393:c37bad50c0c4",
-        "score": 0.806856
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00494:ab33b268c03d",
-        "score": 0.806702
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:01434:41c41b2dea6e",
-        "score": 0.806555
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-011",
-    "query_category": "financial_statement",
-    "companies": [
-      "Microsoft Corporation"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "msft-10k-fy2024:accounting_note:00301:f7ab968da2d7",
-        "score": 0.829612
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00791:5254a74bab1c",
-        "score": 0.825602
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00700:1be4edf7abb5",
-        "score": 0.825019
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00764:6bb119f17616",
-        "score": 0.824226
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:accounting_note:00188:cd8b4c26a097",
-        "score": 0.823417
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:accounting_note:00194:3f344611e2df",
-        "score": 0.823126
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00690:b7efd521795a",
-        "score": 0.819163
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:accounting_note:00208:f44c7fb0c91a",
-        "score": 0.818731
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00718:760ae03517d2",
-        "score": 0.817896
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00630:b8500e9e4368",
-        "score": 0.817572
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-012",
-    "query_category": "financial_statement",
-    "companies": [
-      "Reliance Industries Limited"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00795:32d07241cd0c",
-        "score": 0.869038
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00848:91accfd01c5f",
-        "score": 0.855871
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00952:4ce78767ccf8",
-        "score": 0.855526
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:01015:a274502f8a9a",
-        "score": 0.855526
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:01035:15b2a330ea0b",
-        "score": 0.855526
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00857:4799b1d2e406",
-        "score": 0.850241
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:00715:e0415ae525c4",
-        "score": 0.848902
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00851:0524ec26be64",
-        "score": 0.846696
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:01101:725d99733d5a",
-        "score": 0.845561
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:01190:1a589fac5bf1",
-        "score": 0.840697
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-013",
-    "query_category": "financial_statement",
-    "companies": [
-      "Reliance Industries Limited"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00789:49d169a0de7f",
-        "score": 0.854824
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00799:5b92beb10768",
-        "score": 0.852254
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:00711:64aa7a087aa7",
-        "score": 0.84906
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:01190:1a589fac5bf1",
-        "score": 0.8449
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00765:0a9d85a1ad02",
-        "score": 0.838468
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:01155:bcef00acd6aa",
-        "score": 0.833272
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:01242:24da1b8d42e8",
-        "score": 0.831653
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00960:7fe9b22338b3",
-        "score": 0.828724
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:00695:adc9a6a16d3c",
-        "score": 0.827338
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:table:00794:64c0b288131f",
-        "score": 0.826997
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-014",
-    "query_category": "financial_statement",
-    "companies": [
-      "Tata Consultancy Services Limited"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "tcs-ar-fy2026:narrative:00645:d22cfeaf089e",
-        "score": 0.89277
-      },
-      {
-        "chunk_id": "tcs-ar-fy2024:narrative:00745:9e6485ef1c71",
-        "score": 0.885571
-      },
-      {
-        "chunk_id": "tcs-ar-fy2025:narrative:00775:c728da86480a",
-        "score": 0.883667
-      },
-      {
-        "chunk_id": "tcs-ar-fy2025:narrative:00770:0edad275cf9b",
-        "score": 0.860395
-      },
-      {
-        "chunk_id": "tcs-ar-fy2026:narrative:00593:5b0c338ba1d2",
-        "score": 0.860026
-      },
-      {
-        "chunk_id": "tcs-ar-fy2026:narrative:00651:f0a3d9bbd4cd",
-        "score": 0.857617
-      },
-      {
-        "chunk_id": "tcs-ar-fy2025:narrative:00383:62a43011124c",
-        "score": 0.85541
-      },
-      {
-        "chunk_id": "tcs-ar-fy2024:narrative:00750:ccb57816e87e",
-        "score": 0.846089
-      },
-      {
-        "chunk_id": "tcs-ar-fy2026:narrative:00655:12c2cc45e469",
-        "score": 0.844283
-      },
-      {
-        "chunk_id": "tcs-ar-fy2024:narrative:00705:70bb1afdaa9a",
-        "score": 0.844208
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-015",
-    "query_category": "revenue_profitability",
-    "companies": [
-      "Apple Inc."
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00090:040d0290993c",
-        "score": 0.817916
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:narrative:00087:1596d052d49a",
-        "score": 0.817385
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00107:9011f6c617c5",
-        "score": 0.814956
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00308:922dc0825c48",
-        "score": 0.788578
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00310:3c1b31594e5f",
-        "score": 0.780855
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00326:d6b6e3912746",
-        "score": 0.769462
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00357:6096966aab16",
-        "score": 0.766526
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00410:135abcb778a6",
-        "score": 0.763066
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00324:7c0aaa9fe36e",
-        "score": 0.762414
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00359:0011e8ff3404",
-        "score": 0.761277
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-016",
-    "query_category": "revenue_profitability",
-    "companies": [
-      "Apple Inc."
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "aapl-10k-fy2024:narrative:00087:1596d052d49a",
-        "score": 0.761831
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00090:040d0290993c",
-        "score": 0.759769
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00107:9011f6c617c5",
-        "score": 0.756068
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00310:3c1b31594e5f",
-        "score": 0.752716
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00324:7c0aaa9fe36e",
-        "score": 0.746756
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00308:922dc0825c48",
-        "score": 0.7461
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00357:6096966aab16",
-        "score": 0.737098
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:narrative:00085:83ef72316eb1",
-        "score": 0.736506
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00088:5e7c3163d029",
-        "score": 0.733395
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00410:135abcb778a6",
-        "score": 0.732497
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-017",
-    "query_category": "revenue_profitability",
-    "companies": [
-      "Apple Inc."
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00107:9011f6c617c5",
-        "score": 0.806066
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00090:040d0290993c",
-        "score": 0.801983
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:narrative:00087:1596d052d49a",
-        "score": 0.794929
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00155:b4d4491e5fe4",
-        "score": 0.751381
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00308:922dc0825c48",
-        "score": 0.749932
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00410:135abcb778a6",
-        "score": 0.747146
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00324:7c0aaa9fe36e",
-        "score": 0.744312
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00326:d6b6e3912746",
-        "score": 0.744206
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00140:4a27767bfa03",
-        "score": 0.743165
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00310:3c1b31594e5f",
-        "score": 0.740809
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-018",
-    "query_category": "revenue_profitability",
-    "companies": [
-      "Microsoft Corporation"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00774:5a9e7661e8ed",
-        "score": 0.80008
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00536:6bc169b6669b",
-        "score": 0.798527
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00526:1bf8a8523e8d",
-        "score": 0.792689
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00496:d603bd8eeae7",
-        "score": 0.792476
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00336:2b67ca9bf2f7",
-        "score": 0.790482
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00772:104183a33cf5",
-        "score": 0.78974
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00502:e7fc39c2027a",
-        "score": 0.78836
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00753:bf47251205f5",
-        "score": 0.788291
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00771:ab96f6c8cca0",
-        "score": 0.7874
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00747:b8c8da753108",
-        "score": 0.786806
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-019",
-    "query_category": "revenue_profitability",
-    "companies": [
-      "Microsoft Corporation"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00768:1340f3ed3fe6",
-        "score": 0.812404
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00740:4c53a587b655",
-        "score": 0.807645
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00767:c6bb2def5f23",
-        "score": 0.775218
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00760:98dc37ca75d6",
-        "score": 0.77157
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00128:0dada41a6198",
-        "score": 0.769596
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00378:2c8015a86530",
-        "score": 0.752822
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00135:66494709c23e",
-        "score": 0.744605
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00132:18230acf8f90",
-        "score": 0.743912
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00739:7e0822c3f4ca",
-        "score": 0.742828
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00019:c0886dc64d49",
-        "score": 0.741063
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-020",
-    "query_category": "revenue_profitability",
-    "companies": [
-      "Reliance Industries Limited"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00795:32d07241cd0c",
-        "score": 0.824924
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:01190:1a589fac5bf1",
-        "score": 0.821928
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:01225:ea31bfec75c2",
-        "score": 0.816178
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00578:fd18a3b966f6",
-        "score": 0.815434
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:01242:24da1b8d42e8",
-        "score": 0.814929
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:01101:725d99733d5a",
-        "score": 0.814725
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:00715:e0415ae525c4",
-        "score": 0.813447
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00435:8ce15484822e",
-        "score": 0.81211
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00802:6fc32f13a2fd",
-        "score": 0.805969
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:accounting_note:00766:2a067a71fc4a",
-        "score": 0.805463
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-021",
     "query_category": "revenue_profitability",
     "companies": [
       "Tata Consultancy Services Limited"
@@ -1281,7 +549,190 @@
     }
   },
   {
-    "query_id": "Q-022",
+    "query_id": "Q-010",
+    "query_category": "revenue_profitability",
+    "companies": [
+      "Microsoft Corporation"
+    ],
+    "expected_reporting_basis": "CONSOLIDATED",
+    "multi_evidence": false,
+    "multi_document": false,
+    "top_10": [
+      {
+        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00774:5a9e7661e8ed",
+        "score": 0.80008
+      },
+      {
+        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00536:6bc169b6669b",
+        "score": 0.798527
+      },
+      {
+        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00526:1bf8a8523e8d",
+        "score": 0.792689
+      },
+      {
+        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00496:d603bd8eeae7",
+        "score": 0.792476
+      },
+      {
+        "chunk_id": "msft-10k-fy2024:narrative:00336:2b67ca9bf2f7",
+        "score": 0.790482
+      },
+      {
+        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00772:104183a33cf5",
+        "score": 0.78974
+      },
+      {
+        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00502:e7fc39c2027a",
+        "score": 0.78836
+      },
+      {
+        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00753:bf47251205f5",
+        "score": 0.788291
+      },
+      {
+        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00771:ab96f6c8cca0",
+        "score": 0.7874
+      },
+      {
+        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00747:b8c8da753108",
+        "score": 0.786806
+      }
+    ],
+    "metrics": {
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "precision_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.0
+    }
+  },
+  {
+    "query_id": "Q-011",
+    "query_category": "revenue_profitability",
+    "companies": [
+      "Reliance Industries Limited"
+    ],
+    "expected_reporting_basis": "CONSOLIDATED",
+    "multi_evidence": false,
+    "multi_document": false,
+    "top_10": [
+      {
+        "chunk_id": "reliance-ar-fy2026:narrative:00795:32d07241cd0c",
+        "score": 0.824924
+      },
+      {
+        "chunk_id": "reliance-ar-fy2026:narrative:01190:1a589fac5bf1",
+        "score": 0.821928
+      },
+      {
+        "chunk_id": "reliance-ar-fy2026:narrative:01225:ea31bfec75c2",
+        "score": 0.816178
+      },
+      {
+        "chunk_id": "reliance-ar-fy2026:narrative:00578:fd18a3b966f6",
+        "score": 0.815434
+      },
+      {
+        "chunk_id": "reliance-ar-fy2026:narrative:01242:24da1b8d42e8",
+        "score": 0.814929
+      },
+      {
+        "chunk_id": "reliance-ar-fy2024:narrative:01101:725d99733d5a",
+        "score": 0.814725
+      },
+      {
+        "chunk_id": "reliance-ar-fy2025:narrative:00715:e0415ae525c4",
+        "score": 0.813447
+      },
+      {
+        "chunk_id": "reliance-ar-fy2026:narrative:00435:8ce15484822e",
+        "score": 0.81211
+      },
+      {
+        "chunk_id": "reliance-ar-fy2024:narrative:00802:6fc32f13a2fd",
+        "score": 0.805969
+      },
+      {
+        "chunk_id": "reliance-ar-fy2024:accounting_note:00766:2a067a71fc4a",
+        "score": 0.805463
+      }
+    ],
+    "metrics": {
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "precision_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.0
+    }
+  },
+  {
+    "query_id": "Q-012",
+    "query_category": "revenue_profitability",
+    "companies": [
+      "Microsoft Corporation"
+    ],
+    "expected_reporting_basis": "CONSOLIDATED",
+    "multi_evidence": false,
+    "multi_document": false,
+    "top_10": [
+      {
+        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00768:1340f3ed3fe6",
+        "score": 0.812404
+      },
+      {
+        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00740:4c53a587b655",
+        "score": 0.807645
+      },
+      {
+        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00767:c6bb2def5f23",
+        "score": 0.775218
+      },
+      {
+        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00760:98dc37ca75d6",
+        "score": 0.77157
+      },
+      {
+        "chunk_id": "msft-10k-fy2025:narrative:00128:0dada41a6198",
+        "score": 0.769596
+      },
+      {
+        "chunk_id": "msft-10k-fy2024:narrative:00378:2c8015a86530",
+        "score": 0.752822
+      },
+      {
+        "chunk_id": "msft-10k-fy2026:narrative:00135:66494709c23e",
+        "score": 0.744605
+      },
+      {
+        "chunk_id": "msft-10k-fy2025:narrative:00132:18230acf8f90",
+        "score": 0.743912
+      },
+      {
+        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00739:7e0822c3f4ca",
+        "score": 0.742828
+      },
+      {
+        "chunk_id": "msft-10k-fy2025:narrative:00019:c0886dc64d49",
+        "score": 0.741063
+      }
+    ],
+    "metrics": {
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "precision_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.0
+    }
+  },
+  {
+    "query_id": "Q-013",
     "query_category": "risk_disclosure",
     "companies": [
       "Apple Inc."
@@ -1342,312 +793,7 @@
     }
   },
   {
-    "query_id": "Q-023",
-    "query_category": "risk_disclosure",
-    "companies": [
-      "Apple Inc."
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": true,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00061:4f1c1459894b",
-        "score": 0.839039
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00075:4dc78e41bf5e",
-        "score": 0.815446
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00291:a917cbb0a459",
-        "score": 0.799252
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00324:a4cb4cf4f973",
-        "score": 0.792039
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00076:c32dc6f5a0cf",
-        "score": 0.788187
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00060:3b6bc42de91e",
-        "score": 0.785219
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00288:c58b60523832",
-        "score": 0.778236
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00460:975ffb717d83",
-        "score": 0.774518
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00321:9aa6c3e5e994",
-        "score": 0.774207
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00426:a458f98fcbdf",
-        "score": 0.774059
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.5,
-      "recall_at_10": 0.5,
-      "precision_at_5": 0.2,
-      "precision_at_10": 0.1,
-      "mrr": 1.0,
-      "ndcg_at_5": 0.8262346571285599,
-      "ndcg_at_10": 0.8262346571285599
-    }
-  },
-  {
-    "query_id": "Q-024",
-    "query_category": "risk_disclosure",
-    "companies": [
-      "Apple Inc."
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "aapl-10k-fy2024:narrative:00027:9d8483a44061",
-        "score": 0.797114
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00036:2d342b8c0c79",
-        "score": 0.794139
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:narrative:00034:9149263250b3",
-        "score": 0.791053
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00029:bd22674f1069",
-        "score": 0.784477
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00065:bdfb877b1749",
-        "score": 0.782581
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00030:eeeca76122ce",
-        "score": 0.781561
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00027:0f46d1b10fca",
-        "score": 0.777988
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00037:674f02a1973b",
-        "score": 0.776744
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00039:1320c9b3fc68",
-        "score": 0.77582
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00291:a917cbb0a459",
-        "score": 0.772252
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 1.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.1,
-      "mrr": 0.16666666666666666,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.3562071871080222
-    }
-  },
-  {
-    "query_id": "Q-025",
-    "query_category": "risk_disclosure",
-    "companies": [
-      "Microsoft Corporation"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00089:3405a692c76b",
-        "score": 0.814825
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00085:717507130cc4",
-        "score": 0.809276
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00090:090039e7b1e7",
-        "score": 0.806433
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00103:cfbd5f56dbbf",
-        "score": 0.804323
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00016:52a4b332f59c",
-        "score": 0.797441
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00045:1b7e28fd5dcb",
-        "score": 0.794812
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00016:faf855f5e760",
-        "score": 0.794508
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00016:de8c0971db55",
-        "score": 0.791348
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00091:9b65f276cb59",
-        "score": 0.789337
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00104:9a4a05c4b6a4",
-        "score": 0.786948
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-026",
-    "query_category": "risk_disclosure",
-    "companies": [
-      "Microsoft Corporation"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00016:faf855f5e760",
-        "score": 0.818748
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00016:52a4b332f59c",
-        "score": 0.81495
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00016:de8c0971db55",
-        "score": 0.812603
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00015:afe80b864b25",
-        "score": 0.799509
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00015:90835714ceee",
-        "score": 0.798316
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00015:152ebbf3146d",
-        "score": 0.796547
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00431:c6a629c09da3",
-        "score": 0.763979
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00440:9b46a0b38b31",
-        "score": 0.761082
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00446:6ed8e3fb9f77",
-        "score": 0.756319
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00097:e7bfed65919e",
-        "score": 0.752006
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 1.0,
-      "recall_at_10": 1.0,
-      "precision_at_5": 0.2,
-      "precision_at_10": 0.1,
-      "mrr": 1.0,
-      "ndcg_at_5": 1.0,
-      "ndcg_at_10": 1.0
-    }
-  },
-  {
-    "query_id": "Q-027",
-    "query_category": "risk_disclosure",
-    "companies": [
-      "Microsoft Corporation"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00047:96c2cbe8f475",
-        "score": 0.752373
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00063:ab1fa56be559",
-        "score": 0.743263
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00049:8cf6cc80fd7e",
-        "score": 0.741858
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00048:9329afbee2be",
-        "score": 0.737957
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00050:7d5e93817726",
-        "score": 0.737925
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00064:8371f6fc2d6c",
-        "score": 0.737832
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00062:99bce60f70e3",
-        "score": 0.736216
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00045:1b7e28fd5dcb",
-        "score": 0.734293
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00032:4c75cacb21fe",
-        "score": 0.725015
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00089:f90b106e878b",
-        "score": 0.724212
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-028",
+    "query_id": "Q-014",
     "query_category": "risk_disclosure",
     "companies": [
       "Reliance Industries Limited"
@@ -1708,69 +854,8 @@
     }
   },
   {
-    "query_id": "Q-029",
-    "query_category": "accounting_policy",
-    "companies": [
-      "Apple Inc."
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "aapl-10k-fy2026:accounting_note:00147:817d4e429a5a",
-        "score": 0.798079
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00343:986ae9c563e9",
-        "score": 0.794196
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:accounting_note:00132:a1f87ea1a8da",
-        "score": 0.786331
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:accounting_note:00129:7f0a32b652d4",
-        "score": 0.784256
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:accounting_note:00150:524526683165",
-        "score": 0.781054
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00338:c44624fd818a",
-        "score": 0.777242
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00339:6915d1a642a6",
-        "score": 0.774962
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00295:23cf6d1c4901",
-        "score": 0.773082
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:table:00226:b0b9bd532ac0",
-        "score": 0.772773
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:table:00259:8feef7a6a64e",
-        "score": 0.772464
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 1.0,
-      "recall_at_10": 1.0,
-      "precision_at_5": 0.2,
-      "precision_at_10": 0.1,
-      "mrr": 0.2,
-      "ndcg_at_5": 0.38685280723454163,
-      "ndcg_at_10": 0.38685280723454163
-    }
-  },
-  {
-    "query_id": "Q-030",
-    "query_category": "accounting_policy",
+    "query_id": "Q-015",
+    "query_category": "risk_disclosure",
     "companies": [
       "Apple Inc."
     ],
@@ -1779,302 +864,119 @@
     "multi_document": false,
     "top_10": [
       {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00313:7da84188867c",
-        "score": 0.836959
+        "chunk_id": "aapl-10k-fy2025:narrative:00061:4f1c1459894b",
+        "score": 0.839039
       },
       {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00298:4082fdadb8c7",
-        "score": 0.8344
+        "chunk_id": "aapl-10k-fy2026:narrative:00075:4dc78e41bf5e",
+        "score": 0.815446
       },
       {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00321:2be907ebfe85",
-        "score": 0.833928
+        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00291:a917cbb0a459",
+        "score": 0.799252
       },
       {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00345:0857aa1a9a33",
-        "score": 0.83234
+        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00324:a4cb4cf4f973",
+        "score": 0.792039
       },
       {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00354:57c5cb8182c2",
-        "score": 0.825839
+        "chunk_id": "aapl-10k-fy2026:narrative:00076:c32dc6f5a0cf",
+        "score": 0.788187
       },
       {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00305:d646ffb429fc",
-        "score": 0.82476
+        "chunk_id": "aapl-10k-fy2025:narrative:00060:3b6bc42de91e",
+        "score": 0.785219
       },
       {
-        "chunk_id": "aapl-10k-fy2026:narrative:00152:77cea51788af",
-        "score": 0.806486
+        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00288:c58b60523832",
+        "score": 0.778236
       },
       {
-        "chunk_id": "aapl-10k-fy2025:narrative:00137:6889929905b4",
-        "score": 0.806427
+        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00460:975ffb717d83",
+        "score": 0.774518
       },
       {
-        "chunk_id": "aapl-10k-fy2024:narrative:00134:1ecf69052770",
-        "score": 0.805606
+        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00321:9aa6c3e5e994",
+        "score": 0.774207
       },
       {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00320:3f02e89c6d25",
-        "score": 0.803522
+        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00426:a458f98fcbdf",
+        "score": 0.774059
+      }
+    ],
+    "metrics": {
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "precision_at_5": 0.2,
+      "precision_at_10": 0.1,
+      "mrr": 1.0,
+      "ndcg_at_5": 0.8262346571285599,
+      "ndcg_at_10": 0.8262346571285599
+    }
+  },
+  {
+    "query_id": "Q-016",
+    "query_category": "risk_disclosure",
+    "companies": [
+      "Microsoft Corporation"
+    ],
+    "expected_reporting_basis": "CONSOLIDATED",
+    "multi_evidence": false,
+    "multi_document": false,
+    "top_10": [
+      {
+        "chunk_id": "msft-10k-fy2026:narrative:00089:3405a692c76b",
+        "score": 0.814825
+      },
+      {
+        "chunk_id": "msft-10k-fy2025:narrative:00085:717507130cc4",
+        "score": 0.809276
+      },
+      {
+        "chunk_id": "msft-10k-fy2026:narrative:00090:090039e7b1e7",
+        "score": 0.806433
+      },
+      {
+        "chunk_id": "msft-10k-fy2024:narrative:00103:cfbd5f56dbbf",
+        "score": 0.804323
+      },
+      {
+        "chunk_id": "msft-10k-fy2024:narrative:00016:52a4b332f59c",
+        "score": 0.797441
+      },
+      {
+        "chunk_id": "msft-10k-fy2026:narrative:00045:1b7e28fd5dcb",
+        "score": 0.794812
+      },
+      {
+        "chunk_id": "msft-10k-fy2025:narrative:00016:faf855f5e760",
+        "score": 0.794508
+      },
+      {
+        "chunk_id": "msft-10k-fy2026:narrative:00016:de8c0971db55",
+        "score": 0.791348
+      },
+      {
+        "chunk_id": "msft-10k-fy2026:narrative:00091:9b65f276cb59",
+        "score": 0.789337
+      },
+      {
+        "chunk_id": "msft-10k-fy2024:narrative:00104:9a4a05c4b6a4",
+        "score": 0.786948
       }
     ],
     "metrics": {
       "recall_at_5": 0.0,
-      "recall_at_10": 0.5,
+      "recall_at_10": 0.0,
       "precision_at_5": 0.0,
-      "precision_at_10": 0.1,
-      "mrr": 0.125,
+      "precision_at_10": 0.0,
+      "mrr": 0.0,
       "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.1934264036172708
+      "ndcg_at_10": 0.0
     }
   },
   {
-    "query_id": "Q-031",
-    "query_category": "accounting_policy",
-    "companies": [
-      "Microsoft Corporation"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00209:27d63be04406",
-        "score": 0.831818
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00195:c6ca1c2109d4",
-        "score": 0.821872
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:accounting_note:00208:f44c7fb0c91a",
-        "score": 0.81711
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00493:41afabc48fa1",
-        "score": 0.814604
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00189:71d3af483ae1",
-        "score": 0.810491
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00532:167bb2c2274d",
-        "score": 0.808818
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:accounting_note:00188:cd8b4c26a097",
-        "score": 0.804495
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:accounting_note:00194:3f344611e2df",
-        "score": 0.801954
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00494:ab33b268c03d",
-        "score": 0.800482
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00522:82c98ec3176b",
-        "score": 0.796003
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 1.0,
-      "recall_at_10": 1.0,
-      "precision_at_5": 0.2,
-      "precision_at_10": 0.1,
-      "mrr": 1.0,
-      "ndcg_at_5": 1.0,
-      "ndcg_at_10": 1.0
-    }
-  },
-  {
-    "query_id": "Q-032",
-    "query_category": "accounting_policy",
-    "companies": [
-      "Microsoft Corporation"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "msft-10k-fy2025:accounting_note:00300:b2b84899329c",
-        "score": 0.884304
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:accounting_note:00309:7c5ac188053e",
-        "score": 0.878109
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:accounting_note:00333:319ac3cc8cf6",
-        "score": 0.850699
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:accounting_note:00317:26f2a5aa9d18",
-        "score": 0.81723
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00684:9e8db6681a4f",
-        "score": 0.8034
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00534:a29959620bb5",
-        "score": 0.801331
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:accounting_note:00285:0d27e2be2885",
-        "score": 0.799863
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:accounting_note:00188:cd8b4c26a097",
-        "score": 0.798231
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:accounting_note:00289:7a21524fa479",
-        "score": 0.796644
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00312:3ceb2f82219d",
-        "score": 0.796266
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 1.0,
-      "recall_at_10": 1.0,
-      "precision_at_5": 0.2,
-      "precision_at_10": 0.1,
-      "mrr": 1.0,
-      "ndcg_at_5": 1.0,
-      "ndcg_at_10": 1.0
-    }
-  },
-  {
-    "query_id": "Q-033",
-    "query_category": "accounting_policy",
-    "companies": [
-      "Reliance Industries Limited"
-    ],
-    "expected_reporting_basis": "STANDALONE",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00445:2f9918799523",
-        "score": 0.870022
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00420:f01a47bc0847",
-        "score": 0.868413
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:00369:c8365b9d06c3",
-        "score": 0.824054
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:00401:987db530664b",
-        "score": 0.806503
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00444:94650b42d1a0",
-        "score": 0.804437
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00424:53d847153662",
-        "score": 0.804142
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00434:38d8d51c5eb5",
-        "score": 0.798286
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00472:1731dd7a158d",
-        "score": 0.796423
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00419:ef6d648e38eb",
-        "score": 0.796398
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00418:427138ee4582",
-        "score": 0.794372
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 1.0,
-      "recall_at_10": 1.0,
-      "precision_at_5": 0.2,
-      "precision_at_10": 0.1,
-      "mrr": 1.0,
-      "ndcg_at_5": 1.0,
-      "ndcg_at_10": 1.0
-    }
-  },
-  {
-    "query_id": "Q-034",
-    "query_category": "accounting_policy",
-    "companies": [
-      "Reliance Industries Limited"
-    ],
-    "expected_reporting_basis": "GENERAL",
-    "multi_evidence": true,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "reliance-ar-fy2025:accounting_note:00129:9524effaccf3",
-        "score": 0.849177
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:accounting_note:00207:70de504bc4a1",
-        "score": 0.844109
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:accounting_note:00192:7263d163c132",
-        "score": 0.839232
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:accounting_note:00142:4f91c4f209f2",
-        "score": 0.806886
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:accounting_note:00131:3021442321f9",
-        "score": 0.799974
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00201:c996fd621340",
-        "score": 0.799943
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:accounting_note:00198:219eaeca0a32",
-        "score": 0.798033
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00414:e867604c11e5",
-        "score": 0.79526
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:00367:23a7120e0350",
-        "score": 0.795008
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:00362:d2c842bcb75d",
-        "score": 0.794776
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 1.0,
-      "recall_at_10": 1.0,
-      "precision_at_5": 0.4,
-      "precision_at_10": 0.2,
-      "mrr": 1.0,
-      "ndcg_at_5": 0.5950427489208391,
-      "ndcg_at_10": 0.5950427489208391
-    }
-  },
-  {
-    "query_id": "Q-035",
+    "query_id": "Q-017",
     "query_category": "accounting_policy",
     "companies": [
       "Tata Consultancy Services Limited"
@@ -2135,54 +1037,54 @@
     }
   },
   {
-    "query_id": "Q-036",
-    "query_category": "footnote",
+    "query_id": "Q-018",
+    "query_category": "accounting_policy",
     "companies": [
-      "Apple Inc."
+      "Reliance Industries Limited"
     ],
-    "expected_reporting_basis": "CONSOLIDATED",
+    "expected_reporting_basis": "STANDALONE",
     "multi_evidence": false,
     "multi_document": false,
     "top_10": [
       {
-        "chunk_id": "aapl-10k-fy2024:accounting_note:00171:4b026ea712c3",
-        "score": 0.898353
+        "chunk_id": "reliance-ar-fy2024:narrative:00445:2f9918799523",
+        "score": 0.870022
       },
       {
-        "chunk_id": "aapl-10k-fy2025:accounting_note:00170:f37da9289a71",
-        "score": 0.889108
+        "chunk_id": "reliance-ar-fy2026:narrative:00420:f01a47bc0847",
+        "score": 0.868413
       },
       {
-        "chunk_id": "aapl-10k-fy2026:accounting_note:00194:b2cb08e17396",
-        "score": 0.834287
+        "chunk_id": "reliance-ar-fy2025:narrative:00369:c8365b9d06c3",
+        "score": 0.824054
       },
       {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00360:07b168c7561b",
-        "score": 0.791212
+        "chunk_id": "reliance-ar-fy2025:narrative:00401:987db530664b",
+        "score": 0.806503
       },
       {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00344:d008afdd1140",
-        "score": 0.786217
+        "chunk_id": "reliance-ar-fy2024:narrative:00444:94650b42d1a0",
+        "score": 0.804437
       },
       {
-        "chunk_id": "aapl-10k-fy2024:narrative:00183:57072cff362f",
-        "score": 0.777694
+        "chunk_id": "reliance-ar-fy2026:narrative:00424:53d847153662",
+        "score": 0.804142
       },
       {
-        "chunk_id": "aapl-10k-fy2025:narrative:00181:7b3c2bfa477a",
-        "score": 0.775816
+        "chunk_id": "reliance-ar-fy2024:narrative:00434:38d8d51c5eb5",
+        "score": 0.798286
       },
       {
-        "chunk_id": "aapl-10k-fy2026:accounting_note:00187:12333b760669",
-        "score": 0.771833
+        "chunk_id": "reliance-ar-fy2024:narrative:00472:1731dd7a158d",
+        "score": 0.796423
       },
       {
-        "chunk_id": "aapl-10k-fy2024:accounting_note:00132:ca217bdce783",
-        "score": 0.771165
+        "chunk_id": "reliance-ar-fy2026:narrative:00419:ef6d648e38eb",
+        "score": 0.796398
       },
       {
-        "chunk_id": "aapl-10k-fy2025:table:00226:b0b9bd532ac0",
-        "score": 0.767312
+        "chunk_id": "reliance-ar-fy2026:narrative:00418:427138ee4582",
+        "score": 0.794372
       }
     ],
     "metrics": {
@@ -2196,8 +1098,69 @@
     }
   },
   {
-    "query_id": "Q-037",
-    "query_category": "footnote",
+    "query_id": "Q-019",
+    "query_category": "accounting_policy",
+    "companies": [
+      "Reliance Industries Limited"
+    ],
+    "expected_reporting_basis": "GENERAL",
+    "multi_evidence": true,
+    "multi_document": false,
+    "top_10": [
+      {
+        "chunk_id": "reliance-ar-fy2025:accounting_note:00129:9524effaccf3",
+        "score": 0.849177
+      },
+      {
+        "chunk_id": "reliance-ar-fy2024:accounting_note:00207:70de504bc4a1",
+        "score": 0.844109
+      },
+      {
+        "chunk_id": "reliance-ar-fy2026:accounting_note:00192:7263d163c132",
+        "score": 0.839232
+      },
+      {
+        "chunk_id": "reliance-ar-fy2025:accounting_note:00142:4f91c4f209f2",
+        "score": 0.806886
+      },
+      {
+        "chunk_id": "reliance-ar-fy2025:accounting_note:00131:3021442321f9",
+        "score": 0.799974
+      },
+      {
+        "chunk_id": "reliance-ar-fy2024:narrative:00201:c996fd621340",
+        "score": 0.799943
+      },
+      {
+        "chunk_id": "reliance-ar-fy2024:accounting_note:00198:219eaeca0a32",
+        "score": 0.798033
+      },
+      {
+        "chunk_id": "reliance-ar-fy2026:narrative:00414:e867604c11e5",
+        "score": 0.79526
+      },
+      {
+        "chunk_id": "reliance-ar-fy2025:narrative:00367:23a7120e0350",
+        "score": 0.795008
+      },
+      {
+        "chunk_id": "reliance-ar-fy2025:narrative:00362:d2c842bcb75d",
+        "score": 0.794776
+      }
+    ],
+    "metrics": {
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.4,
+      "precision_at_10": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_5": 0.5950427489208391,
+      "ndcg_at_10": 0.5950427489208391
+    }
+  },
+  {
+    "query_id": "Q-020",
+    "query_category": "accounting_policy",
     "companies": [
       "Apple Inc."
     ],
@@ -2206,44 +1169,44 @@
     "multi_document": false,
     "top_10": [
       {
-        "chunk_id": "aapl-10k-fy2025:accounting_note:00170:f37da9289a71",
-        "score": 0.900563
+        "chunk_id": "aapl-10k-fy2026:accounting_note:00147:817d4e429a5a",
+        "score": 0.798079
       },
       {
-        "chunk_id": "aapl-10k-fy2024:accounting_note:00171:4b026ea712c3",
-        "score": 0.890917
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:accounting_note:00194:b2cb08e17396",
-        "score": 0.831493
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00360:07b168c7561b",
-        "score": 0.783439
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00344:d008afdd1140",
-        "score": 0.774354
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:accounting_note:00187:12333b760669",
-        "score": 0.773816
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:accounting_note:00201:2515582959e9",
-        "score": 0.771363
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:accounting_note:00135:b6ad8705ad74",
-        "score": 0.77134
+        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00343:986ae9c563e9",
+        "score": 0.794196
       },
       {
         "chunk_id": "aapl-10k-fy2025:accounting_note:00132:a1f87ea1a8da",
-        "score": 0.76929
+        "score": 0.786331
       },
       {
-        "chunk_id": "aapl-10k-fy2025:narrative:00181:7b3c2bfa477a",
-        "score": 0.765335
+        "chunk_id": "aapl-10k-fy2024:accounting_note:00129:7f0a32b652d4",
+        "score": 0.784256
+      },
+      {
+        "chunk_id": "aapl-10k-fy2026:accounting_note:00150:524526683165",
+        "score": 0.781054
+      },
+      {
+        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00338:c44624fd818a",
+        "score": 0.777242
+      },
+      {
+        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00339:6915d1a642a6",
+        "score": 0.774962
+      },
+      {
+        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00295:23cf6d1c4901",
+        "score": 0.773082
+      },
+      {
+        "chunk_id": "aapl-10k-fy2025:table:00226:b0b9bd532ac0",
+        "score": 0.772773
+      },
+      {
+        "chunk_id": "aapl-10k-fy2026:table:00259:8feef7a6a64e",
+        "score": 0.772464
       }
     ],
     "metrics": {
@@ -2251,74 +1214,13 @@
       "recall_at_10": 1.0,
       "precision_at_5": 0.2,
       "precision_at_10": 0.1,
-      "mrr": 1.0,
-      "ndcg_at_5": 1.0,
-      "ndcg_at_10": 1.0
+      "mrr": 0.2,
+      "ndcg_at_5": 0.38685280723454163,
+      "ndcg_at_10": 0.38685280723454163
     }
   },
   {
-    "query_id": "Q-038",
-    "query_category": "footnote",
-    "companies": [
-      "Apple Inc."
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "aapl-10k-fy2026:accounting_note:00219:b3ecc95be75b",
-        "score": 0.844741
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:accounting_note:00189:993bc891eae2",
-        "score": 0.795904
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:accounting_note:00191:acad5316683c",
-        "score": 0.794474
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:accounting_note:00281:9fc40e88841c",
-        "score": 0.762933
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00222:1ba39169f2ed",
-        "score": 0.760129
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:table:00193:29ee433f7456",
-        "score": 0.758675
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:accounting_note:00276:e1aff923fa27",
-        "score": 0.757233
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00192:f67865cc606b",
-        "score": 0.755706
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:accounting_note:00160:9e28dcb457c5",
-        "score": 0.754112
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:table:00223:5a6635f472c2",
-        "score": 0.751881
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 1.0,
-      "recall_at_10": 1.0,
-      "precision_at_5": 0.2,
-      "precision_at_10": 0.1,
-      "mrr": 1.0,
-      "ndcg_at_5": 1.0,
-      "ndcg_at_10": 1.0
-    }
-  },
-  {
-    "query_id": "Q-039",
+    "query_id": "Q-021",
     "query_category": "footnote",
     "companies": [
       "Microsoft Corporation"
@@ -2379,7 +1281,7 @@
     }
   },
   {
-    "query_id": "Q-040",
+    "query_id": "Q-022",
     "query_category": "footnote",
     "companies": [
       "Microsoft Corporation"
@@ -2440,54 +1342,54 @@
     }
   },
   {
-    "query_id": "Q-041",
+    "query_id": "Q-023",
     "query_category": "footnote",
     "companies": [
-      "Microsoft Corporation"
+      "Apple Inc."
     ],
     "expected_reporting_basis": "CONSOLIDATED",
     "multi_evidence": false,
     "multi_document": false,
     "top_10": [
       {
-        "chunk_id": "msft-10k-fy2026:accounting_note:00315:8424a9f3948a",
-        "score": 0.875775
+        "chunk_id": "aapl-10k-fy2024:accounting_note:00171:4b026ea712c3",
+        "score": 0.898353
       },
       {
-        "chunk_id": "msft-10k-fy2025:accounting_note:00306:8a1da07a92a6",
-        "score": 0.866447
+        "chunk_id": "aapl-10k-fy2025:accounting_note:00170:f37da9289a71",
+        "score": 0.889108
       },
       {
-        "chunk_id": "msft-10k-fy2024:accounting_note:00339:3bdf3138702b",
-        "score": 0.817507
+        "chunk_id": "aapl-10k-fy2026:accounting_note:00194:b2cb08e17396",
+        "score": 0.834287
       },
       {
-        "chunk_id": "msft-10k-fy2026:narrative:00320:9dc767edc956",
-        "score": 0.800036
+        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00360:07b168c7561b",
+        "score": 0.791212
       },
       {
-        "chunk_id": "msft-10k-fy2024:narrative:00344:c34cb44a7d13",
-        "score": 0.792948
+        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00344:d008afdd1140",
+        "score": 0.786217
       },
       {
-        "chunk_id": "msft-10k-fy2025:narrative:00309:6c39da7f124c",
-        "score": 0.78097
+        "chunk_id": "aapl-10k-fy2024:narrative:00183:57072cff362f",
+        "score": 0.777694
       },
       {
-        "chunk_id": "msft-10k-fy2024:narrative:00342:6900aa71b900",
-        "score": 0.779036
+        "chunk_id": "aapl-10k-fy2025:narrative:00181:7b3c2bfa477a",
+        "score": 0.775816
       },
       {
-        "chunk_id": "msft-10k-fy2025:narrative:00311:7bad88fb761a",
-        "score": 0.77332
+        "chunk_id": "aapl-10k-fy2026:accounting_note:00187:12333b760669",
+        "score": 0.771833
       },
       {
-        "chunk_id": "msft-10k-fy2026:accounting_note:00258:86fa82fb656b",
-        "score": 0.766763
+        "chunk_id": "aapl-10k-fy2024:accounting_note:00132:ca217bdce783",
+        "score": 0.771165
       },
       {
-        "chunk_id": "msft-10k-fy2024:accounting_note:00333:319ac3cc8cf6",
-        "score": 0.763563
+        "chunk_id": "aapl-10k-fy2025:table:00226:b0b9bd532ac0",
+        "score": 0.767312
       }
     ],
     "metrics": {
@@ -2501,54 +1403,54 @@
     }
   },
   {
-    "query_id": "Q-042",
+    "query_id": "Q-024",
     "query_category": "footnote",
     "companies": [
-      "Microsoft Corporation"
+      "Apple Inc."
     ],
     "expected_reporting_basis": "CONSOLIDATED",
     "multi_evidence": false,
     "multi_document": false,
     "top_10": [
       {
-        "chunk_id": "msft-10k-fy2026:accounting_note:00281:9fc40e88841c",
-        "score": 0.834637
+        "chunk_id": "aapl-10k-fy2025:accounting_note:00170:f37da9289a71",
+        "score": 0.900563
       },
       {
-        "chunk_id": "msft-10k-fy2025:accounting_note:00276:e1aff923fa27",
-        "score": 0.827399
+        "chunk_id": "aapl-10k-fy2024:accounting_note:00171:4b026ea712c3",
+        "score": 0.890917
       },
       {
-        "chunk_id": "aapl-10k-fy2026:accounting_note:00219:b3ecc95be75b",
-        "score": 0.79755
+        "chunk_id": "aapl-10k-fy2026:accounting_note:00194:b2cb08e17396",
+        "score": 0.831493
       },
       {
-        "chunk_id": "msft-10k-fy2024:accounting_note:00309:d06d4909d96d",
-        "score": 0.786677
+        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00360:07b168c7561b",
+        "score": 0.783439
       },
       {
-        "chunk_id": "msft-10k-fy2024:accounting_note:00301:f7ab968da2d7",
-        "score": 0.761584
+        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00344:d008afdd1140",
+        "score": 0.774354
       },
       {
-        "chunk_id": "msft-10k-fy2025:table:00281:e961e3436787",
-        "score": 0.750629
+        "chunk_id": "aapl-10k-fy2026:accounting_note:00187:12333b760669",
+        "score": 0.773816
       },
       {
-        "chunk_id": "aapl-10k-fy2025:accounting_note:00189:993bc891eae2",
-        "score": 0.750189
+        "chunk_id": "aapl-10k-fy2025:accounting_note:00201:2515582959e9",
+        "score": 0.771363
       },
       {
-        "chunk_id": "aapl-10k-fy2024:accounting_note:00191:acad5316683c",
-        "score": 0.74904
+        "chunk_id": "aapl-10k-fy2025:accounting_note:00135:b6ad8705ad74",
+        "score": 0.77134
       },
       {
-        "chunk_id": "msft-10k-fy2026:table:00286:784a5c5c3b44",
-        "score": 0.747382
+        "chunk_id": "aapl-10k-fy2025:accounting_note:00132:a1f87ea1a8da",
+        "score": 0.76929
       },
       {
-        "chunk_id": "msft-10k-fy2026:table:00156:5af1451731da",
-        "score": 0.746621
+        "chunk_id": "aapl-10k-fy2025:narrative:00181:7b3c2bfa477a",
+        "score": 0.765335
       }
     ],
     "metrics": {
@@ -2562,312 +1464,7 @@
     }
   },
   {
-    "query_id": "Q-043",
-    "query_category": "financial_period",
-    "companies": [
-      "Apple Inc."
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00310:bb751b2ec870",
-        "score": 0.805572
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00343:beecd960fbc4",
-        "score": 0.796308
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00325:1d83f2693e1a",
-        "score": 0.796149
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00316:555688a86272",
-        "score": 0.794547
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00375:78e86ffc8239",
-        "score": 0.794334
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00575:b95a33554897",
-        "score": 0.79373
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00332:f753c9342f93",
-        "score": 0.793401
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00387:e3ef46130a6f",
-        "score": 0.792249
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00560:ff7b73dd8285",
-        "score": 0.7922
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00461:bc3475faf933",
-        "score": 0.791746
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-044",
-    "query_category": "financial_period",
-    "companies": [
-      "Apple Inc."
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00090:040d0290993c",
-        "score": 0.815683
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00107:9011f6c617c5",
-        "score": 0.815187
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:narrative:00087:1596d052d49a",
-        "score": 0.814021
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00220:f1f2a436dfc6",
-        "score": 0.802381
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00252:32b053f8f98c",
-        "score": 0.79911
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00308:922dc0825c48",
-        "score": 0.784384
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00461:bc3475faf933",
-        "score": 0.783815
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00188:6e591a7560e8",
-        "score": 0.783115
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:narrative:00137:c709b947416c",
-        "score": 0.775872
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00084:d35c49b98316",
-        "score": 0.772819
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-045",
-    "query_category": "financial_period",
-    "companies": [
-      "Apple Inc."
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "aapl-10k-fy2024:narrative:00087:1596d052d49a",
-        "score": 0.81304
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00090:040d0290993c",
-        "score": 0.810205
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00107:9011f6c617c5",
-        "score": 0.802284
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00220:f1f2a436dfc6",
-        "score": 0.792872
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00308:922dc0825c48",
-        "score": 0.782117
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00084:d35c49b98316",
-        "score": 0.781588
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00252:32b053f8f98c",
-        "score": 0.780042
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00188:6e591a7560e8",
-        "score": 0.7774
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00162:cb5fda433249",
-        "score": 0.77714
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00166:4ce8e4b7944e",
-        "score": 0.775934
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-046",
-    "query_category": "financial_period",
-    "companies": [
-      "Microsoft Corporation"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00136:fe3822c7f744",
-        "score": 0.789308
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00775:07205a449cc7",
-        "score": 0.76904
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00758:60a1194ba51c",
-        "score": 0.766951
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:01813:c527bdac46a7",
-        "score": 0.766912
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:01775:acee52789f8b",
-        "score": 0.766238
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:01822:24f214ef2f79",
-        "score": 0.766184
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00785:26d3071695e7",
-        "score": 0.765501
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:table:00337:49dd88cda0e8",
-        "score": 0.764638
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:01763:51c1bad7b656",
-        "score": 0.764625
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:01834:80379927e1d3",
-        "score": 0.76443
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 1.0,
-      "recall_at_10": 1.0,
-      "precision_at_5": 0.2,
-      "precision_at_10": 0.1,
-      "mrr": 1.0,
-      "ndcg_at_5": 1.0,
-      "ndcg_at_10": 1.0
-    }
-  },
-  {
-    "query_id": "Q-047",
-    "query_category": "financial_period",
-    "companies": [
-      "Microsoft Corporation"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:01348:5b8aa32dbf39",
-        "score": 0.830503
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00791:fbdb584a7bd1",
-        "score": 0.8296
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00901:006e49bf9db6",
-        "score": 0.828696
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:01255:0de0300be9f2",
-        "score": 0.828062
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:01228:4507274c6fb7",
-        "score": 0.827409
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:01186:10b83d5256c8",
-        "score": 0.826738
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:01254:22a040007cb1",
-        "score": 0.826112
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:01263:b7e7933775a9",
-        "score": 0.826076
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:01340:171efa284679",
-        "score": 0.825391
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:01339:4eca13cd5494",
-        "score": 0.8249
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-048",
+    "query_id": "Q-025",
     "query_category": "financial_period",
     "companies": [
       "Tata Consultancy Services Limited"
@@ -2928,7 +1525,7 @@
     }
   },
   {
-    "query_id": "Q-049",
+    "query_id": "Q-026",
     "query_category": "financial_period",
     "companies": [
       "Reliance Industries Limited"
@@ -2989,55 +1586,115 @@
     }
   },
   {
-    "query_id": "Q-050",
-    "query_category": "cross_company_comparison",
+    "query_id": "Q-027",
+    "query_category": "financial_period",
     "companies": [
-      "Apple Inc.",
       "Microsoft Corporation"
     ],
     "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": true,
-    "multi_document": true,
+    "multi_evidence": false,
+    "multi_document": false,
     "top_10": [
       {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00397:e18b56cd5449",
-        "score": 0.812385
+        "chunk_id": "msft-10k-fy2024:narrative:00136:fe3822c7f744",
+        "score": 0.789308
       },
       {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00334:2ceb6a57b9f4",
-        "score": 0.810263
+        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00775:07205a449cc7",
+        "score": 0.76904
       },
       {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00398:97fb57e67e92",
-        "score": 0.809343
+        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00758:60a1194ba51c",
+        "score": 0.766951
       },
       {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00351:c697f3cc71af",
-        "score": 0.8088
+        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:01813:c527bdac46a7",
+        "score": 0.766912
       },
       {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00771:ab96f6c8cca0",
-        "score": 0.808279
+        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:01775:acee52789f8b",
+        "score": 0.766238
       },
       {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00772:104183a33cf5",
-        "score": 0.807511
+        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:01822:24f214ef2f79",
+        "score": 0.766184
       },
       {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00313:aa1747e99359",
-        "score": 0.806964
+        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00785:26d3071695e7",
+        "score": 0.765501
       },
       {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00515:bca20bf06fd5",
-        "score": 0.806567
+        "chunk_id": "msft-10k-fy2024:table:00337:49dd88cda0e8",
+        "score": 0.764638
       },
       {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00293:80d0b2af1f29",
-        "score": 0.806412
+        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:01763:51c1bad7b656",
+        "score": 0.764625
       },
       {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00387:e3ef46130a6f",
-        "score": 0.806235
+        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:01834:80379927e1d3",
+        "score": 0.76443
+      }
+    ],
+    "metrics": {
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.2,
+      "precision_at_10": 0.1,
+      "mrr": 1.0,
+      "ndcg_at_5": 1.0,
+      "ndcg_at_10": 1.0
+    }
+  },
+  {
+    "query_id": "Q-028",
+    "query_category": "financial_period",
+    "companies": [
+      "Microsoft Corporation"
+    ],
+    "expected_reporting_basis": "CONSOLIDATED",
+    "multi_evidence": false,
+    "multi_document": false,
+    "top_10": [
+      {
+        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:01348:5b8aa32dbf39",
+        "score": 0.830503
+      },
+      {
+        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00791:fbdb584a7bd1",
+        "score": 0.8296
+      },
+      {
+        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00901:006e49bf9db6",
+        "score": 0.828696
+      },
+      {
+        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:01255:0de0300be9f2",
+        "score": 0.828062
+      },
+      {
+        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:01228:4507274c6fb7",
+        "score": 0.827409
+      },
+      {
+        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:01186:10b83d5256c8",
+        "score": 0.826738
+      },
+      {
+        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:01254:22a040007cb1",
+        "score": 0.826112
+      },
+      {
+        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:01263:b7e7933775a9",
+        "score": 0.826076
+      },
+      {
+        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:01340:171efa284679",
+        "score": 0.825391
+      },
+      {
+        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:01339:4eca13cd5494",
+        "score": 0.8249
       }
     ],
     "metrics": {
@@ -3051,193 +1708,7 @@
     }
   },
   {
-    "query_id": "Q-051",
-    "query_category": "cross_company_comparison",
-    "companies": [
-      "Apple Inc.",
-      "Microsoft Corporation"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": true,
-    "multi_document": true,
-    "top_10": [
-      {
-        "chunk_id": "msft-10k-fy2026:accounting_note:00281:9fc40e88841c",
-        "score": 0.807719
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:accounting_note:00276:e1aff923fa27",
-        "score": 0.804664
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:accounting_note:00309:d06d4909d96d",
-        "score": 0.803022
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:accounting_note:00219:b3ecc95be75b",
-        "score": 0.799655
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:accounting_note:00189:993bc891eae2",
-        "score": 0.788399
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:accounting_note:00191:acad5316683c",
-        "score": 0.785066
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:accounting_note:00187:12333b760669",
-        "score": 0.77913
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:accounting_note:00165:e6a30ad7dc7e",
-        "score": 0.771641
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00430:1737b8cc516b",
-        "score": 0.769598
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00222:1ba39169f2ed",
-        "score": 0.768018
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 1.0,
-      "recall_at_10": 1.0,
-      "precision_at_5": 0.4,
-      "precision_at_10": 0.2,
-      "mrr": 1.0,
-      "ndcg_at_5": 0.8772153153380493,
-      "ndcg_at_10": 0.8772153153380493
-    }
-  },
-  {
-    "query_id": "Q-052",
-    "query_category": "cross_company_comparison",
-    "companies": [
-      "Apple Inc.",
-      "Microsoft Corporation"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": true,
-    "multi_document": true,
-    "top_10": [
-      {
-        "chunk_id": "msft-10k-fy2024:accounting_note:00317:26f2a5aa9d18",
-        "score": 0.801265
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:accounting_note:00285:0d27e2be2885",
-        "score": 0.796371
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:accounting_note:00289:7a21524fa479",
-        "score": 0.794137
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:accounting_note:00171:4b026ea712c3",
-        "score": 0.781544
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:accounting_note:00194:b2cb08e17396",
-        "score": 0.777072
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:accounting_note:00170:f37da9289a71",
-        "score": 0.772052
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:accounting_note:00208:f44c7fb0c91a",
-        "score": 0.763313
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:accounting_note:00129:7f0a32b652d4",
-        "score": 0.762084
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00339:6915d1a642a6",
-        "score": 0.761403
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00520:387ca14591aa",
-        "score": 0.760021
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 1.0,
-      "recall_at_10": 1.0,
-      "precision_at_5": 0.4,
-      "precision_at_10": 0.2,
-      "mrr": 1.0,
-      "ndcg_at_5": 0.8772153153380493,
-      "ndcg_at_10": 0.8772153153380493
-    }
-  },
-  {
-    "query_id": "Q-053",
-    "query_category": "cross_company_comparison",
-    "companies": [
-      "Apple Inc.",
-      "Microsoft Corporation"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": true,
-    "multi_document": true,
-    "top_10": [
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00179:af1d5fe0d286",
-        "score": 0.77475
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00185:491280f0e7b7",
-        "score": 0.765099
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00199:17cf334e8d6e",
-        "score": 0.76418
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:accounting_note:00132:a1f87ea1a8da",
-        "score": 0.759367
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00141:cd77e1227ebd",
-        "score": 0.758346
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00126:3a15bb433c4e",
-        "score": 0.758247
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00014:5679812bf6ee",
-        "score": 0.757799
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:narrative:00122:c9e0d48ca215",
-        "score": 0.755934
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:narrative:00084:d35c49b98316",
-        "score": 0.753569
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:narrative:00100:d7e7a9a7ba01",
-        "score": 0.750556
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-054",
+    "query_id": "Q-029",
     "query_category": "cross_company_comparison",
     "companies": [
       "Reliance Industries Limited",
@@ -3299,7 +1770,7 @@
     }
   },
   {
-    "query_id": "Q-055",
+    "query_id": "Q-030",
     "query_category": "cross_company_comparison",
     "companies": [
       "Microsoft Corporation",
@@ -3361,7 +1832,7 @@
     }
   },
   {
-    "query_id": "Q-056",
+    "query_id": "Q-031",
     "query_category": "cross_company_comparison",
     "companies": [
       "Microsoft Corporation",
@@ -3423,54 +1894,55 @@
     }
   },
   {
-    "query_id": "Q-057",
-    "query_category": "multi_year_comparison",
+    "query_id": "Q-032",
+    "query_category": "cross_company_comparison",
     "companies": [
-      "Apple Inc."
+      "Apple Inc.",
+      "Microsoft Corporation"
     ],
     "expected_reporting_basis": "CONSOLIDATED",
     "multi_evidence": true,
     "multi_document": true,
     "top_10": [
       {
-        "chunk_id": "aapl-10k-fy2025:narrative:00090:040d0290993c",
-        "score": 0.805566
+        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00397:e18b56cd5449",
+        "score": 0.812385
       },
       {
-        "chunk_id": "aapl-10k-fy2024:narrative:00087:1596d052d49a",
-        "score": 0.799768
+        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00334:2ceb6a57b9f4",
+        "score": 0.810263
       },
       {
-        "chunk_id": "aapl-10k-fy2026:narrative:00107:9011f6c617c5",
-        "score": 0.79975
+        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00398:97fb57e67e92",
+        "score": 0.809343
       },
       {
-        "chunk_id": "aapl-10k-fy2025:narrative:00084:d35c49b98316",
-        "score": 0.767959
+        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00351:c697f3cc71af",
+        "score": 0.8088
       },
       {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00418:9ffeeed0a2b5",
-        "score": 0.765209
+        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00771:ab96f6c8cca0",
+        "score": 0.808279
       },
       {
-        "chunk_id": "aapl-10k-fy2026:narrative:00100:d7e7a9a7ba01",
-        "score": 0.762353
+        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00772:104183a33cf5",
+        "score": 0.807511
       },
       {
-        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00410:135abcb778a6",
-        "score": 0.761291
+        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00313:aa1747e99359",
+        "score": 0.806964
       },
       {
-        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00461:bc3475faf933",
-        "score": 0.761244
+        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00515:bca20bf06fd5",
+        "score": 0.806567
       },
       {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00308:922dc0825c48",
-        "score": 0.760603
+        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00293:80d0b2af1f29",
+        "score": 0.806412
       },
       {
-        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00399:07e3b97398db",
-        "score": 0.760422
+        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00387:e3ef46130a6f",
+        "score": 0.806235
       }
     ],
     "metrics": {
@@ -3484,129 +1956,7 @@
     }
   },
   {
-    "query_id": "Q-058",
-    "query_category": "multi_year_comparison",
-    "companies": [
-      "Apple Inc."
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": true,
-    "multi_document": true,
-    "top_10": [
-      {
-        "chunk_id": "aapl-10k-fy2025:accounting_note:00170:f37da9289a71",
-        "score": 0.870767
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:accounting_note:00171:4b026ea712c3",
-        "score": 0.868632
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:accounting_note:00194:b2cb08e17396",
-        "score": 0.82897
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:accounting_note:00135:b6ad8705ad74",
-        "score": 0.78741
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:accounting_note:00187:12333b760669",
-        "score": 0.783957
-      },
-      {
-        "chunk_id": "aapl-10k-fy2024:accounting_note:00132:ca217bdce783",
-        "score": 0.778921
-      },
-      {
-        "chunk_id": "aapl-10k-fy2026:accounting_note:00150:524526683165",
-        "score": 0.774117
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:accounting_note:00132:a1f87ea1a8da",
-        "score": 0.770205
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:accounting_note:00165:e6a30ad7dc7e",
-        "score": 0.768508
-      },
-      {
-        "chunk_id": "aapl-10k-fy2025:accounting_note:00201:2515582959e9",
-        "score": 0.765938
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 1.0,
-      "recall_at_10": 1.0,
-      "precision_at_5": 0.4,
-      "precision_at_10": 0.2,
-      "mrr": 1.0,
-      "ndcg_at_5": 1.0,
-      "ndcg_at_10": 1.0
-    }
-  },
-  {
-    "query_id": "Q-059",
-    "query_category": "multi_year_comparison",
-    "companies": [
-      "Reliance Industries Limited"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": true,
-    "multi_document": true,
-    "top_10": [
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00795:32d07241cd0c",
-        "score": 0.838766
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:01242:24da1b8d42e8",
-        "score": 0.829712
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:01136:2cf093006d42",
-        "score": 0.828236
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:01190:1a589fac5bf1",
-        "score": 0.826262
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:01101:725d99733d5a",
-        "score": 0.822604
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00952:4ce78767ccf8",
-        "score": 0.821982
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:01015:a274502f8a9a",
-        "score": 0.821982
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:01035:15b2a330ea0b",
-        "score": 0.821982
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00848:91accfd01c5f",
-        "score": 0.820038
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:01107:b0926f864679",
-        "score": 0.819492
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-060",
+    "query_id": "Q-033",
     "query_category": "multi_year_comparison",
     "companies": [
       "Tata Consultancy Services Limited"
@@ -3667,7 +2017,7 @@
     }
   },
   {
-    "query_id": "Q-061",
+    "query_id": "Q-034",
     "query_category": "multi_year_comparison",
     "companies": [
       "Tata Consultancy Services Limited"
@@ -3728,68 +2078,7 @@
     }
   },
   {
-    "query_id": "Q-062",
-    "query_category": "multi_year_comparison",
-    "companies": [
-      "Microsoft Corporation"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": true,
-    "multi_document": true,
-    "top_10": [
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00021:d60b3526f72a",
-        "score": 0.778336
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00046:5cb9214aae2d",
-        "score": 0.765011
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00036:3c0924a0f9f8",
-        "score": 0.742665
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00026:385d2c3db861",
-        "score": 0.7367
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00768:1340f3ed3fe6",
-        "score": 0.735381
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00017:e55c789ec72a",
-        "score": 0.732449
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00019:c0886dc64d49",
-        "score": 0.730817
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00740:4c53a587b655",
-        "score": 0.728383
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00022:61ec7fcf4b4d",
-        "score": 0.727914
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00019:be3f6b046250",
-        "score": 0.726964
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.5,
-      "recall_at_10": 0.5,
-      "precision_at_5": 0.2,
-      "precision_at_10": 0.1,
-      "mrr": 0.25,
-      "ndcg_at_5": 0.26406812257259094,
-      "ndcg_at_10": 0.26406812257259094
-    }
-  },
-  {
-    "query_id": "Q-063",
+    "query_id": "Q-035",
     "query_category": "multi_year_comparison",
     "companies": [
       "Tata Consultancy Services Limited"
@@ -3850,7 +2139,68 @@
     }
   },
   {
-    "query_id": "Q-064",
+    "query_id": "Q-036",
+    "query_category": "multi_year_comparison",
+    "companies": [
+      "Apple Inc."
+    ],
+    "expected_reporting_basis": "CONSOLIDATED",
+    "multi_evidence": true,
+    "multi_document": true,
+    "top_10": [
+      {
+        "chunk_id": "aapl-10k-fy2025:narrative:00090:040d0290993c",
+        "score": 0.805566
+      },
+      {
+        "chunk_id": "aapl-10k-fy2024:narrative:00087:1596d052d49a",
+        "score": 0.799768
+      },
+      {
+        "chunk_id": "aapl-10k-fy2026:narrative:00107:9011f6c617c5",
+        "score": 0.79975
+      },
+      {
+        "chunk_id": "aapl-10k-fy2025:narrative:00084:d35c49b98316",
+        "score": 0.767959
+      },
+      {
+        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00418:9ffeeed0a2b5",
+        "score": 0.765209
+      },
+      {
+        "chunk_id": "aapl-10k-fy2026:narrative:00100:d7e7a9a7ba01",
+        "score": 0.762353
+      },
+      {
+        "chunk_id": "aapl-10k-fy2025:ixbrl_fact_group:00410:135abcb778a6",
+        "score": 0.761291
+      },
+      {
+        "chunk_id": "aapl-10k-fy2026:ixbrl_fact_group:00461:bc3475faf933",
+        "score": 0.761244
+      },
+      {
+        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00308:922dc0825c48",
+        "score": 0.760603
+      },
+      {
+        "chunk_id": "aapl-10k-fy2024:ixbrl_fact_group:00399:07e3b97398db",
+        "score": 0.760422
+      }
+    ],
+    "metrics": {
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "precision_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.0
+    }
+  },
+  {
+    "query_id": "Q-037",
     "query_category": "reporting_scope",
     "companies": [
       "Reliance Industries Limited"
@@ -3911,129 +2261,7 @@
     }
   },
   {
-    "query_id": "Q-065",
-    "query_category": "reporting_scope",
-    "companies": [
-      "Reliance Industries Limited"
-    ],
-    "expected_reporting_basis": "STANDALONE",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "reliance-ar-fy2025:table:00651:deffe5bd78c0",
-        "score": 0.859503
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:table:00475:92170defbc5d",
-        "score": 0.85928
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:00430:b06bbc313ccc",
-        "score": 0.858829
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:table:00740:6a8383f7ae11",
-        "score": 0.857104
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:table:00649:0bd79edefd0d",
-        "score": 0.85591
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:table:00485:46d081ae6bf6",
-        "score": 0.855272
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:00401:987db530664b",
-        "score": 0.855057
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:table:00537:b122a8a2d3ec",
-        "score": 0.854685
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:00389:3179e3413fbf",
-        "score": 0.854562
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:00436:eecfe231d0ee",
-        "score": 0.85452
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-066",
-    "query_category": "reporting_scope",
-    "companies": [
-      "Reliance Industries Limited"
-    ],
-    "expected_reporting_basis": "STANDALONE",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "reliance-ar-fy2026:table:00534:6d0ccf08c130",
-        "score": 0.862544
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:table:00465:e38238e5a290",
-        "score": 0.858633
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:table:00475:92170defbc5d",
-        "score": 0.858093
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:table:00503:7631dbd5b276",
-        "score": 0.857921
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:table:00434:6fb3a4f0269a",
-        "score": 0.85724
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:00584:e2385b28a121",
-        "score": 0.857071
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:table:00523:55142174b9b0",
-        "score": 0.856472
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:table:00543:b9eadf6f403b",
-        "score": 0.856273
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00665:459a497301ea",
-        "score": 0.856161
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:table:00486:94da33a2c0de",
-        "score": 0.856141
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-067",
+    "query_id": "Q-038",
     "query_category": "reporting_scope",
     "companies": [
       "Tata Consultancy Services Limited"
@@ -4094,7 +2322,7 @@
     }
   },
   {
-    "query_id": "Q-068",
+    "query_id": "Q-039",
     "query_category": "reporting_scope",
     "companies": [
       "Tata Consultancy Services Limited"
@@ -4155,115 +2383,54 @@
     }
   },
   {
-    "query_id": "Q-069",
+    "query_id": "Q-040",
     "query_category": "reporting_scope",
     "companies": [
-      "Tata Consultancy Services Limited"
+      "Reliance Industries Limited"
     ],
-    "expected_reporting_basis": "MIXED",
-    "multi_evidence": true,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "tcs-ar-fy2024:narrative:00303:9773a0264a0e",
-        "score": 0.780423
-      },
-      {
-        "chunk_id": "tcs-ar-fy2026:narrative:00213:55bde3cd58eb",
-        "score": 0.775895
-      },
-      {
-        "chunk_id": "tcs-ar-fy2025:table:01211:0ba70351bf4f",
-        "score": 0.767668
-      },
-      {
-        "chunk_id": "tcs-ar-fy2026:narrative:00100:d3c2b32a05c8",
-        "score": 0.764517
-      },
-      {
-        "chunk_id": "tcs-ar-fy2026:narrative:00003:7de4a201e456",
-        "score": 0.76386
-      },
-      {
-        "chunk_id": "tcs-ar-fy2024:narrative:01049:c5ed4cc52ff1",
-        "score": 0.761226
-      },
-      {
-        "chunk_id": "tcs-ar-fy2025:table:01213:50efd5c4ec90",
-        "score": 0.760021
-      },
-      {
-        "chunk_id": "tcs-ar-fy2026:narrative:01056:640dbe1b15e4",
-        "score": 0.759027
-      },
-      {
-        "chunk_id": "tcs-ar-fy2026:table:01110:4c574bbb48d3",
-        "score": 0.758233
-      },
-      {
-        "chunk_id": "tcs-ar-fy2025:narrative:01068:e3ad1577feb8",
-        "score": 0.756787
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-070",
-    "query_category": "reporting_scope",
-    "companies": [
-      "Tata Consultancy Services Limited"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
+    "expected_reporting_basis": "STANDALONE",
     "multi_evidence": false,
     "multi_document": false,
     "top_10": [
       {
-        "chunk_id": "tcs-ar-fy2024:table:00731:15cb1e770092",
-        "score": 0.79313
+        "chunk_id": "reliance-ar-fy2025:table:00651:deffe5bd78c0",
+        "score": 0.859503
       },
       {
-        "chunk_id": "tcs-ar-fy2024:table:00020:1c554b10b800",
-        "score": 0.790781
+        "chunk_id": "reliance-ar-fy2025:table:00475:92170defbc5d",
+        "score": 0.85928
       },
       {
-        "chunk_id": "tcs-ar-fy2024:table:00022:7bff45054b42",
-        "score": 0.790485
+        "chunk_id": "reliance-ar-fy2025:narrative:00430:b06bbc313ccc",
+        "score": 0.858829
       },
       {
-        "chunk_id": "tcs-ar-fy2026:table:00066:3fd0a5d81735",
-        "score": 0.790035
+        "chunk_id": "reliance-ar-fy2026:table:00740:6a8383f7ae11",
+        "score": 0.857104
       },
       {
-        "chunk_id": "tcs-ar-fy2024:table:00018:26545ae37b81",
-        "score": 0.789953
+        "chunk_id": "reliance-ar-fy2025:table:00649:0bd79edefd0d",
+        "score": 0.85591
       },
       {
-        "chunk_id": "tcs-ar-fy2024:table:00077:8f3a8a5367be",
-        "score": 0.789414
+        "chunk_id": "reliance-ar-fy2025:table:00485:46d081ae6bf6",
+        "score": 0.855272
       },
       {
-        "chunk_id": "tcs-ar-fy2024:table:00083:6a11dbc945b8",
-        "score": 0.789349
+        "chunk_id": "reliance-ar-fy2025:narrative:00401:987db530664b",
+        "score": 0.855057
       },
       {
-        "chunk_id": "tcs-ar-fy2024:table:00078:4e5b88821bed",
-        "score": 0.786537
+        "chunk_id": "reliance-ar-fy2025:table:00537:b122a8a2d3ec",
+        "score": 0.854685
       },
       {
-        "chunk_id": "tcs-ar-fy2024:table:00065:5cd6d74d5533",
-        "score": 0.786179
+        "chunk_id": "reliance-ar-fy2025:narrative:00389:3179e3413fbf",
+        "score": 0.854562
       },
       {
-        "chunk_id": "tcs-ar-fy2024:table:00063:49efb7bbf9a7",
-        "score": 0.786166
+        "chunk_id": "reliance-ar-fy2025:narrative:00436:eecfe231d0ee",
+        "score": 0.85452
       }
     ],
     "metrics": {
@@ -4277,7 +2444,7 @@
     }
   },
   {
-    "query_id": "Q-071",
+    "query_id": "Q-041",
     "query_category": "multi_evidence",
     "companies": [
       "Apple Inc."
@@ -4338,312 +2505,7 @@
     }
   },
   {
-    "query_id": "Q-072",
-    "query_category": "multi_evidence",
-    "companies": [
-      "Reliance Industries Limited"
-    ],
-    "expected_reporting_basis": "GENERAL",
-    "multi_evidence": true,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00054:b86fa4c9f787",
-        "score": 0.798286
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:00012:7e08f7bdd8d6",
-        "score": 0.795415
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00055:2fd769a9ffe9",
-        "score": 0.794452
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00351:604f942cbf5b",
-        "score": 0.791246
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00234:61c6d738fe82",
-        "score": 0.790589
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00019:85c46628ad76",
-        "score": 0.790234
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00297:712d9756ac8d",
-        "score": 0.785758
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00016:99f436e72a81",
-        "score": 0.785555
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00025:c47cfe147632",
-        "score": 0.785079
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00354:f51c47bd2e7c",
-        "score": 0.784832
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 1.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.2,
-      "mrr": 0.125,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.378002100396839
-    }
-  },
-  {
-    "query_id": "Q-073",
-    "query_category": "multi_evidence",
-    "companies": [
-      "Reliance Industries Limited"
-    ],
-    "expected_reporting_basis": "MIXED",
-    "multi_evidence": true,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:00018:948755a7a1b3",
-        "score": 0.793755
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00013:bda0be4f4d19",
-        "score": 0.79067
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00841:8ebf67001bd8",
-        "score": 0.787593
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00082:7521ae7c15d0",
-        "score": 0.786626
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:00715:e0415ae525c4",
-        "score": 0.78224
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:01190:1a589fac5bf1",
-        "score": 0.782127
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00795:32d07241cd0c",
-        "score": 0.780175
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00909:3fda604629c9",
-        "score": 0.778613
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00802:6fc32f13a2fd",
-        "score": 0.778082
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:01242:24da1b8d42e8",
-        "score": 0.778077
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-074",
-    "query_category": "multi_evidence",
-    "companies": [
-      "Reliance Industries Limited"
-    ],
-    "expected_reporting_basis": "GENERAL",
-    "multi_evidence": true,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00144:d63136613c87",
-        "score": 0.81951
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00152:89cc793698fe",
-        "score": 0.816094
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00151:f18fad9c0e52",
-        "score": 0.812218
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00153:2c45f518263a",
-        "score": 0.802179
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:00093:14e482eb9975",
-        "score": 0.799557
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00147:9dbd66738011",
-        "score": 0.798848
-      },
-      {
-        "chunk_id": "reliance-ar-fy2024:narrative:00137:8b1cf1ee713b",
-        "score": 0.796597
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:accounting_note:00105:c96696ace526",
-        "score": 0.794446
-      },
-      {
-        "chunk_id": "reliance-ar-fy2025:narrative:00094:d0d21db19ce8",
-        "score": 0.793366
-      },
-      {
-        "chunk_id": "reliance-ar-fy2026:narrative:00154:d1df7991fa6e",
-        "score": 0.791382
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.5,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.1,
-      "mrr": 0.125,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.1934264036172708
-    }
-  },
-  {
-    "query_id": "Q-075",
-    "query_category": "multi_evidence",
-    "companies": [
-      "Tata Consultancy Services Limited"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": true,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "tcs-ar-fy2026:narrative:00067:dd9a4437d8f5",
-        "score": 0.808974
-      },
-      {
-        "chunk_id": "tcs-ar-fy2026:narrative:00203:290d9b498712",
-        "score": 0.802698
-      },
-      {
-        "chunk_id": "tcs-ar-fy2024:narrative:00297:7f8118ec86cd",
-        "score": 0.802233
-      },
-      {
-        "chunk_id": "tcs-ar-fy2025:narrative:00371:a1c7eeeac578",
-        "score": 0.802076
-      },
-      {
-        "chunk_id": "tcs-ar-fy2024:narrative:00292:bd08cfa34077",
-        "score": 0.80179
-      },
-      {
-        "chunk_id": "tcs-ar-fy2024:narrative:00037:b3fda1781eef",
-        "score": 0.79498
-      },
-      {
-        "chunk_id": "tcs-ar-fy2024:narrative:00067:f725b5e04c7b",
-        "score": 0.790753
-      },
-      {
-        "chunk_id": "tcs-ar-fy2024:table:00322:ae7e7e3e5451",
-        "score": 0.786651
-      },
-      {
-        "chunk_id": "tcs-ar-fy2026:narrative:00230:497ec081c261",
-        "score": 0.784357
-      },
-      {
-        "chunk_id": "tcs-ar-fy2024:narrative:00061:c69f3eaf7a2b",
-        "score": 0.77616
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 1.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.2,
-      "mrr": 0.16666666666666666,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.3956467236022119
-    }
-  },
-  {
-    "query_id": "Q-076",
-    "query_category": "multi_evidence",
-    "companies": [
-      "Tata Consultancy Services Limited"
-    ],
-    "expected_reporting_basis": "MIXED",
-    "multi_evidence": true,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "tcs-ar-fy2024:narrative:00000:b2f186196a37",
-        "score": 0.748037
-      },
-      {
-        "chunk_id": "tcs-ar-fy2024:narrative:00001:badd6c338196",
-        "score": 0.747614
-      },
-      {
-        "chunk_id": "tcs-ar-fy2026:narrative:00002:6bc7b2df9421",
-        "score": 0.744918
-      },
-      {
-        "chunk_id": "tcs-ar-fy2024:narrative:00027:dbae4c3baff4",
-        "score": 0.742422
-      },
-      {
-        "chunk_id": "tcs-ar-fy2026:narrative:00068:128c628756e1",
-        "score": 0.739912
-      },
-      {
-        "chunk_id": "tcs-ar-fy2024:table:00309:e4dc2d3cd001",
-        "score": 0.739874
-      },
-      {
-        "chunk_id": "tcs-ar-fy2024:narrative:00354:ac5bb025f851",
-        "score": 0.738185
-      },
-      {
-        "chunk_id": "tcs-ar-fy2026:narrative:00042:eb70351400fa",
-        "score": 0.730558
-      },
-      {
-        "chunk_id": "tcs-ar-fy2026:narrative:00359:17a46cceb124",
-        "score": 0.728722
-      },
-      {
-        "chunk_id": "tcs-ar-fy2024:narrative:00253:276ba56c8880",
-        "score": 0.728678
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-077",
+    "query_id": "Q-042",
     "query_category": "multi_evidence",
     "companies": [
       "Apple Inc."
@@ -4704,7 +2566,129 @@
     }
   },
   {
-    "query_id": "Q-078",
+    "query_id": "Q-043",
+    "query_category": "multi_evidence",
+    "companies": [
+      "Reliance Industries Limited"
+    ],
+    "expected_reporting_basis": "GENERAL",
+    "multi_evidence": true,
+    "multi_document": false,
+    "top_10": [
+      {
+        "chunk_id": "reliance-ar-fy2024:narrative:00054:b86fa4c9f787",
+        "score": 0.798286
+      },
+      {
+        "chunk_id": "reliance-ar-fy2025:narrative:00012:7e08f7bdd8d6",
+        "score": 0.795415
+      },
+      {
+        "chunk_id": "reliance-ar-fy2024:narrative:00055:2fd769a9ffe9",
+        "score": 0.794452
+      },
+      {
+        "chunk_id": "reliance-ar-fy2024:narrative:00351:604f942cbf5b",
+        "score": 0.791246
+      },
+      {
+        "chunk_id": "reliance-ar-fy2026:narrative:00234:61c6d738fe82",
+        "score": 0.790589
+      },
+      {
+        "chunk_id": "reliance-ar-fy2026:narrative:00019:85c46628ad76",
+        "score": 0.790234
+      },
+      {
+        "chunk_id": "reliance-ar-fy2026:narrative:00297:712d9756ac8d",
+        "score": 0.785758
+      },
+      {
+        "chunk_id": "reliance-ar-fy2024:narrative:00016:99f436e72a81",
+        "score": 0.785555
+      },
+      {
+        "chunk_id": "reliance-ar-fy2024:narrative:00025:c47cfe147632",
+        "score": 0.785079
+      },
+      {
+        "chunk_id": "reliance-ar-fy2024:narrative:00354:f51c47bd2e7c",
+        "score": 0.784832
+      }
+    ],
+    "metrics": {
+      "recall_at_5": 0.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.0,
+      "precision_at_10": 0.2,
+      "mrr": 0.125,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.378002100396839
+    }
+  },
+  {
+    "query_id": "Q-044",
+    "query_category": "multi_evidence",
+    "companies": [
+      "Tata Consultancy Services Limited"
+    ],
+    "expected_reporting_basis": "CONSOLIDATED",
+    "multi_evidence": true,
+    "multi_document": false,
+    "top_10": [
+      {
+        "chunk_id": "tcs-ar-fy2026:narrative:00067:dd9a4437d8f5",
+        "score": 0.808974
+      },
+      {
+        "chunk_id": "tcs-ar-fy2026:narrative:00203:290d9b498712",
+        "score": 0.802698
+      },
+      {
+        "chunk_id": "tcs-ar-fy2024:narrative:00297:7f8118ec86cd",
+        "score": 0.802233
+      },
+      {
+        "chunk_id": "tcs-ar-fy2025:narrative:00371:a1c7eeeac578",
+        "score": 0.802076
+      },
+      {
+        "chunk_id": "tcs-ar-fy2024:narrative:00292:bd08cfa34077",
+        "score": 0.80179
+      },
+      {
+        "chunk_id": "tcs-ar-fy2024:narrative:00037:b3fda1781eef",
+        "score": 0.79498
+      },
+      {
+        "chunk_id": "tcs-ar-fy2024:narrative:00067:f725b5e04c7b",
+        "score": 0.790753
+      },
+      {
+        "chunk_id": "tcs-ar-fy2024:table:00322:ae7e7e3e5451",
+        "score": 0.786651
+      },
+      {
+        "chunk_id": "tcs-ar-fy2026:narrative:00230:497ec081c261",
+        "score": 0.784357
+      },
+      {
+        "chunk_id": "tcs-ar-fy2024:narrative:00061:c69f3eaf7a2b",
+        "score": 0.77616
+      }
+    ],
+    "metrics": {
+      "recall_at_5": 0.0,
+      "recall_at_10": 1.0,
+      "precision_at_5": 0.0,
+      "precision_at_10": 0.2,
+      "mrr": 0.16666666666666666,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.3956467236022119
+    }
+  },
+  {
+    "query_id": "Q-045",
     "query_category": "paraphrase_terminology",
     "companies": [
       "Apple Inc."
@@ -4765,7 +2749,7 @@
     }
   },
   {
-    "query_id": "Q-079",
+    "query_id": "Q-046",
     "query_category": "paraphrase_terminology",
     "companies": [
       "Microsoft Corporation"
@@ -4826,190 +2810,7 @@
     }
   },
   {
-    "query_id": "Q-080",
-    "query_category": "paraphrase_terminology",
-    "companies": [
-      "Microsoft Corporation"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00638:2dd035dce014",
-        "score": 0.820925
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00517:e43aef93f598",
-        "score": 0.820238
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00624:a91dbddb13f1",
-        "score": 0.818919
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00070:95faa40f932b",
-        "score": 0.816141
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00300:95d2a92d7e08",
-        "score": 0.815657
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00267:64f6aa6f2019",
-        "score": 0.80817
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00529:0a8dfb67c5d7",
-        "score": 0.807852
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00162:bff87bca067e",
-        "score": 0.806364
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00640:4eb243a6c43f",
-        "score": 0.806274
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00273:2f06f0798e5f",
-        "score": 0.803645
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-081",
-    "query_category": "paraphrase_terminology",
-    "companies": [
-      "Microsoft Corporation"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "msft-10k-fy2026:accounting_note:00315:8424a9f3948a",
-        "score": 0.819932
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:accounting_note:00339:3bdf3138702b",
-        "score": 0.816254
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:accounting_note:00306:8a1da07a92a6",
-        "score": 0.812023
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00309:6c39da7f124c",
-        "score": 0.810469
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00320:9dc767edc956",
-        "score": 0.808803
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00342:6900aa71b900",
-        "score": 0.8076
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:narrative:00344:c34cb44a7d13",
-        "score": 0.801188
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00318:cc3cea165675",
-        "score": 0.796513
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:narrative:00311:7bad88fb761a",
-        "score": 0.784674
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00729:b13e2512c275",
-        "score": 0.780353
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 1.0,
-      "recall_at_10": 1.0,
-      "precision_at_5": 0.2,
-      "precision_at_10": 0.1,
-      "mrr": 1.0,
-      "ndcg_at_5": 1.0,
-      "ndcg_at_10": 1.0
-    }
-  },
-  {
-    "query_id": "Q-082",
-    "query_category": "paraphrase_terminology",
-    "companies": [
-      "Microsoft Corporation"
-    ],
-    "expected_reporting_basis": "CONSOLIDATED",
-    "multi_evidence": false,
-    "multi_document": false,
-    "top_10": [
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00529:7ac02312fc8a",
-        "score": 0.792844
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:ixbrl_fact_group:00662:c90ec11cec56",
-        "score": 0.791032
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00689:efd4e1a03f0f",
-        "score": 0.787982
-      },
-      {
-        "chunk_id": "msft-10k-fy2026:narrative:00294:3d589c1e8719",
-        "score": 0.786948
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00520:387ca14591aa",
-        "score": 0.785529
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00665:11bea16a2f9f",
-        "score": 0.78071
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00650:12c32639b45b",
-        "score": 0.779731
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00671:b8f65f4a1f0e",
-        "score": 0.778512
-      },
-      {
-        "chunk_id": "msft-10k-fy2025:ixbrl_fact_group:00563:e8f763631f7b",
-        "score": 0.776683
-      },
-      {
-        "chunk_id": "msft-10k-fy2024:ixbrl_fact_group:00680:e2c1763b1c90",
-        "score": 0.775072
-      }
-    ],
-    "metrics": {
-      "recall_at_5": 0.0,
-      "recall_at_10": 0.0,
-      "precision_at_5": 0.0,
-      "precision_at_10": 0.0,
-      "mrr": 0.0,
-      "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0
-    }
-  },
-  {
-    "query_id": "Q-083",
+    "query_id": "Q-047",
     "query_category": "paraphrase_terminology",
     "companies": [
       "Reliance Industries Limited"
@@ -5070,7 +2871,7 @@
     }
   },
   {
-    "query_id": "Q-084",
+    "query_id": "Q-048",
     "query_category": "paraphrase_terminology",
     "companies": [
       "Tata Consultancy Services Limited"

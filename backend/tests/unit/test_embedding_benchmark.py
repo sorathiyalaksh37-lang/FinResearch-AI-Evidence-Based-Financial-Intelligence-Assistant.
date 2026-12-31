@@ -79,19 +79,18 @@ class _MockSentenceTransformer:
 
 # 1–3. Candidate config & preprocessing
 def test_candidate_model_configs_and_prefixes() -> None:
-    assert set(CANDIDATE_MODELS.keys()) == {"bge-base", "bge-small", "e5-base", "minilm"}
+    assert set(CANDIDATE_MODELS.keys()) == {"bge-base", "bge-small"}
     assert CANDIDATE_MODELS["bge-base"].expected_dimension == 768
     assert CANDIDATE_MODELS["bge-small"].expected_dimension == 384
-    assert CANDIDATE_MODELS["e5-base"].expected_dimension == 768
-    assert CANDIDATE_MODELS["minilm"].expected_dimension == 384
 
     assert prepare_inputs(["Apple revenue"], CANDIDATE_MODELS["bge-base"], is_query=True)[0].startswith(
         "Represent this sentence for searching relevant passages: "
     )
     assert prepare_inputs(["doc text"], CANDIDATE_MODELS["bge-base"], is_query=False) == ["doc text"]
-    assert prepare_inputs(["Apple revenue"], CANDIDATE_MODELS["e5-base"], is_query=True) == ["query: Apple revenue"]
-    assert prepare_inputs(["doc text"], CANDIDATE_MODELS["e5-base"], is_query=False) == ["passage: doc text"]
-    assert prepare_inputs(["Apple revenue"], CANDIDATE_MODELS["minilm"], is_query=True) == ["Apple revenue"]
+    assert prepare_inputs(["Apple revenue"], CANDIDATE_MODELS["bge-small"], is_query=True)[0].startswith(
+        "Represent this sentence for searching relevant passages: "
+    )
+    assert prepare_inputs(["doc text"], CANDIDATE_MODELS["bge-small"], is_query=False) == ["doc text"]
 
 
 # 4–8. Encoding, dimensions, normalization, empty/NaN/Inf/zero-norm handling
@@ -213,5 +212,5 @@ def test_failed_model_loading_and_isolated_benchmark_run(tmp_path: Path) -> None
 # 24. Real ground-truth dataset integrity check against actual chunks
 def test_real_benchmark_queries_file_is_valid() -> None:
     queries = load_benchmark_queries("data/metadata/embedding_benchmark_queries.jsonl")
-    assert 80 <= len(queries) <= 100
+    assert 40 <= len(queries) <= 50
     assert len({q["query_id"] for q in queries}) == len(queries)

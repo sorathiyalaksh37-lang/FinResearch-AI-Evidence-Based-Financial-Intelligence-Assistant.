@@ -1,89 +1,89 @@
 {
   "overall": {
-    "count": 84,
-    "recall_at_5": 0.2798,
-    "recall_at_10": 0.3274,
-    "precision_at_5": 0.0714,
-    "precision_at_10": 0.044,
-    "mrr": 0.2816,
-    "ndcg_at_5": 0.256,
-    "ndcg_at_10": 0.274
+    "count": 48,
+    "recall_at_5": 0.2708,
+    "recall_at_10": 0.3125,
+    "precision_at_5": 0.0667,
+    "precision_at_10": 0.0417,
+    "mrr": 0.2707,
+    "ndcg_at_5": 0.2392,
+    "ndcg_at_10": 0.2554
   },
   "by_company": {
     "Apple Inc.": {
-      "count": 29,
-      "recall_at_5": 0.3448,
-      "recall_at_10": 0.3966,
-      "precision_at_5": 0.1034,
-      "precision_at_10": 0.0586,
-      "mrr": 0.3704,
-      "ndcg_at_5": 0.3177,
-      "ndcg_at_10": 0.3366
+      "count": 13,
+      "recall_at_5": 0.4615,
+      "recall_at_10": 0.4615,
+      "precision_at_5": 0.1231,
+      "precision_at_10": 0.0615,
+      "mrr": 0.4962,
+      "ndcg_at_5": 0.4198,
+      "ndcg_at_10": 0.4198
     },
     "Microsoft Corporation": {
-      "count": 29,
-      "recall_at_5": 0.3966,
-      "recall_at_10": 0.3966,
-      "precision_at_5": 0.0966,
-      "precision_at_10": 0.0483,
-      "mrr": 0.3879,
-      "ndcg_at_5": 0.3799,
-      "ndcg_at_10": 0.3799
+      "count": 13,
+      "recall_at_5": 0.2308,
+      "recall_at_10": 0.2308,
+      "precision_at_5": 0.0462,
+      "precision_at_10": 0.0231,
+      "mrr": 0.2308,
+      "ndcg_at_5": 0.2308,
+      "ndcg_at_10": 0.2308
     },
     "Reliance Industries Limited": {
-      "count": 17,
-      "recall_at_5": 0.2353,
-      "recall_at_10": 0.3235,
-      "precision_at_5": 0.0588,
-      "precision_at_10": 0.0471,
-      "mrr": 0.2059,
-      "ndcg_at_5": 0.178,
-      "ndcg_at_10": 0.2116
+      "count": 13,
+      "recall_at_5": 0.3077,
+      "recall_at_10": 0.3846,
+      "precision_at_5": 0.0769,
+      "precision_at_10": 0.0538,
+      "mrr": 0.2596,
+      "ndcg_at_5": 0.2327,
+      "ndcg_at_10": 0.2618
     },
     "Tata Consultancy Services Limited": {
-      "count": 16,
+      "count": 13,
       "recall_at_5": 0.0,
-      "recall_at_10": 0.0625,
+      "recall_at_10": 0.0769,
       "precision_at_5": 0.0,
-      "precision_at_10": 0.0125,
-      "mrr": 0.0104,
+      "precision_at_10": 0.0154,
+      "mrr": 0.0128,
       "ndcg_at_5": 0.0,
-      "ndcg_at_10": 0.0247
+      "ndcg_at_10": 0.0304
     }
   },
   "by_chunk_type": {
     "accounting_note": {
-      "count": 24,
+      "count": 12,
       "recall_at_5": 0.6667,
-      "recall_at_10": 0.6875,
-      "precision_at_5": 0.175,
-      "precision_at_10": 0.0917,
-      "mrr": 0.649,
-      "ndcg_at_5": 0.5856,
-      "ndcg_at_10": 0.5937
+      "recall_at_10": 0.6667,
+      "precision_at_5": 0.1667,
+      "precision_at_10": 0.0833,
+      "mrr": 0.6208,
+      "ndcg_at_5": 0.5251,
+      "ndcg_at_10": 0.5251
     },
     "ixbrl_fact_group": {
-      "count": 11,
-      "recall_at_5": 0.0455,
-      "recall_at_10": 0.0455,
-      "precision_at_5": 0.0182,
-      "precision_at_10": 0.0091,
-      "mrr": 0.0909,
-      "ndcg_at_5": 0.0557,
-      "ndcg_at_10": 0.0557
+      "count": 7,
+      "recall_at_5": 0.0714,
+      "recall_at_10": 0.0714,
+      "precision_at_5": 0.0286,
+      "precision_at_10": 0.0143,
+      "mrr": 0.1429,
+      "ndcg_at_5": 0.0876,
+      "ndcg_at_10": 0.0876
     },
     "narrative": {
-      "count": 25,
-      "recall_at_5": 0.32,
-      "recall_at_10": 0.48,
-      "precision_at_5": 0.08,
-      "precision_at_10": 0.068,
-      "mrr": 0.3683,
-      "ndcg_at_5": 0.3089,
-      "ndcg_at_10": 0.3695
+      "count": 14,
+      "recall_at_5": 0.3929,
+      "recall_at_10": 0.5357,
+      "precision_at_5": 0.1,
+      "precision_at_10": 0.0786,
+      "mrr": 0.4673,
+      "ndcg_at_5": 0.3898,
+      "ndcg_at_10": 0.4451
     },
     "table": {
-      "count": 29,
+      "count": 17,
       "recall_at_5": 0.0,
       "recall_at_10": 0.0,
       "precision_at_5": 0.0,
@@ -95,27 +95,27 @@
   },
   "by_category": {
     "accounting_policy": {
-      "count": 7,
-      "recall_at_5": 0.7143,
-      "recall_at_10": 0.7857,
-      "precision_at_5": 0.1714,
+      "count": 4,
+      "recall_at_5": 0.75,
+      "recall_at_10": 0.75,
+      "precision_at_5": 0.2,
       "precision_at_10": 0.1,
-      "mrr": 0.6179,
-      "ndcg_at_5": 0.5688,
-      "ndcg_at_10": 0.5965
+      "mrr": 0.55,
+      "ndcg_at_5": 0.4955,
+      "ndcg_at_10": 0.4955
     },
     "cross_company_comparison": {
-      "count": 7,
-      "recall_at_5": 0.2857,
-      "recall_at_10": 0.2857,
-      "precision_at_5": 0.1143,
-      "precision_at_10": 0.0571,
-      "mrr": 0.2857,
-      "ndcg_at_5": 0.2506,
-      "ndcg_at_10": 0.2506
+      "count": 4,
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "precision_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.0
     },
     "exact_metric": {
-      "count": 7,
+      "count": 4,
       "recall_at_5": 0.0,
       "recall_at_10": 0.0,
       "precision_at_5": 0.0,
@@ -125,17 +125,17 @@
       "ndcg_at_10": 0.0
     },
     "financial_period": {
-      "count": 7,
-      "recall_at_5": 0.1429,
-      "recall_at_10": 0.1429,
-      "precision_at_5": 0.0286,
-      "precision_at_10": 0.0143,
-      "mrr": 0.1429,
-      "ndcg_at_5": 0.1429,
-      "ndcg_at_10": 0.1429
+      "count": 4,
+      "recall_at_5": 0.25,
+      "recall_at_10": 0.25,
+      "precision_at_5": 0.05,
+      "precision_at_10": 0.025,
+      "mrr": 0.25,
+      "ndcg_at_5": 0.25,
+      "ndcg_at_10": 0.25
     },
     "financial_statement": {
-      "count": 7,
+      "count": 4,
       "recall_at_5": 0.0,
       "recall_at_10": 0.0,
       "precision_at_5": 0.0,
@@ -145,7 +145,7 @@
       "ndcg_at_10": 0.0
     },
     "footnote": {
-      "count": 7,
+      "count": 4,
       "recall_at_5": 1.0,
       "recall_at_10": 1.0,
       "precision_at_5": 0.2,
@@ -155,37 +155,37 @@
       "ndcg_at_10": 1.0
     },
     "multi_evidence": {
-      "count": 7,
-      "recall_at_5": 0.1429,
-      "recall_at_10": 0.5,
-      "precision_at_5": 0.0571,
-      "precision_at_10": 0.1,
-      "mrr": 0.3452,
-      "ndcg_at_5": 0.1269,
-      "ndcg_at_10": 0.2651
+      "count": 4,
+      "recall_at_5": 0.25,
+      "recall_at_10": 0.75,
+      "precision_at_5": 0.1,
+      "precision_at_10": 0.15,
+      "mrr": 0.5729,
+      "ndcg_at_5": 0.2221,
+      "ndcg_at_10": 0.4156
     },
     "multi_year_comparison": {
-      "count": 7,
-      "recall_at_5": 0.2143,
-      "recall_at_10": 0.2143,
-      "precision_at_5": 0.0857,
-      "precision_at_10": 0.0429,
-      "mrr": 0.1786,
-      "ndcg_at_5": 0.1806,
-      "ndcg_at_10": 0.1806
+      "count": 4,
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "precision_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.0
     },
     "paraphrase_terminology": {
-      "count": 7,
-      "recall_at_5": 0.4286,
-      "recall_at_10": 0.4286,
-      "precision_at_5": 0.0857,
-      "precision_at_10": 0.0429,
-      "mrr": 0.4286,
-      "ndcg_at_5": 0.4286,
-      "ndcg_at_10": 0.4286
+      "count": 4,
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "precision_at_5": 0.1,
+      "precision_at_10": 0.05,
+      "mrr": 0.5,
+      "ndcg_at_5": 0.5,
+      "ndcg_at_10": 0.5
     },
     "reporting_scope": {
-      "count": 7,
+      "count": 4,
       "recall_at_5": 0.0,
       "recall_at_10": 0.0,
       "precision_at_5": 0.0,
@@ -195,7 +195,7 @@
       "ndcg_at_10": 0.0
     },
     "revenue_profitability": {
-      "count": 7,
+      "count": 4,
       "recall_at_5": 0.0,
       "recall_at_10": 0.0,
       "precision_at_5": 0.0,
@@ -205,19 +205,19 @@
       "ndcg_at_10": 0.0
     },
     "risk_disclosure": {
-      "count": 7,
-      "recall_at_5": 0.4286,
-      "recall_at_10": 0.5714,
-      "precision_at_5": 0.1143,
-      "precision_at_10": 0.0714,
-      "mrr": 0.381,
-      "ndcg_at_5": 0.3733,
-      "ndcg_at_10": 0.4241
+      "count": 4,
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "precision_at_5": 0.15,
+      "precision_at_10": 0.075,
+      "mrr": 0.375,
+      "ndcg_at_5": 0.4032,
+      "ndcg_at_10": 0.4032
     }
   },
   "subsets": {
     "exact_metric": {
-      "count": 7,
+      "count": 4,
       "recall_at_5": 0.0,
       "recall_at_10": 0.0,
       "precision_at_5": 0.0,
@@ -227,34 +227,34 @@
       "ndcg_at_10": 0.0
     },
     "multi_evidence": {
-      "count": 27,
-      "recall_at_5": 0.2407,
-      "recall_at_10": 0.3519,
-      "precision_at_5": 0.0963,
-      "precision_at_10": 0.0704,
-      "mrr": 0.2978,
-      "ndcg_at_5": 0.2105,
-      "ndcg_at_10": 0.2535
+      "count": 16,
+      "recall_at_5": 0.1875,
+      "recall_at_10": 0.3125,
+      "precision_at_5": 0.075,
+      "precision_at_10": 0.0625,
+      "mrr": 0.2839,
+      "ndcg_at_5": 0.1666,
+      "ndcg_at_10": 0.215
     },
     "multi_document": {
-      "count": 14,
-      "recall_at_5": 0.25,
-      "recall_at_10": 0.25,
-      "precision_at_5": 0.1,
-      "precision_at_10": 0.05,
-      "mrr": 0.2321,
-      "ndcg_at_5": 0.2156,
-      "ndcg_at_10": 0.2156
+      "count": 8,
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "precision_at_5": 0.0,
+      "precision_at_10": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_5": 0.0,
+      "ndcg_at_10": 0.0
     },
     "reporting_scope_sensitive": {
-      "count": 13,
-      "recall_at_5": 0.1538,
-      "recall_at_10": 0.1538,
-      "precision_at_5": 0.0308,
-      "precision_at_10": 0.0154,
-      "mrr": 0.1538,
-      "ndcg_at_5": 0.1538,
-      "ndcg_at_10": 0.1538
+      "count": 8,
+      "recall_at_5": 0.25,
+      "recall_at_10": 0.25,
+      "precision_at_5": 0.05,
+      "precision_at_10": 0.025,
+      "mrr": 0.25,
+      "ndcg_at_5": 0.25,
+      "ndcg_at_10": 0.25
     }
   }
 }
