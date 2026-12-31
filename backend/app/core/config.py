@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from functools import lru_cache
+import math
 from urllib.parse import urlparse, urlunparse
 
 from pydantic import Field, field_validator, model_validator
@@ -53,6 +54,29 @@ class Settings(BaseSettings):
     embedding_dimension: int = Field(default=768, alias="EMBEDDING_DIMENSION")
     embedding_batch_size: int = Field(default=32, alias="EMBEDDING_BATCH_SIZE")
     embedding_device: str = Field(default="auto", alias="EMBEDDING_DEVICE")
+
+    fts_top_k: int = Field(default=40, ge=1, le=200, alias="FTS_TOP_K")
+    fts_max_top_k: int = Field(default=200, ge=1, le=500, alias="FTS_MAX_TOP_K")
+    fts_query_timeout_ms: int = Field(default=5000, ge=100, le=60000, alias="FTS_QUERY_TIMEOUT_MS")
+    fts_max_query_length: int = Field(default=1000, ge=10, le=5000, alias="FTS_MAX_QUERY_LENGTH")
+    fts_text_search_config: str = Field(default="english", alias="FTS_TEXT_SEARCH_CONFIG")
+
+    dense_top_k: int = Field(default=40, ge=1, le=200, alias="DENSE_TOP_K")
+    rrf_k: int = Field(default=60, ge=1, le=500, alias="RRF_K")
+    rrf_dense_weight: float = Field(default=1.0, ge=0.0, alias="RRF_DENSE_WEIGHT")
+    rrf_fts_weight: float = Field(default=1.0, ge=0.0, alias="RRF_FTS_WEIGHT")
+    rrf_final_top_k: int = Field(default=25, ge=1, alias="RRF_FINAL_TOP_K")
+    rrf_max_final_top_k: int = Field(default=100, ge=1, le=500, alias="RRF_MAX_FINAL_TOP_K")
+
+    reranker_model_name: str = Field(default="BAAI/bge-reranker-base", alias="RERANKER_MODEL_NAME")
+    reranker_revision: str | None = Field(default=None, alias="RERANKER_REVISION")
+    reranker_batch_size: int = Field(default=16, ge=1, le=64, alias="RERANKER_BATCH_SIZE")
+    reranker_max_length: int = Field(default=512, ge=64, le=8192, alias="RERANKER_MAX_LENGTH")
+    reranker_final_top_k: int = Field(default=8, ge=1, le=100, alias="RERANKER_FINAL_TOP_K")
+    reranker_device: str = Field(default="auto", alias="RERANKER_DEVICE")
+    reranker_cache_dir: str | None = Field(default=None, alias="RERANKER_CACHE_DIR")
+    reranker_fallback_on_error: bool = Field(default=True, alias="RERANKER_FALLBACK_ON_ERROR")
+
     log_level: str = Field(default="INFO", alias="LOG_LEVEL")
 
     @field_validator("database_url", "test_database_url")
@@ -67,6 +91,16 @@ class Settings(BaseSettings):
     def validate_pool_bounds(self) -> "Settings":
         if self.db_pool_min_conn > self.db_pool_max_conn:
             raise ValueError("DB_POOL_MIN_CONN must be <= DB_POOL_MAX_CONN")
+        if self.fts_top_k > self.fts_max_top_k:
+            raise ValueError("FTS_TOP_K must be <= FTS_MAX_TOP_K")
+        if self.fts_text_search_config not in {"english", "simple"}:
+            raise ValueError("FTS_TEXT_SEARCH_CONFIG must be 'english' or 'simple'")
+        if not (math.isfinite(self.rrf_dense_weight) and math.isfinite(self.rrf_fts_weight)):
+            raise ValueError("RRF weights must be finite numbers")
+        if self.rrf_dense_weight + self.rrf_fts_weight <= 0.0:
+            raise ValueError("At least one RRF weight must be > 0")
+        if self.rrf_final_top_k > self.rrf_max_final_top_k:
+            raise ValueError("RRF_FINAL_TOP_K must be <= RRF_MAX_FINAL_TOP_K")
         return self
 
 

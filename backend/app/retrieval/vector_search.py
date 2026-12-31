@@ -13,6 +13,7 @@ from backend.app.db.session import get_connection
 from backend.app.embeddings.benchmark.embedding_encoder import encode_texts
 from backend.app.embeddings.benchmark.model_config import CANDIDATE_MODELS
 from backend.app.embeddings.benchmark.model_loader import load_candidate_model
+from backend.app.retrieval.metadata_filter import SharedMetadataFilter, build_metadata_filter_sql
 
 
 class VectorSearchError(ValueError):
@@ -23,6 +24,7 @@ def search_by_vector(
     query_vector: np.ndarray,
     *,
     top_k: int = 5,
+    filters: SharedMetadataFilter | None = None,
     database_url: str | None = None,
 ) -> list[dict[str, Any]]:
     """Query pgvector using cosine distance (<=>) and return top-k chunks with citations."""
@@ -35,11 +37,14 @@ def search_by_vector(
         raise VectorSearchError(f"Invalid query vector: {exc}") from exc
 
     vec_literal = format_pgvector(vec)
+    filter_sql, filter_params = build_metadata_filter_sql(filters, table_alias="dc")
+    where_clause = f"WHERE 1=1 {filter_sql}" if filter_sql else ""
+
     conn = get_connection(database_url)
     try:
         with conn.cursor() as cur:
             cur.execute(
-                """
+                f"""
                 SELECT
                     dc.chunk_id,
                     dc.document_id,
@@ -58,13 +63,15 @@ def search_by_vector(
                     dc.page_numbers,
                     dc.html_anchor,
                     dc.sec_accession_number,
-                    dc.table_id
+                    dc.table_id,
+                    dc.accounting_standard
                 FROM chunk_embeddings ce
                 JOIN document_chunks dc ON dc.chunk_id = ce.chunk_id
+                {where_clause}
                 ORDER BY ce.embedding <=> %s::vector ASC, dc.chunk_id ASC
                 LIMIT %s
                 """,
-                (vec_literal, vec_literal, top_k),
+                (vec_literal, *filter_params, vec_literal, top_k),
             )
             rows = cur.fetchall()
     finally:
@@ -91,6 +98,7 @@ def search_by_vector(
             "html_anchor": r[15],
             "sec_accession_number": r[16],
             "table_id": r[17],
+            "accounting_standard": r[18],
         })
     return results
 
@@ -99,6 +107,7 @@ def search_by_text(
     query_text: str,
     *,
     top_k: int = 5,
+    filters: SharedMetadataFilter | None = None,
     database_url: str | None = None,
     device: str = "auto",
 ) -> list[dict[str, Any]]:
@@ -108,7 +117,7 @@ def search_by_text(
     spec = CANDIDATE_MODELS["bge-base"]
     loaded = load_candidate_model(spec, device=device)
     q_vecs = encode_texts(loaded.model, spec, [query_text], is_query=True, batch_size=1)
-    return search_by_vector(q_vecs[0], top_k=top_k, database_url=database_url)
+    return search_by_vector(q_vecs[0], top_k=top_k, filters=filters, database_url=database_url)
 
 
 def main() -> None:

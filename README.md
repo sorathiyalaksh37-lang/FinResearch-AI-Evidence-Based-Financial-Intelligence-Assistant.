@@ -10,7 +10,7 @@ The platform is designed around a Retrieval-Augmented Generation (RAG) architect
 
 Financial analysts, researchers, and business teams spend significant time manually reading lengthy annual reports, quarterly filings, and investor disclosures. FinResearch AI aims to streamline this workflow by providing fast, evidence-based answers grounded directly in source documents rather than unverified model memory.
 
-> **Current Status:** Phase 5, Step 5.1 — Hybrid Retrieval Architecture & Strategy Design completed (Dense + PostgreSQL FTS + Metadata Filtering + RRF + `BAAI/bge-reranker-base` + Structured Metric & Citation Gate designed; `15,804` DB chunks/embeddings preserved, `77/77` `pytest` tests passing). Remaining Phase 5 implementation steps (FTS migration, RRF/reranker engine, FastAPI retrieval endpoints) have not started yet.
+> **Current Status:** Phase 5, Step 5.5 — Cross-Encoder Reranking completed (`BAAI/bge-reranker-base` reranking top `25` RRF candidates in batches of `16` within `512` tokens down to top `8`, `100/100` `pytest` tests passing). Remaining Phase 5 steps (SQL metric retrieval, evaluation & optimization, final integration) have not started yet.
 
 ---
 
@@ -94,6 +94,14 @@ Financial analysts, researchers, and business teams spend significant time manua
 | [Retrieval Configuration Spec](docs/retrieval_configuration_spec.md) | Phase 5, Step 5.1 | Centralized `Settings` parameters, timeouts, SQL parameterization, and fallbacks. |
 | [Retrieval Evaluation Plan](docs/retrieval_evaluation_plan.md) | Phase 5, Step 5.1 | 5-way ablation plan on `Q-001`–`Q-048` (`Dense`, `FTS`, `RRF`, `RRF+Rerank`, `Filtered`). |
 | [Phase 5 Step 5.1 Architecture Report](reports/phase5_step5_1_hybrid_retrieval_architecture_report.md) | Phase 5, Step 5.1 | Summary of Step 5.1 hybrid retrieval design & boundary verification. |
+| [PostgreSQL Full-Text Search](docs/postgresql_full_text_search.md) | Phase 5, Step 5.2 | Weighted `search_tsv` (`GENERATED ALWAYS ... STORED`), `GIN` index, `websearch_to_tsquery`, and `ts_rank_cd`. |
+| [Phase 5 Step 5.2 PostgreSQL FTS Report](reports/phase5_step5_2_postgresql_full_text_search_report.md) | Phase 5, Step 5.2 | Migration `002` (`15,804` rows backfilled), `EXPLAIN ANALYZE`, 10 real-data queries, `84/84` tests. |
+| [Query Preprocessing & Metadata Filtering](docs/query_preprocessing_and_metadata_filtering.md) | Phase 5, Step 5.3 | Deterministic entity/FY/metric/intent extraction & `SharedMetadataFilter` specification. |
+| [Phase 5 Step 5.3 Preprocessing & Filters Report](reports/phase5_step5_3_metadata_filtering_and_query_preprocessing_report.md) | Phase 5, Step 5.3 | Shared filter integration across Dense & FTS, 10 real-data queries, `90/90` tests. |
+| [Reciprocal Rank Fusion (RRF)](docs/reciprocal_rank_fusion.md) | Phase 5, Step 5.4 | RRF architecture, formula, worked example, deduplication, and partial-failure handling. |
+| [Phase 5 Step 5.4 RRF Report](reports/phase5_step5_4_reciprocal_rank_fusion_report.md) | Phase 5, Step 5.4 | Hybrid RRF implementation (`k=60`), 10 real-data queries (`36–181 ms`), `95/95` tests. |
+| [Cross-Encoder Reranking](docs/cross_encoder_reranking.md) | Phase 5, Step 5.5 | `BAAI/bge-reranker-base` lazy singleton, `512`-token truncation, batching, and RRF fallback. |
+| [Phase 5 Step 5.5 Reranking Report](reports/phase5_step5_5_cross_encoder_reranking_report.md) | Phase 5, Step 5.5 | End-to-end `hybrid_search_and_rerank`, 10 real-data queries (`687–1,033 ms`), `100/100` tests. |
 
 ---
 

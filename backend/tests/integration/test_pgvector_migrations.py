@@ -53,19 +53,21 @@ def test_migration_baseline_forward_execution_rollback_and_checksum_guard(tmp_pa
 
     # 2. Repeated execution is idempotent
     res_repeat = apply_migrations(database_url=TEST_DB_URL, migrations_dir=DEFAULT_MIGRATIONS_DIR)
-    assert res_repeat["skipped"] == ["001_init_pgvector.sql"]
+    assert "001_init_pgvector.sql" in res_repeat["skipped"]
+    assert res_repeat["executed"] == []
 
     # 3. Forward migration + failed migration rollback using isolated temp dir
     mdir = tmp_path / "migs"
     mdir.mkdir()
     orig_001 = (DEFAULT_MIGRATIONS_DIR / "001_init_pgvector.sql").read_text(encoding="utf-8")
-    (mdir / "001_init_pgvector.sql").write_text(orig_001, encoding="utf-8")
-    (mdir / "002_bad_migration.sql").write_text(
+    for p in sorted(DEFAULT_MIGRATIONS_DIR.glob("*.sql")):
+        (mdir / p.name).write_text(p.read_text(encoding="utf-8"), encoding="utf-8")
+    (mdir / "999_bad_migration.sql").write_text(
         "CREATE TABLE temp_should_rollback (id INT); SELECT * FROM nonexistent_table_xyz;",
         encoding="utf-8",
     )
 
-    with pytest.raises(MigrationExecutionError, match="002_bad_migration.sql"):
+    with pytest.raises(MigrationExecutionError, match="999_bad_migration.sql"):
         apply_migrations(database_url=TEST_DB_URL, migrations_dir=mdir)
 
     # Verify transaction rolled back temp_should_rollback
@@ -80,7 +82,7 @@ def test_migration_baseline_forward_execution_rollback_and_checksum_guard(tmp_pa
         conn.close()
 
     # 4. Checksum mismatch detection on modified 001
-    (mdir / "002_bad_migration.sql").unlink()
+    (mdir / "999_bad_migration.sql").unlink()
     (mdir / "001_init_pgvector.sql").write_text(orig_001 + "\n-- tampered\n", encoding="utf-8")
     status = get_migration_status(database_url=TEST_DB_URL, migrations_dir=mdir)
     assert status["checksum_mismatch_count"] == 1
