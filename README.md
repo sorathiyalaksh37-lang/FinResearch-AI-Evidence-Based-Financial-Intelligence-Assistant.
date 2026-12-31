@@ -10,7 +10,7 @@ The platform is designed around a Retrieval-Augmented Generation (RAG) architect
 
 Financial analysts, researchers, and business teams spend significant time manually reading lengthy annual reports, quarterly filings, and investor disclosures. FinResearch AI aims to streamline this workflow by providing fast, evidence-based answers grounded directly in source documents rather than unverified model memory.
 
-> **Current Status:** Phase 4, Step 4.8 — SQL & Vector Data Ingestion Pipeline completed (modular `sql_ingestion`, `vector_ingestion`, `ingestion_validator`, and `ingest_all` CLI with `--dry-run`, `--verify-only`, stale-embedding guard, `15,804` chunks & embeddings preserved, `77/77` passing `pytest` tests). Step 4.9 and hybrid retrieval (FTS + RRF) have not started yet.
+> **Current Status:** Phase 5, Step 5.1 — Hybrid Retrieval Architecture & Strategy Design completed (Dense + PostgreSQL FTS + Metadata Filtering + RRF + `BAAI/bge-reranker-base` + Structured Metric & Citation Gate designed; `15,804` DB chunks/embeddings preserved, `77/77` `pytest` tests passing). Remaining Phase 5 implementation steps (FTS migration, RRF/reranker engine, FastAPI retrieval endpoints) have not started yet.
 
 ---
 
@@ -87,6 +87,13 @@ Financial analysts, researchers, and business teams spend significant time manua
 | [Phase 4 Step 4.6 PostgreSQL & pgvector Verification Report](reports/phase4_step4_6_postgresql_pgvector_setup_report.md) | Phase 4, Step 4.6 | PostgreSQL 18.7 & `pgvector 1.0.0` infrastructure audit, pooling/timeout hardening, health check (`68/68` tests). |
 | [Phase 4 Step 4.7 Database Schema & Migration Report](reports/phase4_step4_7_database_schema_and_migration_report.md) | Phase 4, Step 4.7 | `schema_migrations` baseline, SHA-256 checksum & advisory-lock migration manager, `15,804` rows preserved (`72/72` tests). |
 | [Phase 4 Step 4.8 SQL & Vector Ingestion Report](reports/phase4_step4_8_sql_vector_data_ingestion_report.md) | Phase 4, Step 4.8 | Modular SQL/vector ingestion, stale-embedding guard, `--dry-run`/`--verify-only`, `15,804` rows preserved (`77/77` tests). |
+| [Phase 4 Step 4.9 Readiness Audit Report](reports/phase4_step4_9_database_integrity_and_retrieval_readiness_report.md) | Phase 4, Step 4.9 | Final Phase 4 audit: schema, metadata, citations, embeddings, EXPLAIN plans, traceability (`77/77` tests). |
+| [Hybrid Retrieval Architecture](docs/hybrid_retrieval_architecture.md) | Phase 5, Step 5.1 | Hybrid dense + FTS + RRF + reranker + SQL metric architecture grounded in live schema. |
+| [Hybrid Retrieval Strategy](docs/hybrid_retrieval_strategy.md) | Phase 5, Step 5.1 | Weighted `tsvector` FTS plan, metadata rules, RRF ($k=60$) worked example, and reranker comparison. |
+| [Retrieval Query Flow](docs/retrieval_query_flow.md) | Phase 5, Step 5.1 | Query-type routing, multi-company/year decomposition, citation & conflict gates. |
+| [Retrieval Configuration Spec](docs/retrieval_configuration_spec.md) | Phase 5, Step 5.1 | Centralized `Settings` parameters, timeouts, SQL parameterization, and fallbacks. |
+| [Retrieval Evaluation Plan](docs/retrieval_evaluation_plan.md) | Phase 5, Step 5.1 | 5-way ablation plan on `Q-001`–`Q-048` (`Dense`, `FTS`, `RRF`, `RRF+Rerank`, `Filtered`). |
+| [Phase 5 Step 5.1 Architecture Report](reports/phase5_step5_1_hybrid_retrieval_architecture_report.md) | Phase 5, Step 5.1 | Summary of Step 5.1 hybrid retrieval design & boundary verification. |
 
 ---
 
