@@ -62,7 +62,7 @@ class Settings(BaseSettings):
     fts_text_search_config: str = Field(default="english", alias="FTS_TEXT_SEARCH_CONFIG")
 
     dense_top_k: int = Field(default=40, ge=1, le=200, alias="DENSE_TOP_K")
-    rrf_k: int = Field(default=60, ge=1, le=500, alias="RRF_K")
+    rrf_k: int = Field(default=20, ge=1, le=500, alias="RRF_K")
     rrf_dense_weight: float = Field(default=1.0, ge=0.0, alias="RRF_DENSE_WEIGHT")
     rrf_fts_weight: float = Field(default=1.0, ge=0.0, alias="RRF_FTS_WEIGHT")
     rrf_final_top_k: int = Field(default=25, ge=1, alias="RRF_FINAL_TOP_K")

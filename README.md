@@ -10,7 +10,7 @@ The platform is designed around a Retrieval-Augmented Generation (RAG) architect
 
 Financial analysts, researchers, and business teams spend significant time manually reading lengthy annual reports, quarterly filings, and investor disclosures. FinResearch AI aims to streamline this workflow by providing fast, evidence-based answers grounded directly in source documents rather than unverified model memory.
 
-> **Current Status:** Phase 5, Step 5.5 — Cross-Encoder Reranking completed (`BAAI/bge-reranker-base` reranking top `25` RRF candidates in batches of `16` within `512` tokens down to top `8`, `100/100` `pytest` tests passing). Remaining Phase 5 steps (SQL metric retrieval, evaluation & optimization, final integration) have not started yet.
+> **Current Status:** **PHASE 5 – RETRIEVAL SYSTEM: COMPLETE** (Step 5.7 Hybrid Retrieval Evaluation & Optimization finished: 6-config ablation on 48 queries, `DENSE_FTS_RRF` `k=20` `Recall@10=0.4375` / `44.9 ms`, `SQL_FINANCIAL_METRICS` `15/15` = `100%`, `116/116` `pytest` tests passing). Ready for Phase 6 (LLM Answer Generation & API Integration).
 
 ---
 
@@ -102,6 +102,10 @@ Financial analysts, researchers, and business teams spend significant time manua
 | [Phase 5 Step 5.4 RRF Report](reports/phase5_step5_4_reciprocal_rank_fusion_report.md) | Phase 5, Step 5.4 | Hybrid RRF implementation (`k=60`), 10 real-data queries (`36–181 ms`), `95/95` tests. |
 | [Cross-Encoder Reranking](docs/cross_encoder_reranking.md) | Phase 5, Step 5.5 | `BAAI/bge-reranker-base` lazy singleton, `512`-token truncation, batching, and RRF fallback. |
 | [Phase 5 Step 5.5 Reranking Report](reports/phase5_step5_5_cross_encoder_reranking_report.md) | Phase 5, Step 5.5 | End-to-end `hybrid_search_and_rerank`, 10 real-data queries (`687–1,033 ms`), `100/100` tests. |
+| [SQL Financial Metric Retrieval](docs/sql_financial_metric_retrieval.md) | Phase 5, Step 5.6 | `financial_metrics` schema (`003`), iXBRL/PDF extraction, canonical mappings, and SQL retrieval. |
+| [Phase 5 Step 5.6 SQL Metrics Report](reports/phase5_step5_6_sql_financial_metric_retrieval_report.md) | Phase 5, Step 5.6 | `194` verified metrics extracted, `13` real-data queries verified, `107/107` tests. |
+| [Retrieval Evaluation & Optimization](docs/retrieval_evaluation_and_optimization.md) | Phase 5, Step 5.7 | Reproducible 6-config ablation protocol, dev/val optimization, and routing guidance. |
+| [Phase 5 Step 5.7 Evaluation Report](reports/phase5_step5_7_retrieval_evaluation_report.md) | Phase 5, Step 5.7 | 48-query ablation (`DENSE_FTS_RRF` `k=20`), `15/15` SQL metric suite, `116/116` `pytest` pass. |
 
 ---
 

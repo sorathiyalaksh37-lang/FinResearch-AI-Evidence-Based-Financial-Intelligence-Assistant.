@@ -1,0 +1,86 @@
+{
+  "model_load_time_ms": {
+    "bge_base_embedding": 8691.342,
+    "bge_reranker_base": 6304.385
+  },
+  "query_preprocessing": {
+    "count": 48,
+    "mean_ms": 0.413,
+    "median_ms": 0.243,
+    "p95_ms": 0.745,
+    "min_ms": 0.195,
+    "max_ms": 2.871
+  },
+  "dense_retrieval": {
+    "count": 48,
+    "mean_ms": 42.168,
+    "median_ms": 41.007,
+    "p95_ms": 55.011,
+    "min_ms": 27.423,
+    "max_ms": 69.172
+  },
+  "fts_retrieval": {
+    "count": 48,
+    "mean_ms": 1.996,
+    "median_ms": 1.389,
+    "p95_ms": 5.001,
+    "min_ms": 0.685,
+    "max_ms": 8.69
+  },
+  "baseline_no_rrf_merge": {
+    "count": 48,
+    "mean_ms": 0.011,
+    "median_ms": 0.008,
+    "p95_ms": 0.019,
+    "min_ms": 0.003,
+    "max_ms": 0.028
+  },
+  "rrf_fusion": {
+    "count": 48,
+    "mean_ms": 0.348,
+    "median_ms": 0.282,
+    "p95_ms": 0.772,
+    "min_ms": 0.026,
+    "max_ms": 1.327
+  },
+  "reranker_prep": {
+    "count": 48,
+    "mean_ms": 8.851,
+    "median_ms": 7.567,
+    "p95_ms": 18.043,
+    "min_ms": 0.0,
+    "max_ms": 23.48
+  },
+  "reranker_inference": {
+    "count": 48,
+    "mean_ms": 854.237,
+    "median_ms": 924.567,
+    "p95_ms": 1020.334,
+    "min_ms": 0.0,
+    "max_ms": 1042.344
+  },
+  "reranker_total": {
+    "count": 48,
+    "mean_ms": 863.183,
+    "median_ms": 932.057,
+    "p95_ms": 1043.908,
+    "min_ms": 0.011,
+    "max_ms": 1053.534
+  },
+  "end_to_end_rrf": {
+    "count": 48,
+    "mean_ms": 44.925,
+    "median_ms": 43.729,
+    "p95_ms": 57.91,
+    "min_ms": 28.602,
+    "max_ms": 72.133
+  },
+  "end_to_end_rrf_plus_rerank": {
+    "count": 48,
+    "mean_ms": 908.109,
+    "median_ms": 971.192,
+    "p95_ms": 1089.584,
+    "min_ms": 28.613,
+    "max_ms": 1101.355
+  }
+}
