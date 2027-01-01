@@ -10,7 +10,7 @@ The platform is designed around a Retrieval-Augmented Generation (RAG) architect
 
 Financial analysts, researchers, and business teams spend significant time manually reading lengthy annual reports, quarterly filings, and investor disclosures. FinResearch AI aims to streamline this workflow by providing fast, evidence-based answers grounded directly in source documents rather than unverified model memory.
 
-> **Current Status:** **PHASE 5 – RETRIEVAL SYSTEM: COMPLETE** (Step 5.7 Hybrid Retrieval Evaluation & Optimization finished: 6-config ablation on 48 queries, `DENSE_FTS_RRF` `k=20` `Recall@10=0.4375` / `44.9 ms`, `SQL_FINANCIAL_METRICS` `15/15` = `100%`, `116/116` `pytest` tests passing). Ready for Phase 6 (LLM Answer Generation & API Integration).
+> **Current Status:** Phase 6, Step 6.6 — Citation Generation, Resolution & Verification complete (`backend/app/citations/`, `backend/app/schemas/citation.py`, integrated into `generate_financial_answer()`, `191/191` `pytest` tests passing). Ready for Step 6.7 review/approval.
 
 ---
 
@@ -106,6 +106,18 @@ Financial analysts, researchers, and business teams spend significant time manua
 | [Phase 5 Step 5.6 SQL Metrics Report](reports/phase5_step5_6_sql_financial_metric_retrieval_report.md) | Phase 5, Step 5.6 | `194` verified metrics extracted, `13` real-data queries verified, `107/107` tests. |
 | [Retrieval Evaluation & Optimization](docs/retrieval_evaluation_and_optimization.md) | Phase 5, Step 5.7 | Reproducible 6-config ablation protocol, dev/val optimization, and routing guidance. |
 | [Phase 5 Step 5.7 Evaluation Report](reports/phase5_step5_7_retrieval_evaluation_report.md) | Phase 5, Step 5.7 | 48-query ablation (`DENSE_FTS_RRF` `k=20`), `15/15` SQL metric suite, `116/116` `pytest` pass. |
+| [RAG Context Construction Architecture](docs/rag_context_construction_architecture.md) | Phase 6, Step 6.1 | 9-stage deterministic context pipeline, evidence inputs, prioritization, and prompt-injection isolation. |
+| [RAG Context Schema](docs/rag_context_schema.md) | Phase 6, Step 6.1 | Pydantic context models (`ContextBuildRequest`–`ContextBuildResult`) and 4 illustrative JSON examples. |
+| [RAG Context Budget Strategy](docs/rag_context_budget_strategy.md) | Phase 6, Step 6.1 | Configurable token budgets, per-company/type allocation, safe truncation, and exclusion logging. |
+| [RAG Context Evaluation Plan](docs/rag_context_evaluation_plan.md) | Phase 6, Step 6.1 | 22 proposed context-construction test cases and measurable acceptance criteria (`CTX-AC-01`–`06`). |
+| [Phase 6 Step 6.1 Report](reports/phase6_step6_1_context_architecture_report.md) | Phase 6, Step 6.1 | Summary of Step 6.1 design deliverables, reused Phase 3–5 interfaces, and open decisions. |
+| [Phase 6 Step 6.2 Context Builder Report](reports/phase6_step6_2_context_builder_implementation_report.md) | Phase 6, Step 6.2 | Deterministic Context Builder (`backend/app/context/`), `TokenCounter`, scope/budget gates, `135/135` `pytest` pass. |
+| [LLM Client Architecture](docs/llm_client_architecture.md) | Phase 6, Step 6.3 | Provider-independent `LLMClient`, `OpenAIClient` (`chat.completions`), bounded retries & usage tracking. |
+| [LLM Configuration & Security](docs/llm_configuration_and_security.md) | Phase 6, Step 6.3 | `SecretStr` API key handling, `OPENAI_MODEL` config, secret redaction, and safe logging. |
+| [Phase 6 Step 6.3 LLM Client Report](reports/phase6_step6_3_llm_client_implementation_report.md) | Phase 6, Step 6.3 | Summary of `backend/app/llm/` implementation, 15 mocked test functions (20 test cases), and `150/150` `pytest` pass. |
+| [Phase 6 Step 6.4 Prompt Engineering Report](reports/phase6_step6_4_prompt_engineering_report.md) | Phase 6, Step 6.4 | Modular prompt architecture (`backend/app/prompts/`), Templates A–F, versioning, `163/163` `pytest` pass. |
+| [Phase 6 Step 6.5 Answer Generation Report](reports/phase6_step6_5_grounded_answer_generation_report.md) | Phase 6, Step 6.5 | Local `OllamaClient` (`POST /api/chat`), `generate_financial_answer()`, deterministic math, `183/183` `pytest` pass. |
+| [Phase 6 Step 6.6 Citation Verification Report](reports/phase6_step6_6_citation_verification_report.md) | Phase 6, Step 6.6 | Deterministic citation resolution, scope/numeric checking, claim mapping, `191/191` `pytest` pass. |
 
 ---
 

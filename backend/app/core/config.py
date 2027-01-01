@@ -6,7 +6,7 @@ from functools import lru_cache
 import math
 from urllib.parse import urlparse, urlunparse
 
-from pydantic import Field, field_validator, model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -76,6 +76,16 @@ class Settings(BaseSettings):
     reranker_device: str = Field(default="auto", alias="RERANKER_DEVICE")
     reranker_cache_dir: str | None = Field(default=None, alias="RERANKER_CACHE_DIR")
     reranker_fallback_on_error: bool = Field(default=True, alias="RERANKER_FALLBACK_ON_ERROR")
+
+    llm_provider: str = Field(default="ollama", alias="LLM_PROVIDER")
+    ollama_base_url: str = Field(default="http://localhost:11434", alias="OLLAMA_BASE_URL")
+    ollama_model: str = Field(default="", alias="OLLAMA_MODEL")
+    openai_api_key: SecretStr | None = Field(default=None, alias="OPENAI_API_KEY")
+    openai_model: str = Field(default="", alias="OPENAI_MODEL")
+    llm_timeout_seconds: float = Field(default=30.0, ge=1.0, le=300.0, alias="LLM_TIMEOUT_SECONDS")
+    llm_max_output_tokens: int = Field(default=1800, ge=1, le=32768, alias="LLM_MAX_OUTPUT_TOKENS")
+    llm_max_retries: int = Field(default=2, ge=0, le=5, alias="LLM_MAX_RETRIES")
+    llm_temperature: float | None = Field(default=0.0, ge=0.0, le=2.0, alias="LLM_TEMPERATURE")
 
     log_level: str = Field(default="INFO", alias="LOG_LEVEL")
 
