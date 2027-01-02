@@ -10,7 +10,7 @@ The platform is designed around a Retrieval-Augmented Generation (RAG) architect
 
 Financial analysts, researchers, and business teams spend significant time manually reading lengthy annual reports, quarterly filings, and investor disclosures. FinResearch AI aims to streamline this workflow by providing fast, evidence-based answers grounded directly in source documents rather than unverified model memory.
 
-> **Current Status:** Phase 7, Step 7.5 — React Frontend Architecture & Foundation complete (`frontend/` with React 18, Vite, TypeScript, Tailwind, Axios, React Router; `typecheck`, `lint`, `vitest`, and `vite build` passing). Ready for Step 7.6.
+> **Current Status:** Phase 7, Step 7.6 — Financial Research Dashboard Implementation complete (`DashboardPage`, `BackendHealthProvider`, `useCompanies`, `StatCard`, `SystemHealthOverview`, `CompanyOverviewSection`, `ResearchEntryCard`; `15/15` Vitest tests, `typecheck`, `lint`, `vite build`, and live FastAPI verification passing). Ready for Step 7.7.
 
 ---
 
@@ -125,6 +125,7 @@ Financial analysts, researchers, and business teams spend significant time manua
 | [Phase 7 Step 7.3 Research Query API Report](reports/phase7_step7_3_financial_research_query_api_report.md) | Phase 7, Step 7.3 | `POST /api/v1/research/query`, threadpool offloading, error mapping, `219/219` `pytest` pass. |
 | [Phase 7 Step 7.4 API Validation Report](reports/phase7_step7_4_api_testing_validation_report.md) | Phase 7, Step 7.4 | API contract/OpenAPI/security/live HTTP validation, `222/222` `pytest` pass. |
 | [Phase 7 Step 7.5 Frontend Foundation Report](reports/phase7_step7_5_react_frontend_architecture_report.md) | Phase 7, Step 7.5 | React 18 + Vite + TS + Tailwind + Axios + Router foundation, `typecheck`/`lint`/`vitest`/`build` pass. |
+| [Phase 7 Step 7.6 Dashboard Report](reports/phase7_step7_6_financial_research_dashboard_report.md) | Phase 7, Step 7.6 | Financial Research Dashboard UI, shared `BackendHealthProvider`, `15/15` Vitest pass, live FastAPI verified. |
 
 ---
 

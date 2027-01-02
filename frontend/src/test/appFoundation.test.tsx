@@ -5,13 +5,17 @@ import axios from "axios";
 import { appRoutes } from "../app/router";
 import { normalizeAxiosError } from "../lib/api/client";
 import * as healthApi from "../lib/api/health.api";
+import * as companiesApi from "../lib/api/companies.api";
 
 describe("FinResearch AI Frontend Foundation", () => {
   it("renders Dashboard route and layout even if backend is offline", async () => {
     vi.spyOn(healthApi, "fetchHealth").mockRejectedValueOnce(new Error("offline"));
+    vi.spyOn(companiesApi, "fetchCompanies").mockRejectedValueOnce(new Error("offline"));
     const memRouter = createMemoryRouter(appRoutes, { initialEntries: ["/"] });
     render(<RouterProvider router={memRouter} />);
-    expect(await screen.findByRole("heading", { name: "Dashboard" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "Financial Research Dashboard" })
+    ).toBeInTheDocument();
     expect(screen.getByText("FinResearch AI")).toBeInTheDocument();
   });
 

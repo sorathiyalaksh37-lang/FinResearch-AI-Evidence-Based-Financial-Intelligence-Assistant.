@@ -9,7 +9,7 @@ import {
   RefreshCw,
   X,
 } from "lucide-react";
-import { useBackendHealth } from "../../hooks/useBackendHealth";
+import { BackendHealthProvider, useBackendHealthContext } from "../../app/providers/BackendHealthProvider";
 
 const navItems = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -17,9 +17,9 @@ const navItems = [
   { to: "/companies", label: "Company Explorer", icon: Building2 },
 ];
 
-export function AppLayout() {
+function AppLayoutShell() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { loading, health, error, refresh } = useBackendHealth();
+  const { loading, health, error, refresh } = useBackendHealthContext();
 
   const statusColor =
     health?.status === "healthy"
@@ -154,5 +154,13 @@ export function AppLayout() {
         </main>
       </div>
     </div>
+  );
+}
+
+export function AppLayout() {
+  return (
+    <BackendHealthProvider>
+      <AppLayoutShell />
+    </BackendHealthProvider>
   );
 }
