@@ -155,10 +155,11 @@ def test_01_02_13_14_valid_metric_and_narrative_citations_pdf_and_sec() -> None:
         confidence=AnswerConfidence.HIGH,
     )
     res = verify_citations(CitationVerificationRequest(answer=ans, context_result=ctx))
-    assert res.overall_status == CitationVerificationStatus.VERIFIED
-    assert res.verified_count == 2
+    # SQL metric is VERIFIED, narrative chunk is PARTIALLY_VERIFIED (no auto-semantic verification)
+    assert res.overall_status == CitationVerificationStatus.PARTIALLY_VERIFIED
+    assert res.verified_count == 1
     assert ans.evidence_references[0].is_verified is True
-    assert ans.evidence_references[1].is_verified is True
+    assert ans.evidence_references[1].is_verified is False
     assert res.verified_citations[0].sec_accession_number == "0000320193-25-000079"
     assert res.verified_citations[0].html_anchor == "stmt-ops"
     assert res.verified_citations[1].page_number == 142
@@ -184,6 +185,55 @@ def test_03_04_05_unknown_duplicate_and_missing_citations() -> None:
     assert len(res.uncited_material_claims) == 1
     assert any(w.code == "DUPLICATE_EVIDENCE_REFERENCE" for w in res.warnings)
     assert any(w.code == "UNKNOWN_EVIDENCE_ID" for w in res.warnings)
+
+
+def test_conflict_metric_identity_and_missing_location() -> None:
+    from backend.app.schemas.context import ContextBuildWarning, ContextWarningCode
+
+    # 1. Conflict status
+    ctx_conf = _ctx([_metric_evid("EVID-M001")])
+    ctx_conf.warnings.append(
+        ContextBuildWarning(
+            code=ContextWarningCode.METRIC_VALUE_CONFLICT,
+            message="Conflicting revenue values",
+            affected_evidence_ids=["EVID-M001"],
+        )
+    )
+    ans_conf = StructuredFinancialAnswer(
+        answer_text="Apple revenue [EVID-M001].",
+        key_findings=["Apple FY2025 revenue [EVID-M001]."],
+        evidence_references=[EvidenceReferenceItem(evidence_id="EVID-M001", claim_summary="Apple FY2025 revenue")],
+        confidence=AnswerConfidence.LOW,
+    )
+    res_conf = verify_citations(CitationVerificationRequest(answer=ans_conf, context_result=ctx_conf))
+    assert res_conf.overall_status == CitationVerificationStatus.CONFLICT
+    assert ans_conf.evidence_references[0].is_verified is False
+
+    # 2. Metric identity mismatch
+    ctx_ok = _ctx([_metric_evid("EVID-M001")])
+    ans_id = StructuredFinancialAnswer(
+        answer_text="Apple EBITDA [EVID-M001].",
+        key_findings=["Apple FY2025 EBITDA [EVID-M001]."],
+        evidence_references=[EvidenceReferenceItem(evidence_id="EVID-M001", claim_summary="Apple FY2025 EBITDA")],
+        confidence=AnswerConfidence.LOW,
+    )
+    res_id = verify_citations(CitationVerificationRequest(answer=ans_id, context_result=ctx_ok))
+    assert res_id.overall_status == CitationVerificationStatus.SCOPE_MISMATCH
+
+    # 3. Missing source location -> PARTIALLY_VERIFIED & serialized
+    ev_noloc = _metric_evid("EVID-M001", page=None, anchor=None, accession=None)
+    ev_noloc.citation.source_fact_identifier = None
+    ctx_noloc = _ctx([ev_noloc])
+    ans_noloc = StructuredFinancialAnswer(
+        answer_text="Apple revenue [EVID-M001].",
+        key_findings=["Apple FY2025 revenue [EVID-M001]."],
+        evidence_references=[EvidenceReferenceItem(evidence_id="EVID-M001", claim_summary="Apple FY2025 revenue")],
+        confidence=AnswerConfidence.MEDIUM,
+    )
+    res_noloc = verify_citations(CitationVerificationRequest(answer=ans_noloc, context_result=ctx_noloc))
+    assert res_noloc.overall_status == CitationVerificationStatus.PARTIALLY_VERIFIED
+    dumped = json.loads(res_noloc.model_dump_json())
+    assert dumped["overall_status"] == "PARTIALLY_VERIFIED"
 
 
 def test_06_to_12_scope_mismatches_company_fy_currency_basis_standard() -> None:
@@ -260,7 +310,8 @@ def test_20_21_22_23_24_multi_citations_shared_citation_and_empty_refs() -> None
         confidence=AnswerConfidence.HIGH,
     )
     res = verify_citations(CitationVerificationRequest(answer=ans, context_result=ctx))
-    assert res.overall_status == CitationVerificationStatus.VERIFIED
+    assert res.overall_status == CitationVerificationStatus.PARTIALLY_VERIFIED
+    assert res.verified_count == 1
     assert res.claim_mappings[0].referenced_evidence_ids == ["EVID-M001", "EVID-C001"]
 
     ans_none = StructuredFinancialAnswer(answer_text="No refs.", confidence=AnswerConfidence.LOW)

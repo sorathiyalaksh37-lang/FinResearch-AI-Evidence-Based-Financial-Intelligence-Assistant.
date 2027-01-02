@@ -6,6 +6,7 @@ from enum import Enum
 
 from pydantic import BaseModel, Field
 
+from backend.app.answer_generation.safety import EvidenceSufficiencyResult
 from backend.app.llm.schemas import LLMUsage
 from backend.app.prompts.structured_answer import StructuredFinancialAnswer
 from backend.app.schemas.citation import CitationVerificationResult
@@ -40,6 +41,7 @@ class FinancialAnswerResponse(BaseModel):
     model: str | None = None
     answer: StructuredFinancialAnswer | None = None
     citation_verification: CitationVerificationResult | None = None
+    sufficiency: EvidenceSufficiencyResult | None = None
     context_metadata: ContextMetadata | None = None
     llm_usage: LLMUsage | None = None
     total_latency_ms: float = Field(ge=0.0)

@@ -7,8 +7,18 @@ import time
 from typing import Any, Callable
 
 from backend.app.answer_generation.calculations import compute_deterministic_calculations
+from backend.app.answer_generation.metric_grounding import (
+    merge_sql_grounded_answer,
+    select_authoritative_sql_metrics,
+)
 from backend.app.answer_generation.prompt_selector import select_prompt_template
 from backend.app.answer_generation.response_parser import parse_structured_answer
+from backend.app.answer_generation.safety import (
+    EvidenceSufficiencyResult,
+    check_user_safety_boundaries,
+    enforce_post_llm_safety,
+    evaluate_evidence_sufficiency,
+)
 from backend.app.answer_generation.schemas import (
     AnswerGenerationStatus,
     FinancialAnswerRequest,
@@ -17,6 +27,8 @@ from backend.app.answer_generation.schemas import (
 from backend.app.citations import verify_citations
 from backend.app.context import build_context
 from backend.app.core.config import get_settings
+from backend.app.embeddings.benchmark.model_config import CANDIDATE_MODELS
+from backend.app.embeddings.benchmark.model_loader import LoadedCandidateModel, load_candidate_model
 from backend.app.llm import LLMClient, LLMError, LLMRequest, LLMRequestMetadata, create_llm_client
 from backend.app.prompts import (
     DEFAULT_PROMPT_REGISTRY,
@@ -43,12 +55,24 @@ from backend.app.schemas.context import (
 )
 
 
+_CACHED_BGE_MODEL: LoadedCandidateModel | None = None
+
+
+def _get_cached_bge_model(device: str) -> LoadedCandidateModel:
+    """Lazy-cache the BGE embedding model across answer-generation calls to avoid 6s reloads."""
+    global _CACHED_BGE_MODEL
+    if _CACHED_BGE_MODEL is None:
+        _CACHED_BGE_MODEL = load_candidate_model(CANDIDATE_MODELS["bge-base"], device=device)
+    return _CACHED_BGE_MODEL
+
+
 def _insufficient_response(
     *,
     question: str,
     reason: str,
     t0: float,
     ctx: ContextBuildResult | None = None,
+    sufficiency: EvidenceSufficiencyResult | None = None,
     warnings: list[str] | None = None,
     prompt_name: str | None = None,
     prompt_version: str | None = None,
@@ -68,6 +92,7 @@ def _insufficient_response(
         prompt_name=prompt_name,
         prompt_version=prompt_version,
         answer=answer,
+        sufficiency=sufficiency,
         context_metadata=ctx.metadata if ctx else None,
         total_latency_ms=round((time.perf_counter() - t0) * 1000.0, 3),
         warnings=list(warnings or []),
@@ -88,6 +113,18 @@ def generate_financial_answer(
     """Orchestrate retrieval -> context building -> prompt selection -> local LLM -> validation."""
     t0 = time.perf_counter()
     settings = get_settings()
+
+    # 0. Pre-retrieval safety boundary check (predictions, advice, prompt-injection exfiltration)
+    safety_block = check_user_safety_boundaries(request.question)
+    if safety_block is not None:
+        return _insufficient_response(
+            question=request.question,
+            reason=safety_block.explanation,
+            t0=t0,
+            sufficiency=safety_block,
+            warnings=safety_block.warnings,
+        )
+
     pq = preprocess_query(request.question)
 
     warnings: list[str] = []
@@ -102,7 +139,11 @@ def generate_financial_answer(
     retrieval_errors: list[str] = []
 
     try:
-        hybrid_resp = hybrid_fn(request.question, database_url=database_url)
+        if hybrid_fn is hybrid_search:
+            loaded_emb = _get_cached_bge_model(settings.embedding_device)
+            hybrid_resp = hybrid_fn(request.question, database_url=database_url, loaded_model=loaded_emb)
+        else:
+            hybrid_resp = hybrid_fn(request.question, database_url=database_url)
     except Exception as exc:
         retrieval_errors.append(f"Hybrid retrieval failed: {exc}")
 
@@ -130,49 +171,42 @@ def generate_financial_answer(
     ctx = build_context(ctx_req)
     warnings.extend(f"{w.code.value}: {w.message}" for w in ctx.warnings)
 
-    # 3. Generation-time insufficient-evidence checks
-    if ctx.status == ContextBuildStatus.NO_EVIDENCE or not ctx.evidence_items:
-        reason = (
-            "; ".join(retrieval_errors)
-            if retrieval_errors
-            else "No supporting financial evidence was retrieved from indexed filings or SQL metrics."
-        )
-        return _insufficient_response(question=request.question, reason=reason, t0=t0, ctx=ctx, warnings=warnings)
+    # 3 & 4. Authoritative SQL metric selection & deterministic Evidence Sufficiency Gate
+    metric_items = [i for i in ctx.evidence_items if isinstance(i, FinancialMetricEvidence)]
+    sql_summary = select_authoritative_sql_metrics(preprocessed_query=pq, metric_items=metric_items)
+    warnings.extend(sql_summary.warnings)
 
-    if pq.unresolved_companies and not pq.extracted_tickers:
+    sufficiency = evaluate_evidence_sufficiency(
+        preprocessed_query=pq,
+        context_result=ctx,
+        sql_summary=sql_summary,
+        metric_response=metric_resp,
+        retrieval_errors=retrieval_errors,
+    )
+    if not sufficiency.is_sufficient:
         return _insufficient_response(
             question=request.question,
-            reason=f"Unsupported or unresolved company: {', '.join(pq.unresolved_companies)}",
+            reason=sufficiency.explanation,
             t0=t0,
             ctx=ctx,
+            sufficiency=sufficiency,
             warnings=warnings,
         )
 
-    if (
-        pq.query_intent == QueryIntent.METRIC_LOOKUP
-        and metric_resp is not None
-        and metric_resp.status == FinancialMetricRetrievalStatus.NOT_FOUND
-        and ctx.metadata.narrative_chunk_count == 0
-    ):
-        return _insufficient_response(
-            question=request.question,
-            reason="Requested structured financial metric was not found and no supporting chunks exist.",
-            t0=t0,
-            ctx=ctx,
-            warnings=warnings,
-        )
-
-    # 4. Deterministic Python calculations (when SQL metrics support them)
     calc_steps = []
     if request.include_calculations:
-        metric_items = [i for i in ctx.evidence_items if isinstance(i, FinancialMetricEvidence)]
-        calc_steps, calc_notes = compute_deterministic_calculations(metric_items)
+        calc_steps, calc_notes = compute_deterministic_calculations(
+            sql_summary.matched_metrics if sql_summary.matched_metrics else metric_items
+        )
         warnings.extend(calc_notes)
 
     # 5. Prompt selection & rendering
     template = select_prompt_template(pq.query_intent, registry=prompt_registry)
     rendered = render_prompt_from_context(template, ctx, question=request.question)
     user_prompt = rendered.user_prompt
+    auth_block = sql_summary.format_prompt_block()
+    if auth_block:
+        user_prompt = f"{auth_block}\n\n{user_prompt}"
     if calc_steps:
         calc_json = json.dumps([c.model_dump() for c in calc_steps], indent=2)
         user_prompt += f"\n\nPre-Computed Deterministic Calculations (Verified Python Math):\n{calc_json}"
@@ -218,9 +252,13 @@ def generate_financial_answer(
             error_message=str(exc),
         )
 
-    # Preserve deterministic calculations if LLM omitted them
-    if calc_steps and not parsed_answer.calculations:
-        parsed_answer.calculations = calc_steps
+    # Merge deterministic SQL-backed findings & calculations without overriding SQL truth
+    parsed_answer = merge_sql_grounded_answer(
+        llm_answer=parsed_answer,
+        preprocessed_query=pq,
+        summary=sql_summary,
+        calc_steps=calc_steps,
+    )
 
     # 7. Citation verification (strictly scoped to this request's ContextBuildResult)
     citation_ver = verify_citations(
@@ -231,6 +269,13 @@ def generate_financial_answer(
         )
     )
     warnings.extend(f"{w.code}: {w.message}" for w in citation_ver.warnings)
+
+    # 8. Final safety & confidence enforcement
+    parsed_answer = enforce_post_llm_safety(
+        answer=parsed_answer,
+        sufficiency=sufficiency,
+        citation_ver=citation_ver,
+    )
 
     final_status = (
         AnswerGenerationStatus.INSUFFICIENT_EVIDENCE
@@ -247,6 +292,7 @@ def generate_financial_answer(
         model=llm_resp.model,
         answer=parsed_answer,
         citation_verification=citation_ver,
+        sufficiency=sufficiency,
         context_metadata=ctx.metadata,
         llm_usage=llm_resp.usage,
         total_latency_ms=round((time.perf_counter() - t0) * 1000.0, 3),

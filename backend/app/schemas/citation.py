@@ -16,6 +16,7 @@ class CitationVerificationStatus(str, Enum):
     VERIFIED = "VERIFIED"
     PARTIALLY_VERIFIED = "PARTIALLY_VERIFIED"
     UNVERIFIED = "UNVERIFIED"
+    CONFLICT = "CONFLICT"
     INVALID_REFERENCE = "INVALID_REFERENCE"
     SCOPE_MISMATCH = "SCOPE_MISMATCH"
 
@@ -53,6 +54,7 @@ class VerifiedCitation(BaseModel):
     metric_name: str | None = None
     chunk_id: str | None = None
     status: CitationVerificationStatus = CitationVerificationStatus.VERIFIED
+    verification_reason: str | None = None
     scope_warnings: list[str] = Field(default_factory=list)
 
 

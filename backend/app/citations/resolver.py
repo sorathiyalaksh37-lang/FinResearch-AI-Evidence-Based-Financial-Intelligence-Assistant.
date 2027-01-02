@@ -21,7 +21,25 @@ def resolve_evidence_item(
         return None, f"Missing document_id or citation_reference_type on {item.evidence_id}."
 
     warnings = list(scope_warnings or [])
-    status = CitationVerificationStatus.SCOPE_MISMATCH if warnings else CitationVerificationStatus.VERIFIED
+    has_location = any(
+        [
+            cit.page_number is not None,
+            bool(cit.page_numbers),
+            bool(cit.table_id),
+            bool(cit.html_anchor),
+            bool(cit.sec_accession_number),
+            bool(cit.source_fact_identifier),
+        ]
+    )
+    if not has_location:
+        warnings.append(f"MISSING_SOURCE_LOCATION: No page, table, or HTML anchor recorded on {item.evidence_id}.")
+
+    if any("MISMATCH" in w for w in warnings):
+        status = CitationVerificationStatus.SCOPE_MISMATCH
+    elif warnings:
+        status = CitationVerificationStatus.PARTIALLY_VERIFIED
+    else:
+        status = CitationVerificationStatus.VERIFIED
 
     if isinstance(item, FinancialMetricEvidence):
         return (

@@ -10,7 +10,7 @@ The platform is designed around a Retrieval-Augmented Generation (RAG) architect
 
 Financial analysts, researchers, and business teams spend significant time manually reading lengthy annual reports, quarterly filings, and investor disclosures. FinResearch AI aims to streamline this workflow by providing fast, evidence-based answers grounded directly in source documents rather than unverified model memory.
 
-> **Current Status:** Phase 6, Step 6.6 — Citation Generation, Resolution & Verification complete (`backend/app/citations/`, `backend/app/schemas/citation.py`, integrated into `generate_financial_answer()`, `191/191` `pytest` tests passing). Ready for Step 6.7 review/approval.
+> **Current Status:** **PHASE 6 – RAG ANSWER GENERATION, CITATIONS & GUARDRAILS: COMPLETE** (Steps 6.1–6.8 finished: Context Builder, OpenAI/Ollama `LLMClient`, Prompts A–F, Deterministic SQL Grounding, Citation Verification, Safety Guardrails, `18/18` E2E evaluation `100%` status/SQL accuracy, `207/207` `pytest` tests passing). Ready for Phase 7.
 
 ---
 
@@ -118,6 +118,8 @@ Financial analysts, researchers, and business teams spend significant time manua
 | [Phase 6 Step 6.4 Prompt Engineering Report](reports/phase6_step6_4_prompt_engineering_report.md) | Phase 6, Step 6.4 | Modular prompt architecture (`backend/app/prompts/`), Templates A–F, versioning, `163/163` `pytest` pass. |
 | [Phase 6 Step 6.5 Answer Generation Report](reports/phase6_step6_5_grounded_answer_generation_report.md) | Phase 6, Step 6.5 | Local `OllamaClient` (`POST /api/chat`), `generate_financial_answer()`, deterministic math, `183/183` `pytest` pass. |
 | [Phase 6 Step 6.6 Citation Verification Report](reports/phase6_step6_6_citation_verification_report.md) | Phase 6, Step 6.6 | Deterministic citation resolution, scope/numeric checking, claim mapping, `191/191` `pytest` pass. |
+| [Phase 6 Step 6.7 Safety Guardrails Report](reports/phase6_step6_7_insufficient_evidence_safety_guardrails_report.md) | Phase 6, Step 6.7 | Evidence sufficiency engine, confidence caps, abstention & safety boundaries, `205/205` `pytest` pass. |
+| [Phase 6 Step 6.8 Final Audit Report](reports/phase6_step6_8_rag_evaluation_optimization_final_audit_report.md) | Phase 6, Step 6.8 | 18-query E2E evaluation (`100%` status/SQL accuracy), BGE cache optimization (`60.4 ms` median), `207/207` `pytest` pass. |
 
 ---
 

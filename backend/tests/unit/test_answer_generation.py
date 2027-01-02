@@ -178,8 +178,8 @@ def test_17_to_25_intent_prompt_selection_and_validation(question: str, expected
     assert resp.prompt_version == "1.0.0"
     assert resp.answer is not None
     assert resp.citation_verification is not None
-    assert resp.citation_verification.verified_count == 1
-    assert resp.answer.evidence_references[0].is_verified is True
+    assert len(resp.citation_verification.verified_citations) >= 1
+    assert resp.citation_verification.overall_status.value in {"VERIFIED", "PARTIALLY_VERIFIED"}
     assert resp.llm_usage is not None and resp.llm_usage.total_tokens == 190
 
 

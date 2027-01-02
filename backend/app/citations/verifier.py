@@ -16,7 +16,7 @@ from backend.app.schemas.citation import (
     UnverifiedCitation,
     VerifiedCitation,
 )
-from backend.app.schemas.context import EvidenceItem
+from backend.app.schemas.context import ContextWarningCode, EvidenceItem, FinancialMetricEvidence, NarrativeEvidence
 
 _INLINE_EVID_RE = re.compile(r"\b(EVID-[A-Z0-9][A-Z0-9_-]*)\b")
 
@@ -27,6 +27,10 @@ def verify_citations(request: CitationVerificationRequest) -> CitationVerificati
     context_map: dict[str, EvidenceItem] = {
         item.evidence_id: item for item in request.context_result.evidence_items
     }
+    conflicted_ids: set[str] = set()
+    for cw in request.context_result.warnings:
+        if cw.code == ContextWarningCode.METRIC_VALUE_CONFLICT:
+            conflicted_ids.update(cw.affected_evidence_ids)
 
     verified_citations: list[VerifiedCitation] = []
     unverified_citations: list[UnverifiedCitation] = []
@@ -68,7 +72,31 @@ def verify_citations(request: CitationVerificationRequest) -> CitationVerificati
             )
             continue
 
+        if eid in conflicted_ids:
+            msg = f"Evidence ID '{eid}' belongs to a conflicting SQL metric group."
+            unverified_citations.append(
+                UnverifiedCitation(
+                    evidence_id=eid,
+                    claim_summary=ref.claim_summary,
+                    status=CitationVerificationStatus.CONFLICT,
+                    reason=msg,
+                )
+            )
+            warnings.append(
+                CitationVerificationWarning(
+                    code="METRIC_CONFLICT",
+                    message=msg,
+                    evidence_id=eid,
+                )
+            )
+            continue
+
         scope_warns = check_claim_scope_compatibility(ref.claim_summary, item)
+        if isinstance(item, FinancialMetricEvidence):
+            num_ok, num_warns = check_numeric_claim_support(ref.claim_summary, [item])
+            if num_ok is False:
+                scope_warns.extend(num_warns)
+
         resolved, res_err = resolve_evidence_item(item, scope_warnings=scope_warns)
         if res_err is not None or resolved is None:
             unverified_citations.append(
@@ -88,11 +116,11 @@ def verify_citations(request: CitationVerificationRequest) -> CitationVerificati
             )
             continue
 
-        if scope_warns:
+        if any("MISMATCH" in sw or "UNSUPPORTED_NUMERIC_CLAIM" in sw for sw in scope_warns):
             for sw in scope_warns:
                 warnings.append(
                     CitationVerificationWarning(
-                        code="SCOPE_MISMATCH",
+                        code="NUMERIC_MISMATCH" if "UNSUPPORTED_NUMERIC_CLAIM" in sw else "SCOPE_MISMATCH",
                         message=sw,
                         evidence_id=eid,
                     )
@@ -101,12 +129,33 @@ def verify_citations(request: CitationVerificationRequest) -> CitationVerificati
                 UnverifiedCitation(
                     evidence_id=eid,
                     claim_summary=ref.claim_summary,
-                    status=CitationVerificationStatus.SCOPE_MISMATCH,
+                    status=(
+                        CitationVerificationStatus.UNVERIFIED
+                        if any("UNSUPPORTED_NUMERIC_CLAIM" in sw for sw in scope_warns)
+                        else CitationVerificationStatus.SCOPE_MISMATCH
+                    ),
                     reason="; ".join(scope_warns),
                 )
             )
             continue
 
+        # Narrative claims without deterministic semantic verification are PARTIALLY_VERIFIED (never auto-VERIFIED)
+        if isinstance(item, NarrativeEvidence):
+            resolved.status = CitationVerificationStatus.PARTIALLY_VERIFIED
+            resolved.verification_reason = (
+                "Narrative evidence ID resolved and scope-checked; semantic entailment not verified deterministically."
+            )
+            ref.is_verified = False
+            verified_citations.append(resolved)
+            continue
+
+        if resolved.status == CitationVerificationStatus.PARTIALLY_VERIFIED:
+            resolved.verification_reason = "Source location metadata incomplete."
+            ref.is_verified = False
+            verified_citations.append(resolved)
+            continue
+
+        resolved.verification_reason = "SQL metric ID, scope, and source metadata verified."
         ref.is_verified = True
         verified_citations.append(resolved)
 
@@ -154,10 +203,17 @@ def verify_citations(request: CitationVerificationRequest) -> CitationVerificati
 
         if not all_exist:
             c_status = CitationVerificationStatus.INVALID_REFERENCE
+        elif any(eid in conflicted_ids for eid in unique_ids):
+            c_status = CitationVerificationStatus.CONFLICT
         elif scope_issues:
             c_status = CitationVerificationStatus.SCOPE_MISMATCH
         elif num_supported is False:
             c_status = CitationVerificationStatus.PARTIALLY_VERIFIED
+        elif any(isinstance(it, NarrativeEvidence) for it in items_for_claim) and num_supported is None:
+            c_status = CitationVerificationStatus.PARTIALLY_VERIFIED
+            claim_warns.append(
+                "SEMANTIC_VERIFICATION_NOT_PERFORMED: Narrative claim support is not verified deterministically."
+            )
         else:
             c_status = CitationVerificationStatus.VERIFIED
 
@@ -175,16 +231,19 @@ def verify_citations(request: CitationVerificationRequest) -> CitationVerificati
         )
 
     total_refs = len(seen_ref_ids)
-    ver_count = len(verified_citations)
+    fully_verified_count = sum(1 for c in verified_citations if c.status == CitationVerificationStatus.VERIFIED)
+    resolved_count = len(verified_citations)
     unver_count = len(unverified_citations)
 
     if total_refs == 0:
         overall = CitationVerificationStatus.UNVERIFIED
-    elif ver_count == total_refs and not uncited_material_claims and all(
+    elif any(u.status == CitationVerificationStatus.CONFLICT for u in unverified_citations):
+        overall = CitationVerificationStatus.CONFLICT
+    elif fully_verified_count == total_refs and not uncited_material_claims and all(
         cm.status == CitationVerificationStatus.VERIFIED for cm in claim_mappings
     ):
         overall = CitationVerificationStatus.VERIFIED
-    elif ver_count > 0:
+    elif resolved_count > 0:
         overall = CitationVerificationStatus.PARTIALLY_VERIFIED
     elif any(u.status == CitationVerificationStatus.SCOPE_MISMATCH for u in unverified_citations):
         overall = CitationVerificationStatus.SCOPE_MISMATCH
@@ -196,8 +255,8 @@ def verify_citations(request: CitationVerificationRequest) -> CitationVerificati
     return CitationVerificationResult(
         overall_status=overall,
         total_references=total_refs,
-        verified_count=ver_count,
-        unverified_count=unver_count,
+        verified_count=fully_verified_count,
+        unverified_count=unver_count + (resolved_count - fully_verified_count),
         verified_citations=verified_citations,
         unverified_citations=unverified_citations,
         claim_mappings=claim_mappings,
