@@ -6,3 +6,5 @@ __pycache__/
 *.npy
 data/processed/embeddings/*/records.jsonl
 .DS_Store
+frontend/node_modules/
+frontend/dist/

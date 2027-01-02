@@ -10,7 +10,7 @@ The platform is designed around a Retrieval-Augmented Generation (RAG) architect
 
 Financial analysts, researchers, and business teams spend significant time manually reading lengthy annual reports, quarterly filings, and investor disclosures. FinResearch AI aims to streamline this workflow by providing fast, evidence-based answers grounded directly in source documents rather than unverified model memory.
 
-> **Current Status:** **PHASE 6 – RAG ANSWER GENERATION, CITATIONS & GUARDRAILS: COMPLETE** (Steps 6.1–6.8 finished: Context Builder, OpenAI/Ollama `LLMClient`, Prompts A–F, Deterministic SQL Grounding, Citation Verification, Safety Guardrails, `18/18` E2E evaluation `100%` status/SQL accuracy, `207/207` `pytest` tests passing). Ready for Phase 7.
+> **Current Status:** Phase 7, Step 7.5 — React Frontend Architecture & Foundation complete (`frontend/` with React 18, Vite, TypeScript, Tailwind, Axios, React Router; `typecheck`, `lint`, `vitest`, and `vite build` passing). Ready for Step 7.6.
 
 ---
 
@@ -120,6 +120,11 @@ Financial analysts, researchers, and business teams spend significant time manua
 | [Phase 6 Step 6.6 Citation Verification Report](reports/phase6_step6_6_citation_verification_report.md) | Phase 6, Step 6.6 | Deterministic citation resolution, scope/numeric checking, claim mapping, `191/191` `pytest` pass. |
 | [Phase 6 Step 6.7 Safety Guardrails Report](reports/phase6_step6_7_insufficient_evidence_safety_guardrails_report.md) | Phase 6, Step 6.7 | Evidence sufficiency engine, confidence caps, abstention & safety boundaries, `205/205` `pytest` pass. |
 | [Phase 6 Step 6.8 Final Audit Report](reports/phase6_step6_8_rag_evaluation_optimization_final_audit_report.md) | Phase 6, Step 6.8 | 18-query E2E evaluation (`100%` status/SQL accuracy), BGE cache optimization (`60.4 ms` median), `207/207` `pytest` pass. |
+| [Phase 7 Step 7.1 Architecture Audit](reports/phase7_step7_1_application_architecture_audit_report.md) | Phase 7, Step 7.1 | Full codebase audit, API/frontend architecture proposal, and integration plan. |
+| [Phase 7 Step 7.2 FastAPI Core Report](reports/phase7_step7_2_fastapi_core_health_metadata_report.md) | Phase 7, Step 7.2 | FastAPI app (`backend/app/main.py`), CORS, `/health`, `/companies`, `/metrics`, `213/213` `pytest` pass. |
+| [Phase 7 Step 7.3 Research Query API Report](reports/phase7_step7_3_financial_research_query_api_report.md) | Phase 7, Step 7.3 | `POST /api/v1/research/query`, threadpool offloading, error mapping, `219/219` `pytest` pass. |
+| [Phase 7 Step 7.4 API Validation Report](reports/phase7_step7_4_api_testing_validation_report.md) | Phase 7, Step 7.4 | API contract/OpenAPI/security/live HTTP validation, `222/222` `pytest` pass. |
+| [Phase 7 Step 7.5 Frontend Foundation Report](reports/phase7_step7_5_react_frontend_architecture_report.md) | Phase 7, Step 7.5 | React 18 + Vite + TS + Tailwind + Axios + Router foundation, `typecheck`/`lint`/`vitest`/`build` pass. |
 
 ---
 
@@ -190,3 +195,44 @@ Financial analysts, researchers, and business teams spend significant time manua
     ├── technology_stack.md
     └── use_cases.md
 ```
+
+---
+
+## Running the Backend API (FastAPI)
+
+1. Copy `.env.example` to `.env` and configure `DATABASE_URL`, `CORS_ORIGINS`, `LLM_PROVIDER` (`ollama` default), and `OLLAMA_MODEL`.
+2. Start the API server:
+   ```bash
+   PYTHONPATH=. uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
+   ```
+3. Interactive OpenAPI documentation: `http://localhost:8000/docs`
+4. Implemented endpoints:
+   - `GET /health` — Returns `200` (`healthy` or `degraded` if Ollama is offline) or `503` if PostgreSQL is unavailable.
+   - `GET /api/v1/companies` — Lists supported companies (`AAPL`, `MSFT`, `RELIANCE`, `TCS`).
+   - `GET /api/v1/companies/{ticker}` — Case-insensitive company metadata lookup (`404` on unknown ticker).
+   - `GET /api/v1/metrics/{ticker}` — Structured SQL financial metrics with optional `fiscal_year`, `reporting_basis`, and `metric_code` filters.
+   - `POST /api/v1/research/query` — End-to-end grounded financial research query (requires local Ollama `ollama serve` running for LLM synthesis; returns `503` if DB or Ollama is unavailable, `504` on timeout, `422` on validation error).
+
+Example research query:
+```bash
+curl -X POST http://localhost:8000/api/v1/research/query \
+  -H "Content-Type: application/json" \
+  -d '{"question": "What was Apple'\''s revenue in FY2025?", "company_tickers": ["AAPL"], "fiscal_years": ["FY2025"], "reporting_basis": "CONSOLIDATED"}'
+```
+
+---
+
+## Running the Frontend Foundation (`frontend/`)
+
+- **Stack:** React 18, TypeScript, Vite, Tailwind CSS, Axios, React Router, Recharts, Lucide React.
+- **Environment:** Copy `frontend/.env.example` to `frontend/.env` (`VITE_API_BASE_URL=http://127.0.0.1:8000`). Note: `VITE_*` variables are exposed to browser code; never place secrets there.
+- **Commands (run in a second terminal while FastAPI runs on `:8000`):**
+  ```bash
+  cd frontend
+  npm install
+  npm run dev        # Vite dev server at http://127.0.0.1:5173
+  npm run typecheck  # Strict TypeScript check
+  npm run lint       # ESLint
+  npm run test       # Vitest unit/router/API client tests
+  npm run build      # Production build (dist/)
+  ```

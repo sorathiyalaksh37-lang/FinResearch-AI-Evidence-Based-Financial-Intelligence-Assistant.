@@ -88,6 +88,21 @@ class Settings(BaseSettings):
     llm_temperature: float | None = Field(default=0.0, ge=0.0, le=2.0, alias="LLM_TEMPERATURE")
 
     log_level: str = Field(default="INFO", alias="LOG_LEVEL")
+    app_env: str = Field(default="development", alias="APP_ENV")
+    cors_origins_raw: str = Field(
+        default="http://localhost:5173,http://127.0.0.1:5173",
+        alias="CORS_ORIGINS",
+    )
+
+    @property
+    def cors_origins(self) -> list[str]:
+        origins = [o.strip() for o in self.cors_origins_raw.split(",") if o.strip()]
+        for origin in origins:
+            if origin == "*":
+                raise ValueError("Wildcard '*' is not allowed in CORS_ORIGINS.")
+            if not (origin.startswith("http://") or origin.startswith("https://")):
+                raise ValueError(f"Invalid CORS origin '{origin}'. Must start with http:// or https://.")
+        return origins
 
     @field_validator("database_url", "test_database_url")
     @classmethod
